@@ -30,12 +30,14 @@ const sections = [
     ],
   },
   {
-    label: 'QUALITY AND STATUS / NOVEMBER 2026',
+    label: 'QUALITY AND STATUS / DECEMBER 2026',
     title: 'Offline Verification and a Controlled Live Test',
     paragraphs: [
       'Offline tests exercise the CLI with simulated API failures and a test SQLite database. The workflow can restore a confirmed local state after a restart without sending the publication request again.',
       'The current executor uses the Windows credential store. A broader credential-management design produced immutable contracts and a byte-exact codec, while the separate service and desktop interface remain unfinished.',
-      'In one controlled live test, the API confirmed a scheduled item that the operator could not see in the scheduling interface. After the scheduled time, both API readback and the operator confirmed publication. Routine production use remains blocked pending batch-wide preflight and verification.',
+      'In one controlled live test, the API confirmed a scheduled item that the operator could not see in the scheduling interface. After the scheduled time, both API readback and the operator confirmed publication.',
+      'A second version adds an approval step. A signed approval covers the exact scope: the dates, the files and the number of requests. The tool checks the signature and the current account binding again immediately before each request. In November it scheduled one week of 35 posts, five a day. The run made one request per slot, deleted and changed nothing, and the final readback found every post scheduled, with no duplicates and no unresolved attempts.',
+      'The check that the posts actually went out after their dates is a separate step, and its result is not yet recorded. I do not claim unattended operation. A local workflow for Instagram Reels is in preparation, and its publishing step is still only planned.',
     ],
   },
   {
@@ -55,7 +57,7 @@ const sections = [
   headline="Recovering safely when a publishing request has an uncertain result."
   lead="A publishing workflow built around validated packages, persistent intent and verification of external results."
   stack="Python · SQLite · REST APIs · Scheduling · Contract Testing"
-  statusAsOf="November 2026"
-  status="Offline checks and one controlled live test. Routine production use remains blocked."
+  statusAsOf="December 2026"
+  status="Weekly scheduling verified under signed approval. Publication check and unattended use not claimed."
   {sections}
 />

@@ -182,7 +182,7 @@ import '../../../styles/case-study.css';
     <section class="cs-section cs-section-dark dark-section" data-progress-update aria-labelledby="orchestration-heading">
       <div class="container">
         <div class="cs-section-heading cs-section-heading-dark">
-          <span class="micro-label">EDITORIAL ECOSYSTEM / OCTOBER 2026</span>
+          <span class="micro-label">EDITORIAL ECOSYSTEM / DECEMBER 2026</span>
           <h2 id="orchestration-heading">Human-Led Workflow Orchestration</h2>
           <p>The platform now sits within a coordinated editorial workflow covering research, scripting, thumbnails, short-form content, localization and portal writing.</p>
           <p>An instruction-based director routes work to the appropriate specialist, checks prerequisites and defines handoffs, quality checks and final acceptance. It coordinates AI-assisted work; it is not a standalone autonomous service.</p>
@@ -192,7 +192,7 @@ import '../../../styles/case-study.css';
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">Supporting PowerShell tools check file hashes, source completeness and handoff conflicts. Research and editorial checks preserve source provenance, facts, quotations and uncertainty rather than treating a polished draft as proof of accuracy.</p>
+        <p class="cs-workflow-closing">The director definitions now live in their own versioned repository, with a dependency lockfile and a check that runs on a clean clone. Supporting PowerShell tools check file hashes, source completeness and handoff conflicts. Research and editorial checks preserve source provenance, facts, quotations and uncertainty rather than treating a polished draft as proof of accuracy.</p>
       </div>
     </section>
 
@@ -209,6 +209,7 @@ import '../../../styles/case-study.css';
           <span class="micro-label">STATUS / NOVEMBER 2026</span>
           <h3>Draft creation and live edits verified</h3>
           <p>A November production run created and verified two WordPress drafts with eight illustrations. A separate workflow updated three published articles with illustrations, checked the resulting content and preserved the featured images and unrelated embeds.</p>
+          <p>In December I fixed the integration after a WordPress update changed the order of HTML attributes, and corrected a preflight check for sites with many media items.</p>
           <p>Each write has a specific approval. The regression record still includes outstanding transport test failures and an older WordPress runtime that has not been verified.</p>
         </article>
       </div>
@@ -217,8 +218,8 @@ import '../../../styles/case-study.css';
     <section class="cs-section light-section" data-progress-update aria-labelledby="public-tools-heading">
       <div class="container">
         <div class="cs-section-heading">
-          <span class="micro-label">PUBLIC TOOLS / NOVEMBER 2026</span>
-          <h2 id="public-tools-heading">Two Tools for Gothic Remake Players</h2>
+          <span class="micro-label">PUBLIC TOOLS / DECEMBER 2026</span>
+          <h2 id="public-tools-heading">Three Tools for Gothic Players</h2>
         </div>
         <div class="cs-two-column">
           <article>
@@ -232,6 +233,19 @@ import '../../../styles/case-study.css';
             <p>A browser interface for entering lock clues, replaying a result and sharing the setup. The calculation runs locally in a Web Worker using a solver by Kamil Cieślik, released under the MIT License.</p>
             <p>The release was checked with Node tests and desktop and mobile browser checks. I uploaded the tool and verified the deployment with a separate live check.</p>
             <p><a href="https://lockpicker.tawerna-gothic.pl/">Try Lockpicker</a></p>
+          </article>
+        </div>
+        <div class="cs-two-column" style="margin-top: 2.5rem;">
+          <article>
+            <h3>Archolos Map</h3>
+            <p>A Leaflet map for The Chronicles of Myrtana: Archolos, published on 23 December 2026. It has 14 map sheets, 24,463 searchable records, 2,358 item cards and 16 verified passages between maps, covering the main world, underground areas and world variants.</p>
+            <p>Some records are searchable but have no marker where the game data does not settle their location. The next stage covers location names, filters and marker legibility.</p>
+            <p><a href="https://interactivemap-archolos.tawerna-gothic.pl/">Open the Archolos map</a></p>
+          </article>
+          <article>
+            <h3>From Game Files to a Published Map</h3>
+            <p>An extraction tool reads data from the local game files and validates it against schemas. Map backgrounds were calibrated against reference points from the game: on the five new underground plans, 60 checks stayed within tolerance, with a largest offset of 0.63 px.</p>
+            <p>The build passed 77 Node and 106 Python tests. The release was promoted with a script that compares file checksums and keeps the previous release for rollback, and 32 of 32 checks on the live site passed.</p>
           </article>
         </div>
       </div>
