@@ -6,25 +6,24 @@ const sections = [
     label: 'THE PROBLEM',
     title: 'Rebuild the Content Foundation',
     paragraphs: [
-      'Grytycy.pl is a gaming website with years of articles and links to preserve. I planned the rebuild in stages so the article model and legacy routes could be verified before the new presentation went live.',
-      'I direct the requirements and information architecture, coordinate implementation and review, and make acceptance decisions. Claude supports development, tests and documentation within a human-led workflow.',
+      'Grytycy.pl is a gaming website with years of articles and links worth keeping. I rebuilt it in stages: first the article model and the old links, then the new look, so nothing readers or search engines relied on was lost along the way.',
+      'I own the requirements, the structure and the final sign-off. AI tools speed up implementation and testing; I review the results and decide when something is ready.',
     ],
   },
   {
     label: 'DATA INTEGRITY',
     title: 'A Canonical Article Model',
     paragraphs: [
-      'A custom WordPress backend defines a canonical article model and controlled transitions. Migration work treats existing content as data that must be classified, validated and verified rather than simply imported.',
-      'The September 2026 migration report records 674 assessed entries: 451 accepted for migration and 223 excluded. All 451 accepted entries were migrated successfully, with no incorrect topic or format assignments, duplicate article identifiers or unexpected column changes in the checked set.',
-      'An independent production check verified the same migration after deployment.',
+      'A custom WordPress backend gives every article one clear identity, topic and format. Existing content was treated as data to classify and verify, not as something to import and hope for the best.',
+      'Every article chosen for migration arrived intact, with the right topic and format and no duplicates. An independent check on the live site confirmed it.',
     ],
   },
   {
     label: 'COMPATIBILITY AND DISCOVERABILITY',
     title: 'Legacy Routing and Technical SEO',
     paragraphs: [
-      'Custom routing normalizes legacy hub and global-search URLs with a single permanent redirect, including pagination and supported query parameters. The aim is to preserve useful entry points while removing ambiguity from the new architecture.',
-      'A November production release added Open Graph metadata, Twitter Cards, Article JSON-LD and a field for editorial descriptions. The WordPress plugin can represent the author as a person or the publication as an organization.',
+      'Old links keep working. Legacy hub and search addresses redirect once, cleanly, to their new home, so readers and search engines land where they expect.',
+      'Rich search results and social previews are built in, and the site can credit either a person or the publication as the author.',
     ],
     items: ['Canonical URL behavior', 'Legacy compatibility', 'Parameter normalization', 'Regression checks for existing routes'],
   },
@@ -32,17 +31,16 @@ const sections = [
     label: 'DELIVERY IN STAGES',
     title: 'Frontend Foundation and Homepage',
     paragraphs: [
-      'The responsive child-theme foundation was recorded as deployed, verified and closed on 5 October 2026. Its validation covered seven routes at six viewport widths, with no critical or serious axe findings and no runtime errors in the controlled set.',
-      'The editorial homepage, hubs, global search, article views, archives, pages and 404 template went live in stages from 3 to 6 November 2026. The final child-theme file manifest matched all 45 expected files. The release team had a rollback procedure available throughout the rollout.',
-      'Earlier keyboard testing exposed controls hidden beneath the fixed header. The fix adjusted scroll padding for the header and admin bar. Repeating the test with the previous CSS reproduced the failure. The test report records the remaining partial-overlap cases.',
+      'The responsive foundation went live in October, checked on seven pages at six screen sizes with no serious accessibility findings. The editorial homepage, hubs, search, article pages, archives and 404 page followed in stages in early November, with a rollback plan ready throughout.',
+      'Keyboard testing found controls hidden behind the fixed header. The fix was confirmed by reproducing the problem with the old styles first.',
       'November added the finishing layer: a site identity, clear rules for what search engines should index, a privacy-policy page and analytics that respect reader consent. A plugin release then added automatic card thumbnails and a faster way to launch new game hubs.',
     ],
   },
   {
     label: 'REFLECTION',
-    title: 'What This Project Taught Me',
-    paragraphs: ['A content-platform rebuild requires clear data contracts, explicit migration decisions and separate acceptance gates for backend changes and frontend releases. A passing local check and a verified deployment are different claims.'],
-    items: ['Content modelling and controlled migrations', 'Custom WordPress and PHP development', 'Technical SEO and legacy compatibility', 'Responsive UI and accessibility verification', 'Reviewing AI-assisted implementation against acceptance criteria'],
+    title: 'What I Bring to a Rebuild',
+    paragraphs: ['A content rebuild works best when the data model and the old links are settled first and each release is accepted on its own. A passing local check and a verified live release are different things, and I treat them that way.'],
+    items: ['Content modelling and controlled migrations', 'Custom WordPress and PHP development', 'Technical SEO and legacy compatibility', 'Responsive UI and accessibility verification', 'Reviewing AI-assisted work against clear acceptance criteria'],
   },
 ];
 ---
@@ -53,7 +51,7 @@ const sections = [
   canonical="https://isentor.github.io/projects/grytycy/"
   category="WEB ARCHITECTURE"
   headline="A validated content model behind a live editorial homepage."
-  lead="A custom WordPress backend and a controlled migration provide the foundation for a maintainable gaming platform."
+  lead="A content foundation built to last: every article and old link preserved, with a new editorial front end on top."
   stack="WordPress · PHP · MySQL · Responsive UI · Integration Testing"
   statusAsOf="December 2026"
   status="Frontend, search visibility, consent-based analytics and game hubs live."

@@ -55,7 +55,7 @@ const homepageText = [
   'Experience',
   'About',
   "Let's build something useful.",
-  "I'm open to conversations about technical roles, digital projects and practical collaborations.",
+  "I'm open to conversations about client projects, technical roles and practical collaborations.",
 ];
 const contactLinks = [
   'https://github.com/Isentor',

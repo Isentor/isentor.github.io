@@ -59,7 +59,7 @@ export const projects: Project[] = [
     name: 'Content Publishing Automation',
     category: 'SOFTWARE & AUTOMATION',
     description:
-      'A modular Python publishing application with transactional SQLite state, validated content packages and a Meta Graph API adapter.',
+      'A Python tool that plans social media posts, sends them safely and checks what the platform actually received, even when a request fails halfway.',
     details:
       'The workflow records intent before an API request and checks what happened before any retry. It schedules a full week of posts in one approved run and confirms each result with the platform afterwards.',
     technologies: ['Python', 'SQLite', 'REST APIs', 'Recovery', 'Contract Testing'],
@@ -78,22 +78,22 @@ export interface ExpertiseArea {
 export const expertiseAreas: ExpertiseArea[] = [
   {
     title: 'Software & Automation',
-    summary: 'Python tools that validate publishing packages, persist intent and reconcile incomplete operations against API readback.',
+    summary: 'Python tools that publish reliably: they check what they send, remember what they intended and verify what actually happened.',
     skills: ['Python applications', 'Workflow orchestration', 'SQLite transactions', 'REST APIs', 'Scheduling', 'Data integrity', 'Recovery workflows', 'Approval workflows', 'Integration and contract testing'],
   },
   {
     title: 'Web Development',
-    summary: 'Custom WordPress platforms and content models, including controlled migrations and responsive interfaces checked in the browser.',
+    summary: 'Custom WordPress platforms built to last: clear content structure, safe migrations and responsive interfaces tested in the browser.',
     skills: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'WordPress', 'WooCommerce', 'Leaflet maps and game-data pipelines', 'Content modelling', 'Migration validation', 'Technical SEO', 'Consent-based analytics (GA4)', 'Release verification and rollback', 'Accessibility verification'],
   },
   {
     title: 'Data & Analytics',
-    summary: 'Sales, inventory, profitability and search data used to support reporting and operational decisions.',
+    summary: 'Sales, inventory and search data turned into reports people can act on.',
     skills: ['SQL', 'Data analysis', 'Business and operational data', 'Google Analytics', 'Google Search Console', 'Reporting'],
   },
   {
     title: 'Digital & E-commerce',
-    summary: 'Hands-on experience running an online store and maintaining content platforms, from product structure and acquisition to everyday operations.',
+    summary: 'I ran an online store myself, from product structure and acquisition to daily operations, so I understand what a site has to deliver for the business.',
     skills: ['Shopify', 'WooCommerce', 'E-commerce operations', 'SEO', 'Digital campaigns', 'Content management'],
   },
 ];
