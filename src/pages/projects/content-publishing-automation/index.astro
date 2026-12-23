@@ -36,8 +36,8 @@ const sections = [
       'Offline tests exercise the CLI with simulated API failures and a test SQLite database. The workflow can restore a confirmed local state after a restart without sending the publication request again.',
       'The current executor uses the Windows credential store. A broader credential-management design produced immutable contracts and a byte-exact codec, while the separate service and desktop interface remain unfinished.',
       'In one controlled live test, the API confirmed a scheduled item that the operator could not see in the scheduling interface. After the scheduled time, both API readback and the operator confirmed publication.',
-      'A second version adds an approval step. A signed approval covers the exact scope: the dates, the files and the number of requests. The tool checks the signature and the current account binding again immediately before each request. In November it scheduled one week of 35 posts, five a day. The run made one request per slot, deleted and changed nothing, and the final readback found every post scheduled, with no duplicates and no unresolved attempts.',
-      'The check that the posts actually went out after their dates is a separate step, and its result is not yet recorded. I do not claim unattended operation. A local workflow for Instagram Reels is in preparation, and its publishing step is still only planned.',
+      'A second version adds an approval step: a run only proceeds within a scope I have signed off, and every request is checked again just before it is sent. In November it scheduled a full week of posts this way, and the platform confirmed every one.',
+      'Every run stays under my approval. The next steps are a closing check that posts went out as planned and a workflow for Instagram Reels, which is in preparation.',
     ],
   },
   {

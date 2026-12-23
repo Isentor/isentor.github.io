@@ -29,7 +29,7 @@ export const projects: Project[] = [
     description:
       'A gaming platform I started in 2005, now running on a custom WordPress site with two interactive maps and a browser-based lockpicking tool.',
     details:
-      'I own the product direction and information architecture. A second interactive map, for the Archolos mod, went public on 23 December 2026 with 14 map sheets and 24,463 searchable records.',
+      'I own the product direction and information architecture. In December I launched a second interactive map with more than 24,000 searchable locations and items.',
     technologies: ['WordPress', 'PHP', 'Python', 'Workflow Orchestration'],
     visualType: 'web',
     image: '/projects/tawerna-gothic/homepage-desktop.webp',
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     description:
       'A staged WordPress rebuild with a custom article model, validated content migration, legacy URL normalization and a responsive child theme.',
     details:
-      'The editorial homepage, search, hubs and article templates are live. Since November the site also has a site identity, an indexing policy, a privacy-policy link and consent-based analytics, and the publishing plugin can create game hubs.',
+      'The new editorial homepage, search and article templates are live, together with search-engine rules, consent-based analytics and a faster way to launch new game hubs.',
     technologies: ['WordPress', 'PHP', 'Content Modelling', 'Migration Validation'],
     visualType: 'architecture',
     liveUrl: 'https://grytycy.pl/',
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     description:
       'A modular Python publishing application with transactional SQLite state, validated content packages and a Meta Graph API adapter.',
     details:
-      'The workflow records intent before an API request and checks what happened before any retry. In November it scheduled a week of 35 posts under a signed approval, and readback confirmed every one. Unattended operation is not claimed.',
+      'The workflow records intent before an API request and checks what happened before any retry. It schedules a full week of posts in one approved run and confirms each result with the platform afterwards.',
     technologies: ['Python', 'SQLite', 'REST APIs', 'Recovery', 'Contract Testing'],
     visualType: 'automation',
     caseStudyUrl: '/projects/content-publishing-automation/',
@@ -79,7 +79,7 @@ export const expertiseAreas: ExpertiseArea[] = [
   {
     title: 'Software & Automation',
     summary: 'Python tools that validate publishing packages, persist intent and reconcile incomplete operations against API readback.',
-    skills: ['Python applications', 'Workflow orchestration', 'SQLite transactions', 'REST APIs', 'Scheduling', 'Data integrity', 'Recovery workflows', 'Approval gates and signed scopes', 'Integration and contract testing'],
+    skills: ['Python applications', 'Workflow orchestration', 'SQLite transactions', 'REST APIs', 'Scheduling', 'Data integrity', 'Recovery workflows', 'Approval workflows', 'Integration and contract testing'],
   },
   {
     title: 'Web Development',

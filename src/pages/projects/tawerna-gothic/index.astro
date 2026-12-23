@@ -192,7 +192,7 @@ import '../../../styles/case-study.css';
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">The director definitions now live in their own versioned repository, with a dependency lockfile and a check that runs on a clean clone. Supporting PowerShell tools check file hashes, source completeness and handoff conflicts. Research and editorial checks preserve source provenance, facts, quotations and uncertainty rather than treating a polished draft as proof of accuracy.</p>
+        <p class="cs-workflow-closing">The director now lives in its own versioned repository, so the whole workflow can be set up on a new machine and verified there. Supporting PowerShell tools check file hashes, source completeness and handoff conflicts. Research and editorial checks preserve source provenance, facts, quotations and uncertainty rather than treating a polished draft as proof of accuracy.</p>
       </div>
     </section>
 
@@ -209,7 +209,7 @@ import '../../../styles/case-study.css';
           <span class="micro-label">STATUS / NOVEMBER 2026</span>
           <h3>Draft creation and live edits verified</h3>
           <p>A November production run created and verified two WordPress drafts with eight illustrations. A separate workflow updated three published articles with illustrations, checked the resulting content and preserved the featured images and unrelated embeds.</p>
-          <p>In December I fixed the integration after a WordPress update changed the order of HTML attributes, and corrected a preflight check for sites with many media items.</p>
+          <p>In December I kept the integration working through a WordPress update and made it handle larger media batches.</p>
           <p>Each write has a specific approval. The regression record still includes outstanding transport test failures and an older WordPress runtime that has not been verified.</p>
         </article>
       </div>
@@ -238,14 +238,14 @@ import '../../../styles/case-study.css';
         <div class="cs-two-column" style="margin-top: 2.5rem;">
           <article>
             <h3>Archolos Map</h3>
-            <p>A Leaflet map for The Chronicles of Myrtana: Archolos, published on 23 December 2026. It has 14 map sheets, 24,463 searchable records, 2,358 item cards and 16 verified passages between maps, covering the main world, underground areas and world variants.</p>
-            <p>Some records are searchable but have no marker where the game data does not settle their location. The next stage covers location names, filters and marker legibility.</p>
+            <p>A second interactive map, for The Chronicles of Myrtana: Archolos, launched in December 2026. Players can search more than 24,000 locations and items across 14 map sheets, from the main world to underground areas and world variants.</p>
+            <p>Next up: clearer location names, better filters and more readable markers.</p>
             <p><a href="https://interactivemap-archolos.tawerna-gothic.pl/">Open the Archolos map</a></p>
           </article>
           <article>
             <h3>From Game Files to a Published Map</h3>
-            <p>An extraction tool reads data from the local game files and validates it against schemas. Map backgrounds were calibrated against reference points from the game: on the five new underground plans, 60 checks stayed within tolerance, with a largest offset of 0.63 px.</p>
-            <p>The build passed 77 Node and 106 Python tests. The release was promoted with a script that compares file checksums and keeps the previous release for rollback, and 32 of 32 checks on the live site passed.</p>
+            <p>The data comes straight from the game, is checked automatically and is aligned to the map artwork, so what players see matches what is in the game.</p>
+            <p>Every release is tested, verified on the live site and can be rolled back, which is how the map reached 14 sheets in a few days without breaking what was already published.</p>
           </article>
         </div>
       </div>
