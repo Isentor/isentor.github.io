@@ -19,7 +19,7 @@ const generatedHtml = generatedPages.join('\n');
 
 for (const route of ['projects/grytycy/index.html', 'projects/content-publishing-automation/index.html']) {
   const html = generatedPages[htmlFiles.indexOf(route)];
-  assert.match(html, /<dt>Status \/ November 2026<\/dt>/, `${route} must show the reviewed status date`);
+  assert.match(html, /<dt>Status \/ December 2026<\/dt>/, `${route} must show the reviewed status date`);
 }
 const grytycyCaseStudy = generatedPages[htmlFiles.indexOf('projects/grytycy/index.html')];
 assert.ok(grytycyCaseStudy.includes('A validated content model behind a live editorial homepage.'), 'Grytycy must describe the deployed editorial homepage');
@@ -55,7 +55,7 @@ const homepageText = [
   'Experience',
   'About',
   "Let's build something useful.",
-  "I'm open to conversations about technical roles, digital projects and practical collaborations.",
+  "I'm open to conversations about client projects, technical roles and practical collaborations.",
 ];
 const contactLinks = [
   'https://github.com/Isentor',

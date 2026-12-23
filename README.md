@@ -6,7 +6,7 @@ Live site: [isentor.github.io](https://isentor.github.io)
 
 ## Status
 
-Homepage and three project case studies, with project progress reviewed in November 2026. Case studies identify deployed features, local work and controlled experiments.
+Homepage and three project case studies, with project progress reviewed in December 2026. Case studies identify deployed features, local work and controlled experiments.
 
 Routes:
 

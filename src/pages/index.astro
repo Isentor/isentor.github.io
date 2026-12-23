@@ -25,8 +25,8 @@ const publishing = getProject('/projects/content-publishing-automation/');
         <div class="premium-hero-copy">
           <h1 id="opening">Maurycy Pytel</h1>
           <p class="premium-hero-specialty">WordPress platforms. Python automation.</p>
-          <p class="premium-lead">I rebuild sites with large archives and write tools that check what happened when a publishing request times out.</p>
-          <p class="premium-support">My background is in e-commerce, analytics and digital operations.</p>
+          <p class="premium-lead">I rebuild content-heavy websites without losing their archives, and build publishing tools you can trust when something goes wrong.</p>
+          <p class="premium-support">Behind the code: years of running an online store and working with operational data.</p>
           <div class="premium-actions">
             <a class="premium-button" href="#projects">View projects</a>
             <a class="premium-link" href="#contact">Get in touch</a>
@@ -43,7 +43,7 @@ const publishing = getProject('/projects/content-publishing-automation/');
         <ul class="premium-project-index">
           <li><a href="#tawerna"><strong>{tawerna.name}</strong><span>1,017 posts migrated</span></a></li>
           <li><a href="#grytycy"><strong>{grytycy.name}</strong><span>Staged WordPress rollout</span></a></li>
-          <li><a href="#publishing"><strong>{publishing.name}</strong><span>One controlled live test</span></a></li>
+          <li><a href="#publishing"><strong>{publishing.name}</strong><span>Reliable scheduled publishing</span></a></li>
         </ul>
 
         <article id="tawerna" class="premium-project premium-tawerna" aria-labelledby="tawerna-title">
@@ -102,9 +102,9 @@ const publishing = getProject('/projects/content-publishing-automation/');
           <div class="premium-rollout">
             <h4>What shipped</h4>
             <ul>
-              <li><strong>Content migration</strong><span>451 accepted entries migrated in the checked set.</span></li>
+              <li><strong>Content migration</strong><span>Every article chosen for migration carried over and checked.</span></li>
               <li><strong>Public frontend</strong><span>Editorial homepage, global search, hubs and article templates live.</span></li>
-              <li><strong>Metadata release</strong><span>Route checks and a separate release for search and social metadata.</span></li>
+              <li><strong>Search and sharing</strong><span>Rich search results, social previews and analytics that respect reader consent.</span></li>
             </ul>
           </div>
           <figure class="premium-grytycy-figure">
@@ -121,7 +121,7 @@ const publishing = getProject('/projects/content-publishing-automation/');
             <p class="premium-kicker">Software &amp; automation</p>
             <h3 id="publishing-title">{publishing.name}</h3>
             <p>{publishing.description}</p>
-            <p>I defined what the workflow must verify and reviewed the recovery behavior. One controlled test confirmed public delivery. Routine production use remains blocked.</p>
+            <p>I defined what the workflow must guarantee and reviewed how it recovers. It schedules a full week of posts in one approved run and confirms each result with the platform.</p>
             <p class="premium-stack">{publishing.technologies.join(' / ')}</p>
             <a class="premium-link" aria-label="View case study for Content Publishing Automation" href={publishing.caseStudyUrl}>{publishing.caseStudyLabel}</a>
           </div>
@@ -170,7 +170,7 @@ const publishing = getProject('/projects/content-publishing-automation/');
           <div class="premium-contact-copy">
             <p class="premium-contact-label">Contact</p>
             <h2 id="contact-title">Let's build something useful.</h2>
-            <p class="premium-contact-invitation">I'm open to conversations about technical roles, digital projects and practical collaborations.</p>
+            <p class="premium-contact-invitation">I'm open to conversations about client projects, technical roles and practical collaborations.</p>
           </div>
           <div class="premium-contact-actions">
             <a class="premium-contact-email" href={externalLinks.emailHref}>{externalLinks.email}</a>

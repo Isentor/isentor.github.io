@@ -182,17 +182,17 @@ import '../../../styles/case-study.css';
     <section class="cs-section cs-section-dark dark-section" data-progress-update aria-labelledby="orchestration-heading">
       <div class="container">
         <div class="cs-section-heading cs-section-heading-dark">
-          <span class="micro-label">EDITORIAL ECOSYSTEM / OCTOBER 2026</span>
+          <span class="micro-label">EDITORIAL ECOSYSTEM / DECEMBER 2026</span>
           <h2 id="orchestration-heading">Human-Led Workflow Orchestration</h2>
-          <p>The platform now sits within a coordinated editorial workflow covering research, scripting, thumbnails, short-form content, localization and portal writing.</p>
-          <p>An instruction-based director routes work to the appropriate specialist, checks prerequisites and defines handoffs, quality checks and final acceptance. It coordinates AI-assisted work; it is not a standalone autonomous service.</p>
+          <p>Around the platform sits a coordinated editorial workflow: research, scripting, thumbnails, short-form content, localization and portal writing.</p>
+          <p>A director routes each task to the right specialist, checks prerequisites and defines the handoff, the quality check and the final acceptance. It coordinates AI-assisted work. It is not an autonomous service, and a person always signs off.</p>
         </div>
         <ol class="cs-workflow-stages" aria-label="Editorial handoff sequence">
           {['Task and prerequisites', 'Specialist workflow', 'Validated handoff', 'Content and source QA', 'Human acceptance'].map((stage, index) => (
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">Supporting PowerShell tools check file hashes, source completeness and handoff conflicts. Research and editorial checks preserve source provenance, facts, quotations and uncertainty rather than treating a polished draft as proof of accuracy.</p>
+        <p class="cs-workflow-closing">The director has its own versioned repository, so the whole workflow can be set up on a new machine and verified there. Supporting tools check files, sources and handoffs, and editorial checks keep sources, facts and uncertainty intact instead of treating a polished draft as proof.</p>
       </div>
     </section>
 
@@ -201,15 +201,16 @@ import '../../../styles/case-study.css';
         <article>
           <span class="micro-label">WORDPRESS PUBLISHING</span>
           <h2 id="publishing-progress-heading">Verify Each Change After Writing</h2>
-          <p>A Python package builder and custom WordPress REST integration prepare structured Gutenberg content, validate media and compare the resulting state with the intended package.</p>
-          <p>The implementation separates package identity, execution and readback, with safeguards against conflicting retries and duplicate media operations.</p>
-          <p>I revised the retry workflow after the original procedure required too much manual handling. The revised process keeps the same operation identity, prevents concurrent writers and checks the current WordPress state before continuing. This makes retries easier to operate while retaining checks against repeated writes after an uncertain response.</p>
+          <p>A Python package builder and a custom WordPress integration prepare structured articles, validate media and compare the published result with the plan.</p>
+          <p>Preparing, publishing and verifying are separate steps, with safeguards against conflicting retries and duplicate uploads.</p>
+          <p>I redesigned the retry flow after the first version needed too much manual handling. It now keeps one operation identity, blocks concurrent writers and checks the live state before continuing, so a retry is easy to run and still cannot write twice.</p>
         </article>
         <article>
           <span class="micro-label">STATUS / NOVEMBER 2026</span>
           <h3>Draft creation and live edits verified</h3>
-          <p>A November production run created and verified two WordPress drafts with eight illustrations. A separate workflow updated three published articles with illustrations, checked the resulting content and preserved the featured images and unrelated embeds.</p>
-          <p>Each write has a specific approval. The regression record still includes outstanding transport test failures and an older WordPress runtime that has not been verified.</p>
+          <p>A November production run created and verified two drafts with eight illustrations. A separate run added illustrations to three published articles and confirmed that featured images and embeds were left untouched.</p>
+          <p>In December I kept the integration working through a WordPress update and made it handle larger media batches.</p>
+          <p>Every write needs its own approval. Still open: a few transport tests and an older WordPress version I have not yet verified.</p>
         </article>
       </div>
     </section>
@@ -217,21 +218,34 @@ import '../../../styles/case-study.css';
     <section class="cs-section light-section" data-progress-update aria-labelledby="public-tools-heading">
       <div class="container">
         <div class="cs-section-heading">
-          <span class="micro-label">PUBLIC TOOLS / NOVEMBER 2026</span>
-          <h2 id="public-tools-heading">Two Tools for Gothic Remake Players</h2>
+          <span class="micro-label">PUBLIC TOOLS / DECEMBER 2026</span>
+          <h2 id="public-tools-heading">Three Tools for Gothic Players</h2>
         </div>
         <div class="cs-two-column">
           <article>
             <h3>Interactive Map</h3>
-            <p>A Leaflet map with 3,870 records across the main map and five submaps. Players can filter points, search for locations and share links to individual markers.</p>
-            <p>The build checks the input files and limits which fields reach the public dataset. A separate pipeline monitors changes in selected ModKit files for manual review. I checked location clues in the game, and the map marks clues whose locations are approximate.</p>
+            <p>A searchable map of Gothic Remake with filters and shareable links to individual markers.</p>
+            <p>The data pipeline checks its inputs, publishes only approved fields and flags changes in the game files for review. Locations I could only approximate are marked as such.</p>
             <p><a href="https://interactivemap.tawerna-gothic.pl/">Open the interactive map</a></p>
           </article>
           <article>
             <h3>Lockpicker</h3>
-            <p>A browser interface for entering lock clues, replaying a result and sharing the setup. The calculation runs locally in a Web Worker using a solver by Kamil Cieślik, released under the MIT License.</p>
-            <p>The release was checked with Node tests and desktop and mobile browser checks. I uploaded the tool and verified the deployment with a separate live check.</p>
+            <p>Enter the lock clues, get the solution and share it. The calculation runs in your browser, using a solver by Kamil Cieślik released under the MIT License.</p>
+            <p>Checked with automated tests and on desktop and mobile, then verified again on the live site after release.</p>
             <p><a href="https://lockpicker.tawerna-gothic.pl/">Try Lockpicker</a></p>
+          </article>
+        </div>
+        <div class="cs-two-column" style="margin-top: 2.5rem;">
+          <article>
+            <h3>Archolos Map</h3>
+            <p>A second interactive map, for The Chronicles of Myrtana: Archolos, launched in December 2026. Players can search more than 24,000 locations and items across 14 map sheets, from the main world to underground areas and world variants.</p>
+            <p>Next up: clearer location names, better filters and more readable markers.</p>
+            <p><a href="https://interactivemap-archolos.tawerna-gothic.pl/">Open the Archolos map</a></p>
+          </article>
+          <article>
+            <h3>From Game Files to a Published Map</h3>
+            <p>The data comes straight from the game, is checked automatically and is aligned to the map artwork, so what players see matches what is in the game.</p>
+            <p>Every release is tested, verified on the live site and can be rolled back, which is how the map reached 14 sheets in a few days without breaking what was already published.</p>
           </article>
         </div>
       </div>

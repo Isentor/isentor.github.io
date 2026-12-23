@@ -27,9 +27,9 @@ export const projects: Project[] = [
     name: 'Tawerna Gothic',
     category: 'WEB PLATFORM',
     description:
-      'A gaming platform I started in 2005, now running on a custom WordPress site with an interactive map and a browser-based lockpicking tool.',
+      'A gaming platform I started in 2005, now running on a custom WordPress site with two interactive maps and a browser-based lockpicking tool.',
     details:
-      'I own the product direction and information architecture. Recent work includes verifying live article updates and testing the data and browser behavior behind two public tools.',
+      'I own the product direction and information architecture. In December I launched a second interactive map with more than 24,000 searchable locations and items.',
     technologies: ['WordPress', 'PHP', 'Python', 'Workflow Orchestration'],
     visualType: 'web',
     image: '/projects/tawerna-gothic/homepage-desktop.webp',
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     description:
       'A staged WordPress rebuild with a custom article model, validated content migration, legacy URL normalization and a responsive child theme.',
     details:
-      'The editorial homepage, search, hubs and article templates are live. The rollout included route checks and a separate release for search and social metadata.',
+      'The new editorial homepage, search and article templates are live, together with search-engine rules, consent-based analytics and a faster way to launch new game hubs.',
     technologies: ['WordPress', 'PHP', 'Content Modelling', 'Migration Validation'],
     visualType: 'architecture',
     liveUrl: 'https://grytycy.pl/',
@@ -59,9 +59,9 @@ export const projects: Project[] = [
     name: 'Content Publishing Automation',
     category: 'SOFTWARE & AUTOMATION',
     description:
-      'A modular Python publishing application with transactional SQLite state, validated content packages and a Meta Graph API adapter.',
+      'A Python tool that plans social media posts, sends them safely and checks what the platform actually received, even when a request fails halfway.',
     details:
-      'The workflow records intent before an API request and checks what happened before any retry. One controlled test confirmed public delivery. Routine production use remains blocked.',
+      'The workflow records intent before an API request and checks what happened before any retry. It schedules a full week of posts in one approved run and confirms each result with the platform afterwards.',
     technologies: ['Python', 'SQLite', 'REST APIs', 'Recovery', 'Contract Testing'],
     visualType: 'automation',
     caseStudyUrl: '/projects/content-publishing-automation/',
@@ -78,22 +78,22 @@ export interface ExpertiseArea {
 export const expertiseAreas: ExpertiseArea[] = [
   {
     title: 'Software & Automation',
-    summary: 'Python tools that validate publishing packages, persist intent and reconcile incomplete operations against API readback.',
-    skills: ['Python applications', 'Workflow orchestration', 'SQLite transactions', 'REST APIs', 'Scheduling', 'Data integrity', 'Recovery workflows', 'Integration and contract testing'],
+    summary: 'Python tools that publish reliably: they check what they send, remember what they intended and verify what actually happened.',
+    skills: ['Python applications', 'Workflow orchestration', 'SQLite transactions', 'REST APIs', 'Scheduling', 'Data integrity', 'Recovery workflows', 'Approval workflows', 'Integration and contract testing'],
   },
   {
     title: 'Web Development',
-    summary: 'Custom WordPress platforms and content models, including controlled migrations and responsive interfaces checked in the browser.',
-    skills: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'WordPress', 'WooCommerce', 'Content modelling', 'Migration validation', 'Technical SEO', 'Accessibility verification'],
+    summary: 'Custom WordPress platforms built to last: clear content structure, safe migrations and responsive interfaces tested in the browser.',
+    skills: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'WordPress', 'WooCommerce', 'Leaflet maps and game-data pipelines', 'Content modelling', 'Migration validation', 'Technical SEO', 'Consent-based analytics (GA4)', 'Release verification and rollback', 'Accessibility verification'],
   },
   {
     title: 'Data & Analytics',
-    summary: 'Sales, inventory, profitability and search data used to support reporting and operational decisions.',
+    summary: 'Sales, inventory and search data turned into reports people can act on.',
     skills: ['SQL', 'Data analysis', 'Business and operational data', 'Google Analytics', 'Google Search Console', 'Reporting'],
   },
   {
     title: 'Digital & E-commerce',
-    summary: 'Hands-on experience running an online store and maintaining content platforms, from product structure and acquisition to everyday operations.',
+    summary: 'I ran an online store myself, from product structure and acquisition to daily operations, so I understand what a site has to deliver for the business.',
     skills: ['Shopify', 'WooCommerce', 'E-commerce operations', 'SEO', 'Digital campaigns', 'Content management'],
   },
 ];
@@ -123,6 +123,6 @@ export const experienceItems: ExperienceItem[] = [
   {
     period: 'Current Focus',
     title: 'Web Development & Automation',
-    description: 'Releasing WordPress changes in stages, verifying browser tools and improving how publishing integrations handle incomplete responses.',
+    description: 'Releasing WordPress changes in stages, publishing data-driven map tools and improving how publishing integrations handle incomplete responses.',
   },
 ];
