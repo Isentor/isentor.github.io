@@ -1,0 +1,16 @@
+---
+import { projectStories, storyLabels, type StoryId } from '../../data/projectStories';
+import type { Language } from '../../data/site';
+
+interface Props {
+  id: StoryId;
+  lang?: Language;
+}
+
+const { id, lang = 'en' } = Astro.props;
+---
+
+<div class="premium-transfer">
+  <p><strong>{storyLabels[lang].transfer}</strong> {projectStories[lang][id].transfer}</p>
+  <div class="premium-actions"><slot /></div>
+</div>

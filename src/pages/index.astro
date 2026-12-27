@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RecoveryDemo from '../components/RecoveryDemo.astro';
-import { expertiseAreas, experienceItems, externalLinks, projects } from '../data/portfolio';
+import ProjectStory from '../components/home/ProjectStory.astro';
+import ProjectTransfer from '../components/home/ProjectTransfer.astro';
+import Services from '../components/home/Services.astro';
+import { experienceItems, externalLinks, projects } from '../data/portfolio';
 import { applicationLinks, archolosRelease, grytycyHubUrl, grytycyHomeCapture, lockpickerSolver, sitePaths } from '../data/site';
 import '../styles/premium-home.css';
 
-const title = 'Maurycy Pytel | Digital Products, WordPress & Automation';
-const description = 'Maurycy Pytel designs digital products, builds websites and software, and automates business processes. He has built and run a Shopify store.';
+const title = 'Maurycy Pytel | Websites, WordPress, Automation & Apps';
+const description = 'Maurycy Pytel designs, builds and launches websites, WordPress solutions, automation and web apps. See the projects and get in touch about yours.';
 const canonical = new URL(sitePaths.home, Astro.site).href;
 function getProject(caseStudyUrl: string) {
   const project = projects.find(item => item.caseStudyUrl === caseStudyUrl);
@@ -25,111 +28,124 @@ const publishing = getProject(sitePaths.publishing);
       <section class="premium-wrap premium-hero" aria-labelledby="opening">
         <div class="premium-hero-copy">
           <h1 id="opening">Maurycy Pytel</h1>
-          <p class="premium-hero-specialty">Digital products, WordPress &amp; automation</p>
-          <p class="premium-lead">I build websites, software and digital products, and automate the processes that keep them running.</p>
-          <p class="premium-support">Building and running my own Shopify store taught me to make technical decisions with the needs of the business in mind.</p>
+          <p class="premium-hero-headline">I design, build and launch websites, apps and automation for your business.</p>
+          <p class="premium-lead">You talk directly to the person responsible for the project, from the first conversation to the checks after launch. I have built websites since 2002 and ran my own online store, so I start with what the business needs.</p>
           <div class="premium-actions">
-            <a class="premium-button" href="#projects">View projects</a>
-            <a class="premium-link" href="#contact">Get in touch</a>
+            <a class="premium-button" href="#contact">Tell me about your project</a>
+            <a class="premium-link" href="#projects">View projects</a>
           </div>
+          <p class="premium-support">Hiring for a technical role? <a href="#experience">See my experience</a></p>
         </div>
+        <ul class="premium-focus" role="list" aria-label="Main specialisations">
+          <li><a href="#web-development">Websites &amp; WordPress</a><span>New sites, rebuilds of existing ones, themes and plugins made for a specific need.</span></li>
+          <li><a href="#automation-engineering">Automation &amp; AI</a><span>Software takes over the repetitive work. People keep the decisions.</span></li>
+          <li><a href="#interactive-applications">Apps &amp; integrations</a><span>Search tools, maps and catalogues in the browser, and links between systems.</span></li>
+        </ul>
         <figure class="premium-hero-figure media-frame">
           <figcaption class="media-caption"><strong>Tawerna Gothic</strong><span>Live WordPress platform</span></figcaption>
           <img src="/projects/tawerna-gothic/hero-crop.webp" width="1000" height="700" alt="Tawerna Gothic homepage with a Gothic-themed masthead and an editorial news grid" decoding="async" fetchpriority="high" />
         </figure>
       </section>
 
+      <Services />
+
       <section id="projects" class="premium-projects premium-wrap" aria-labelledby="projects-title">
-        <h2 id="projects-title">Selected Projects</h2>
+        <div class="premium-section-intro">
+          <h2 id="projects-title">Selected Projects</h2>
+          <p>Most of these grew out of gaming sites. The problems are the ones companies have too: years of content, old links, messy data and work that has to be repeated.</p>
+        </div>
         <ul class="premium-project-index">
-          <li><a href="#tawerna"><strong>{tawerna.name}</strong><span>1,017 posts migrated</span></a></li>
-          <li><a href="#grytycy"><strong>{grytycy.name}</strong><span>Staged WordPress rollout</span></a></li>
-          <li><a href="#orchestration"><strong>Dyrygent</strong><span>Qualified AI workflow routing</span></a></li>
-          <li><a href="#publishing"><strong>{publishing.name}</strong><span>Verified scheduling and recovery</span></a></li>
+          <li><a href="#tawerna"><strong>{tawerna.name}</strong><span>Rebuilt with its archive intact</span></a></li>
+          <li><a href="#grytycy"><strong>{grytycy.name}</strong><span>Modernised in stages</span></a></li>
+          <li><a href="#orchestration"><strong>Dyrygent</strong><span>AI agents under human control</span></a></li>
+          <li><a href="#publishing"><strong>{publishing.name}</strong><span>Checks before it retries</span></a></li>
         </ul>
 
         <article id="tawerna" class="premium-project premium-tawerna" aria-labelledby="tawerna-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">Web platform</p>
             <h3 id="tawerna-title">{tawerna.name}</h3>
-            <p>I started the site in 2005. The WordPress rebuild had to preserve years of editorial work while making the archive easier to navigate.</p>
-            <p>{tawerna.details}</p>
-            <div class="premium-actions">
-              <a class="premium-link" aria-label="View case study for Tawerna Gothic" href={tawerna.caseStudyUrl}>{tawerna.caseStudyLabel}</a>
-              <a class="premium-link" aria-label="Visit live site Tawerna Gothic" href={tawerna.liveUrl} target="_blank" rel="noopener noreferrer">{tawerna.liveLabel}</a>
-            </div>
+            <ProjectStory id="tawerna" />
           </div>
           <div class="premium-migration">
-            <p class="premium-kicker">Archive migration audit</p>
+            <h4>Result: archive migration audit</h4>
             <dl>
               <div><dt>Posts migrated</dt><dd>1,017</dd></div>
               <div><dt>URLs audited</dt><dd>9,299</dd></div>
             </dl>
             <p>The audit found no missing migrated posts or differences in the content compared.</p>
           </div>
+          <ProjectTransfer id="tawerna">
+            <a class="premium-link" aria-label="View case study for Tawerna Gothic" href={tawerna.caseStudyUrl}>{tawerna.caseStudyLabel}</a>
+            <a class="premium-link" aria-label="Visit live site Tawerna Gothic" href={tawerna.liveUrl} target="_blank" rel="noopener noreferrer">{tawerna.liveLabel}</a>
+          </ProjectTransfer>
         </article>
 
         <article id="grytycy" class="premium-project premium-grytycy" aria-labelledby="grytycy-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">Web architecture</p>
             <h3 id="grytycy-title">{grytycy.name}</h3>
-            <p>{grytycy.description}</p>
-            <p>{grytycy.details}</p>
-            <div class="premium-actions">
-              <a class="premium-link" aria-label="View case study for Grytycy.pl" href={grytycy.caseStudyUrl}>{grytycy.caseStudyLabel}</a>
-              <a class="premium-link" aria-label="Visit live site Grytycy.pl" href={grytycy.liveUrl} target="_blank" rel="noopener noreferrer">{grytycy.liveLabel}</a>
+            <ProjectStory id="grytycy" />
+          </div>
+          <div class="premium-project-evidence">
+            <figure class="premium-grytycy-figure">
+              <picture class="media-frame">
+                <source media="(max-width: 640px)" srcset={grytycyHomeCapture.mobile} width="390" height="844" />
+                <img src={grytycyHomeCapture.desktop} width="1440" height="900" alt={grytycyHomeCapture.alt} loading="lazy" decoding="async" />
+              </picture>
+              <figcaption class="media-caption">{grytycyHomeCapture.caption}</figcaption>
+            </figure>
+            <div class="premium-rollout">
+              <h4>Result: what shipped</h4>
+              <ul>
+                <li><strong>Content migration</strong><span>451 eligible articles carried over and checked.</span></li>
+                <li><strong>Public frontend</strong><span>Editorial homepage, global search, hubs and article templates live.</span></li>
+                <li><strong>Editorial tooling</strong><span>Grytycy Core supports drafts, card thumbnails and game hubs.</span></li>
+              </ul>
             </div>
           </div>
-          <div class="premium-rollout">
-            <h4>What shipped</h4>
-            <ul>
-              <li><strong>Content migration</strong><span>451 eligible articles carried over and checked.</span></li>
-              <li><strong>Public frontend</strong><span>Editorial homepage, global search, hubs and article templates live.</span></li>
-              <li><strong>Editorial tooling</strong><span>Grytycy Core supports drafts, card thumbnails and game hubs.</span></li>
-            </ul>
+          <ProjectTransfer id="grytycy">
+            <a class="premium-link" aria-label="View case study for Grytycy.pl" href={grytycy.caseStudyUrl}>{grytycy.caseStudyLabel}</a>
+            <a class="premium-link" aria-label="Visit live site Grytycy.pl" href={grytycy.liveUrl} target="_blank" rel="noopener noreferrer">{grytycy.liveLabel}</a>
             <a class="premium-link" href={grytycyHubUrl}>See the GTA VI hub</a>
-          </div>
-          <figure class="premium-grytycy-figure">
-            <picture class="media-frame">
-              <source media="(max-width: 640px)" srcset={grytycyHomeCapture.mobile} width="390" height="844" />
-              <img src={grytycyHomeCapture.desktop} width="1440" height="900" alt={grytycyHomeCapture.alt} loading="lazy" decoding="async" />
-            </picture>
-            <figcaption class="media-caption">{grytycyHomeCapture.caption}</figcaption>
-          </figure>
+          </ProjectTransfer>
         </article>
 
         <article id="orchestration" class="premium-project premium-orchestration" aria-labelledby="orchestration-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">AI systems</p>
             <h3 id="orchestration-title">Dyrygent</h3>
-            <p>I designed a system that routes work to specialist agents, checks dependencies and makes each handoff reviewable. The person accountable for the result can see the evidence before accepting it.</p>
-            <a class="premium-link" aria-label="View case study for AI Workflow Orchestration" href={sitePaths.orchestration}>View case study</a>
+            <ProjectStory id="orchestration" />
           </div>
           <div class="premium-rollout">
-            <h4>What the qualification established</h4>
+            <h4>Result: what the v1.0.0 qualification established</h4>
             <ul>
               <li><strong>Codex</strong><span>12 specialist routes and their first acceptance gates in a fresh checkout.</span></li>
               <li><strong>Claude Code</strong><span>Discovery, command adapters and a simulated handoff. Full execution remains deferred.</span></li>
             </ul>
           </div>
+          <ProjectTransfer id="orchestration">
+            <a class="premium-link" aria-label="View case study for AI Workflow Orchestration" href={sitePaths.orchestration}>View case study</a>
+          </ProjectTransfer>
         </article>
 
         <article id="publishing" class="premium-project premium-publishing" aria-labelledby="publishing-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">Software &amp; automation</p>
             <h3 id="publishing-title">{publishing.name}</h3>
-            <p>{publishing.description}</p>
-            <p>As technical owner and product lead, I designed the architecture, approval gates and recovery checks. Controlled live runs confirmed the scheduling workflow.</p>
-            <a class="premium-link" aria-label="View case study for Content Publishing Automation" href={publishing.caseStudyUrl}>{publishing.caseStudyLabel}</a>
+            <ProjectStory id="publishing" />
           </div>
           <RecoveryDemo />
+          <ProjectTransfer id="publishing">
+            <a class="premium-link" aria-label="View case study for Content Publishing Automation" href={publishing.caseStudyUrl}>{publishing.caseStudyLabel}</a>
+          </ProjectTransfer>
         </article>
       </section>
 
       <section id="applications" class="premium-wrap premium-applications" aria-labelledby="applications-title">
         <div class="premium-applications-intro">
           <h2 id="applications-title">Interactive Maps &amp; Tools</h2>
-          <p>Searchable maps and a browser tool built around how players explore an area, look up an item and work out a lock.</p>
+          <p>Three public tools you can open and try.</p>
         </div>
         <div class="premium-tool-grid">
           <article class="premium-tool-map" aria-labelledby="remake-title">
@@ -138,7 +154,8 @@ const publishing = getProject(sitePaths.publishing);
               <figcaption class="media-caption">Production capture. Map artwork and icons from Gothic Remake.</figcaption>
             </figure>
             <h3 id="remake-title">Gothic Remake Map</h3>
-            <p>Search the Colony and five submaps, filter points by category and share a location. A versioned pipeline turns extracted world data into searchable map records.</p>
+            <p>Players search the Colony and five submaps, filter points and share a link to an exact spot. I led the work from extracted game data to the interface and release checks.</p>
+            <p class="premium-tool-transfer">The same approach suits a map of branches, properties or service points.</p>
             <a class="premium-link" href={applicationLinks.remake}>Open the Gothic Remake map</a>
           </article>
           <article class="premium-tool-lockpicker" aria-labelledby="lockpicker-title">
@@ -147,13 +164,15 @@ const publishing = getProject(sitePaths.publishing);
               <figcaption class="media-caption">Local preview of the result screen.</figcaption>
             </figure>
             <h3 id="lockpicker-title">Lockpicker</h3>
-            <p>I designed the browser interface around <a href={lockpickerSolver.source}>{lockpickerSolver.author}'s solver</a> ({lockpickerSolver.license}).</p>
+            <p>The player enters the clues and gets the moves that open the lock. I designed the browser interface around <a href={lockpickerSolver.source}>{lockpickerSolver.author}'s solver</a> ({lockpickerSolver.license}).</p>
+            <p class="premium-tool-transfer">The same approach suits a calculator, a configurator or a product finder.</p>
             <a class="premium-link" href={applicationLinks.lockpicker}>Open Lockpicker</a>
           </article>
           <article class="premium-tool-archolos" aria-labelledby="archolos-title">
             <div>
               <h3 id="archolos-title">Archolos Map</h3>
-              <p>Players can zoom into the HD atlas, select overlapping markers and find items in an HTML catalogue with a sitemap. The catalogue counts item pages separately from locations on the map.</p>
+              <p>Players zoom into an HD atlas, pick out overlapping markers and look items up in a separate HTML catalogue with a sitemap. Item pages are counted separately from map locations. The map art comes from the mod.</p>
+              <p class="premium-tool-transfer">The same approach suits a large product catalogue or technical documentation.</p>
               <div class="premium-actions">
                 <a class="premium-link" href={applicationLinks.archolos}>Open the Archolos map</a>
                 <a class="premium-link" href={applicationLinks.archolosCatalogue}>Browse the item catalogue</a>
@@ -167,31 +186,10 @@ const publishing = getProject(sitePaths.publishing);
         </div>
       </section>
 
-      <section id="expertise" class="premium-expertise" aria-labelledby="expertise-title">
-        <div class="premium-wrap premium-expertise-layout">
-          <h2 id="expertise-title">What I Do</h2>
-          <div class="premium-competences">
-            {expertiseAreas.map(area => (
-              <div>
-                <h3 id={area.id}>{area.title}</h3>
-                <p>{area.summary}</p>
-                {area.id === 'media-production' && (
-                  <div class="premium-media-results">
-                    <p><strong>Source review and delivery.</strong> I developed and released improvements that report skipped or failed source inputs, retain useful transcript text when timing is unreliable and verify the audio in an existing chapter delivery.</p>
-                    <p><strong>Editing and short-form video.</strong> I built workflow and validation tooling around an existing production runtime. My integration checks caption timing, framing and audio duration, verifies handoffs and has passed GPU tests on a fixture. Listening approval is a separate step.</p>
-                  </div>
-                )}
-                <ul class="premium-skill-list" role="list">{area.skills.map(skill => <li>{skill}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="experience" class="premium-wrap premium-background" aria-labelledby="experience-title">
         <div>
           <h2 id="experience-title">Experience</h2>
-          <p class="premium-lead">I started building sites in 2002. Since then I have run an online store and taken on the design, development and release of more complex digital products.</p>
+          <p class="premium-lead">I combine building software with the experience of running a store. Before I choose the technology, I ask what should change in the business.</p>
         </div>
         <ol class="premium-timeline">
           {experienceItems.map(item => (
@@ -203,9 +201,17 @@ const publishing = getProject(sitePaths.publishing);
       <section id="about" class="premium-wrap premium-background premium-about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <div>
-          <p class="premium-about-lead">I stay with a project from the first decision about what to build through to the checks after launch.</p>
-          <p>I set requirements and acceptance criteria, make technical decisions and contribute to implementation. I use Codex and Claude Code for analysis, coding, testing and documentation. I review the evidence and take responsibility for the result.</p>
+          <p class="premium-about-lead">I take a project from an idea to a working release and check it after launch.</p>
+          <p>I use Codex and Claude Code for analysis, coding, testing and documentation. The requirements, technical decisions and acceptance are mine, and I contribute to the implementation myself. I review the evidence and take responsibility for the result.</p>
           <p>I studied Business Psychology at SWPS. It informs how I write for an audience and design tools for the people who will use and maintain them.</p>
+          <div class="premium-start">
+            <h3 id="start-title">How we would start</h3>
+            <ol aria-labelledby="start-title">
+              <li><strong>You tell me what you want to build or improve.</strong> <span>A few sentences are enough, plus a link to your current site if you have one.</span></li>
+              <li><strong>We agree the scope.</strong> <span>I write down the requirements, the order of work and how we will know it is done.</span></li>
+              <li><strong>I build in stages.</strong> <span>I check each stage before and after release, and risky changes get a rollback plan.</span></li>
+            </ol>
+          </div>
         </div>
       </section>
 

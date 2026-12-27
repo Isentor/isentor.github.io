@@ -1,0 +1,25 @@
+---
+import { pagePath, type Language } from '../../data/site';
+
+interface Props {
+  lang?: Language;
+  text: string;
+}
+
+const { lang = 'en', text } = Astro.props;
+const polish = lang === 'pl';
+const contact = pagePath('home', lang) + '#contact';
+---
+
+<section class="cs-section cs-section-neutral light-section" data-progress-update aria-labelledby="transfer-heading">
+  <div class="container cs-transfer">
+    <div>
+      <span class="micro-label">{polish ? 'ZASTOSOWANIE' : 'YOUR PROJECT'}</span>
+      <h2 id="transfer-heading">{polish ? 'Podobny problem u Ciebie?' : 'Facing something similar?'}</h2>
+    </div>
+    <div>
+      <p>{text}</p>
+      <a class="premium-button" href={contact}>{polish ? 'Opisz mi swój projekt' : 'Tell me about your project'}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import { projectStories, storyLabels, type StoryId } from '../../data/projectStories';
+import type { Language } from '../../data/site';
+
+interface Props {
+  id: StoryId;
+  lang?: Language;
+}
+
+const { id, lang = 'en' } = Astro.props;
+const story = projectStories[lang][id];
+const labels = storyLabels[lang];
+const rows = (['problem', 'solution', 'role', 'result'] as const).filter(key => story[key]);
+---
+
+<dl class="premium-story">
+  {rows.map(key => <div><dt>{labels[key]}</dt><dd>{story[key]}</dd></div>)}
+</dl>

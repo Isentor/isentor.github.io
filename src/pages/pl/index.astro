@@ -1,12 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RecoveryDemo from '../../components/RecoveryDemo.astro';
-import { expertiseAreas, experienceItems, externalLinks, projects } from '../../data/portfolioPl';
+import ProjectStory from '../../components/home/ProjectStory.astro';
+import ProjectTransfer from '../../components/home/ProjectTransfer.astro';
+import Services from '../../components/home/Services.astro';
+import { experienceItems, externalLinks, projects } from '../../data/portfolioPl';
 import { applicationLinks, archolosRelease, grytycyHubUrl, grytycyHomeCapture, lockpickerSolver, polishPaths as sitePaths } from '../../data/site';
 import '../../styles/premium-home.css';
 
-const title = 'Maurycy Pytel | Produkty cyfrowe, WordPress i automatyzacja';
-const description = 'Maurycy Pytel projektuje produkty cyfrowe, tworzy strony i oprogramowanie oraz automatyzuje procesy biznesowe. Zbudował i prowadził własny sklep Shopify.';
+const title = 'Maurycy Pytel | Strony, WordPress, automatyzacja i aplikacje';
+const description = 'Maurycy Pytel projektuje, buduje i wdraża strony internetowe, rozwiązania WordPress, automatyzacje i aplikacje. Zobacz projekty i opisz swój.';
 const canonical = new URL(sitePaths.home, Astro.site).href;
 function getProject(caseStudyUrl: string) {
   const project = projects.find(item => item.caseStudyUrl === caseStudyUrl);
@@ -25,111 +28,124 @@ const publishing = getProject(sitePaths.publishing);
       <section class="premium-wrap premium-hero" aria-labelledby="opening">
         <div class="premium-hero-copy">
           <h1 id="opening">Maurycy Pytel</h1>
-          <p class="premium-hero-specialty">Produkty cyfrowe, WordPress i automatyzacja</p>
-          <p class="premium-lead">Tworzę strony, oprogramowanie i produkty cyfrowe. Automatyzuję procesy, na których opiera się ich codzienna obsługa.</p>
-          <p class="premium-support">Budowa i prowadzenie własnego sklepu Shopify nauczyły mnie podejmować decyzje techniczne z myślą o potrzebach biznesu.</p>
+          <p class="premium-hero-headline">Zaprojektuję, zbuduję i wdrożę Twoją stronę, aplikację lub automatyzację.</p>
+          <p class="premium-lead">Rozmawiasz bezpośrednio z osobą, która odpowiada za projekt od pierwszych ustaleń aż do sprawdzenia, czy po wdrożeniu wszystko działa. Strony tworzę od 2002 roku, prowadziłem też własny sklep internetowy, więc zaczynam od potrzeb firmy.</p>
           <div class="premium-actions">
-            <a class="premium-button" href="#projects">Zobacz projekty</a>
-            <a class="premium-link" href="#contact">Skontaktuj się ze mną</a>
+            <a class="premium-button" href="#contact">Opisz mi swój projekt</a>
+            <a class="premium-link" href="#projects">Zobacz projekty</a>
           </div>
+          <p class="premium-support">Szukasz kogoś do roli technicznej? <a href="#experience">Zobacz moje doświadczenie</a></p>
         </div>
+        <ul class="premium-focus" role="list" aria-label="Główne specjalizacje">
+          <li><a href="#web-development">Strony internetowe i WordPress</a><span>Nowe strony, przebudowa istniejących, motywy i wtyczki pod konkretną potrzebę.</span></li>
+          <li><a href="#automation-engineering">Automatyzacja i AI</a><span>Program przejmuje powtarzalną pracę. Decyzje zostają po stronie ludzi.</span></li>
+          <li><a href="#interactive-applications">Aplikacje i integracje</a><span>Wyszukiwarki, mapy i katalogi w przeglądarce oraz połączenia między systemami.</span></li>
+        </ul>
         <figure class="premium-hero-figure media-frame">
           <figcaption class="media-caption"><strong>Tawerna Gothic</strong><span>Działający serwis WordPress</span></figcaption>
           <img src="/projects/tawerna-gothic/hero-crop.webp" width="1000" height="700" alt="Strona główna Tawerny Gothic z nagłówkiem w stylistyce gry i układem aktualności" decoding="async" fetchpriority="high" />
         </figure>
       </section>
 
+      <Services lang="pl" />
+
       <section id="projects" class="premium-projects premium-wrap" aria-labelledby="projects-title">
-        <h2 id="projects-title">Wybrane projekty</h2>
+        <div class="premium-section-intro">
+          <h2 id="projects-title">Wybrane projekty</h2>
+          <p>Większość tych projektów wyrosła z serwisów o grach. Problemy są te same co w firmach: lata treści, stare linki, nieuporządkowane dane i praca, którą trzeba ciągle powtarzać.</p>
+        </div>
         <ul class="premium-project-index">
-          <li><a href="#tawerna"><strong>{tawerna.name}</strong><span>1 017 przeniesionych wpisów</span></a></li>
-          <li><a href="#grytycy"><strong>{grytycy.name}</strong><span>Etapowa przebudowa WordPressa</span></a></li>
-          <li><a href="#orchestration"><strong>Dyrygent</strong><span>Zweryfikowany przydział zadań AI</span></a></li>
-          <li><a href="#publishing"><strong>{publishing.name}</strong><span>Sprawdzone planowanie i wznawianie</span></a></li>
+          <li><a href="#tawerna"><strong>{tawerna.name}</strong><span>Przebudowa z zachowaniem archiwum</span></a></li>
+          <li><a href="#grytycy"><strong>{grytycy.name}</strong><span>Modernizacja etapami</span></a></li>
+          <li><a href="#orchestration"><strong>Dyrygent</strong><span>Agenci AI pod kontrolą człowieka</span></a></li>
+          <li><a href="#publishing"><strong>{publishing.name}</strong><span>Sprawdza, zanim ponowi wysyłkę</span></a></li>
         </ul>
 
         <article id="tawerna" class="premium-project premium-tawerna" aria-labelledby="tawerna-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">Serwis internetowy</p>
             <h3 id="tawerna-title">{tawerna.name}</h3>
-            <p>Założyłem serwis w 2005 roku. Przy przebudowie na WordPressie chciałem zachować lata pracy redakcyjnej i ułatwić poruszanie się po archiwum.</p>
-            <p>{tawerna.details}</p>
-            <div class="premium-actions">
-              <a class="premium-link" aria-label="Zobacz studium przypadku: Tawerna Gothic" href={tawerna.caseStudyUrl}>{tawerna.caseStudyLabel}</a>
-              <a class="premium-link" aria-label="Otwórz serwis: Tawerna Gothic" href={tawerna.liveUrl} target="_blank" rel="noopener noreferrer">{tawerna.liveLabel}</a>
-            </div>
+            <ProjectStory id="tawerna" lang="pl" />
           </div>
           <div class="premium-migration">
-            <p class="premium-kicker">Audyt migracji archiwum</p>
+            <h4>Wynik: audyt migracji archiwum</h4>
             <dl>
               <div><dt>Przeniesione wpisy</dt><dd>1 017</dd></div>
               <div><dt>Sprawdzone adresy URL</dt><dd>9 299</dd></div>
             </dl>
             <p>Audyt nie wykazał braków wśród przeniesionych wpisów ani różnic w porównanej treści.</p>
           </div>
+          <ProjectTransfer id="tawerna" lang="pl">
+            <a class="premium-link" aria-label="Zobacz studium przypadku: Tawerna Gothic" href={tawerna.caseStudyUrl}>{tawerna.caseStudyLabel}</a>
+            <a class="premium-link" aria-label="Otwórz serwis: Tawerna Gothic" href={tawerna.liveUrl} target="_blank" rel="noopener noreferrer">{tawerna.liveLabel}</a>
+          </ProjectTransfer>
         </article>
 
         <article id="grytycy" class="premium-project premium-grytycy" aria-labelledby="grytycy-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">Architektura serwisu</p>
             <h3 id="grytycy-title">{grytycy.name}</h3>
-            <p>{grytycy.description}</p>
-            <p>{grytycy.details}</p>
-            <div class="premium-actions">
-              <a class="premium-link" aria-label="Zobacz studium przypadku: Grytycy.pl" href={grytycy.caseStudyUrl}>{grytycy.caseStudyLabel}</a>
-              <a class="premium-link" aria-label="Otwórz serwis: Grytycy.pl" href={grytycy.liveUrl} target="_blank" rel="noopener noreferrer">{grytycy.liveLabel}</a>
+            <ProjectStory id="grytycy" lang="pl" />
+          </div>
+          <div class="premium-project-evidence">
+            <figure class="premium-grytycy-figure">
+              <picture class="media-frame">
+                <source media="(max-width: 640px)" srcset={grytycyHomeCapture.mobile} width="390" height="844" />
+                <img src={grytycyHomeCapture.desktop} width="1440" height="900" alt={grytycyHomeCapture.pl.alt} loading="lazy" decoding="async" />
+              </picture>
+              <figcaption class="media-caption">{grytycyHomeCapture.pl.caption}</figcaption>
+            </figure>
+            <div class="premium-rollout">
+              <h4>Wynik: co działa</h4>
+              <ul>
+                <li><strong>Migracja treści</strong><span>451 artykułów objętych migracją przeniesionych i sprawdzonych.</span></li>
+                <li><strong>Publiczny interfejs</strong><span>Działa strona redakcyjna, wyszukiwarka całego serwisu, centra gier i nowe szablony artykułów.</span></li>
+                <li><strong>Narzędzia redakcji</strong><span>Grytycy Core obsługuje szkice, miniatury kart i centra gier.</span></li>
+              </ul>
             </div>
           </div>
-          <div class="premium-rollout">
-            <h4>Co wdrożyłem</h4>
-            <ul>
-              <li><strong>Migracja treści</strong><span>Przeniosłem i sprawdziłem 451 artykułów objętych migracją.</span></li>
-              <li><strong>Publiczny interfejs</strong><span>Działa strona redakcyjna, wyszukiwarka całego serwisu, centra gier i nowe szablony artykułów.</span></li>
-              <li><strong>Narzędzia redakcji</strong><span>Grytycy Core obsługuje szkice, miniatury kart i centra gier.</span></li>
-            </ul>
+          <ProjectTransfer id="grytycy" lang="pl">
+            <a class="premium-link" aria-label="Zobacz studium przypadku: Grytycy.pl" href={grytycy.caseStudyUrl}>{grytycy.caseStudyLabel}</a>
+            <a class="premium-link" aria-label="Otwórz serwis: Grytycy.pl" href={grytycy.liveUrl} target="_blank" rel="noopener noreferrer">{grytycy.liveLabel}</a>
             <a class="premium-link" href={grytycyHubUrl}>Zobacz centrum GTA VI</a>
-          </div>
-          <figure class="premium-grytycy-figure">
-            <picture class="media-frame">
-              <source media="(max-width: 640px)" srcset={grytycyHomeCapture.mobile} width="390" height="844" />
-              <img src={grytycyHomeCapture.desktop} width="1440" height="900" alt={grytycyHomeCapture.pl.alt} loading="lazy" decoding="async" />
-            </picture>
-            <figcaption class="media-caption">{grytycyHomeCapture.pl.caption}</figcaption>
-          </figure>
+          </ProjectTransfer>
         </article>
 
         <article id="orchestration" class="premium-project premium-orchestration" aria-labelledby="orchestration-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">Systemy AI</p>
             <h3 id="orchestration-title">Dyrygent</h3>
-            <p>Zaprojektowałem system, który kieruje zadania do specjalistycznych agentów, sprawdza zależności i pozwala skontrolować każde przekazanie pracy. Osoba odpowiedzialna za wynik ma dostęp do dowodów przed odbiorem.</p>
-            <a class="premium-link" aria-label="Zobacz studium przypadku: Orkiestracja pracy agentów AI" href={sitePaths.orchestration}>Zobacz studium przypadku</a>
+            <ProjectStory id="orchestration" lang="pl" />
           </div>
           <div class="premium-rollout">
-            <h4>Co potwierdziła kwalifikacja</h4>
+            <h4>Wynik: co potwierdziła kwalifikacja v1.0.0</h4>
             <ul>
               <li><strong>Codex</strong><span>12 ścieżek do specjalistów i ich pierwsze punkty odbioru w świeżej kopii repozytorium.</span></li>
               <li><strong>Claude Code</strong><span>Rozpoznawanie umiejętności, adaptery poleceń i symulowane przekazanie. Pełną kwalifikację wykonawczą odłożono.</span></li>
             </ul>
           </div>
+          <ProjectTransfer id="orchestration" lang="pl">
+            <a class="premium-link" aria-label="Zobacz studium przypadku: Orkiestracja pracy agentów AI" href={sitePaths.orchestration}>Zobacz studium przypadku</a>
+          </ProjectTransfer>
         </article>
 
         <article id="publishing" class="premium-project premium-publishing" aria-labelledby="publishing-title">
           <div class="premium-project-copy">
             <p class="premium-kicker">Oprogramowanie i automatyzacja</p>
             <h3 id="publishing-title">{publishing.name}</h3>
-            <p>{publishing.description}</p>
-            <p>Jako właściciel techniczny i lider produktu zaprojektowałem architekturę, zasady zatwierdzania i kontrole przy wznawianiu. Kontrolowane próby na działającej usłudze potwierdziły planowanie publikacji.</p>
-            <a class="premium-link" aria-label="Zobacz studium przypadku: Automatyzacja publikacji treści" href={publishing.caseStudyUrl}>{publishing.caseStudyLabel}</a>
+            <ProjectStory id="publishing" lang="pl" />
           </div>
           <RecoveryDemo lang="pl" />
+          <ProjectTransfer id="publishing" lang="pl">
+            <a class="premium-link" aria-label="Zobacz studium przypadku: Automatyzacja publikacji treści" href={publishing.caseStudyUrl}>{publishing.caseStudyLabel}</a>
+          </ProjectTransfer>
         </article>
       </section>
 
       <section id="applications" class="premium-wrap premium-applications" aria-labelledby="applications-title">
         <div class="premium-applications-intro">
           <h2 id="applications-title">Mapy i narzędzia interaktywne</h2>
-          <p>Mapy z wyszukiwarką i narzędzie przeglądarkowe pomagają graczom odnaleźć miejsce, sprawdzić przedmiot i rozwiązać zamek.</p>
+          <p>Trzy publiczne narzędzia, które możesz otworzyć i sprawdzić.</p>
         </div>
         <div class="premium-tool-grid">
           <article class="premium-tool-map" aria-labelledby="remake-title">
@@ -138,7 +154,8 @@ const publishing = getProject(sitePaths.publishing);
               <figcaption class="media-caption">Zrzut działającej mapy. Podkład i ikony pochodzą z Gothic Remake.</figcaption>
             </figure>
             <h3 id="remake-title">Mapa Gothic Remake</h3>
-            <p>Przeszukuj Kolonię i pięć podmap, filtruj punkty według kategorii i udostępniaj lokalizacje. Wersjonowany proces przetwarza dane świata gry w rekordy dostępne w wyszukiwarce mapy.</p>
+            <p>Gracz przeszukuje Kolonię i pięć podmap, filtruje punkty i wysyła link do konkretnego miejsca. Poprowadziłem całość: od danych wyodrębnionych z gry po interfejs i kontrolę wydań.</p>
+            <p class="premium-tool-transfer">Tak samo można pokazać oddziały firmy, nieruchomości albo punkty serwisowe.</p>
             <a class="premium-link" href={applicationLinks.remake}>Otwórz mapę Gothic Remake</a>
           </article>
           <article class="premium-tool-lockpicker" aria-labelledby="lockpicker-title">
@@ -147,13 +164,15 @@ const publishing = getProject(sitePaths.publishing);
               <figcaption class="media-caption">Lokalny podgląd ekranu z wynikiem.</figcaption>
             </figure>
             <h3 id="lockpicker-title">Lockpicker</h3>
-            <p>Zaprojektowałem interfejs przeglądarkowy wykorzystujący <a href={lockpickerSolver.source}>algorytm Kamila Cieślika</a> na licencji {lockpickerSolver.license}.</p>
+            <p>Gracz wpisuje wskazówki i dostaje ruchy, które otwierają zamek. Zaprojektowałem interfejs przeglądarkowy wykorzystujący <a href={lockpickerSolver.source}>algorytm Kamila Cieślika</a> na licencji {lockpickerSolver.license}.</p>
+            <p class="premium-tool-transfer">Tak samo może działać kalkulator, konfigurator albo dobór produktu.</p>
             <a class="premium-link" href={applicationLinks.lockpicker}>Otwórz Lockpicker</a>
           </article>
           <article class="premium-tool-archolos" aria-labelledby="archolos-title">
             <div>
               <h3 id="archolos-title">Mapa Archolos</h3>
-              <p>W atlasie HD można przybliżać widok i wybierać nakładające się znaczniki. Przedmioty są też dostępne w katalogu HTML z mapą witryny. Strony przedmiotów i lokalizacje na mapie liczę osobno.</p>
+              <p>Gracz przybliża atlas HD, wybiera nakładające się znaczniki i szuka przedmiotów w osobnym katalogu HTML z mapą witryny. Strony przedmiotów liczę oddzielnie od lokalizacji na mapie. Podkład mapy pochodzi z modyfikacji.</p>
+              <p class="premium-tool-transfer">Tak samo można udostępnić duży katalog produktów albo dokumentację techniczną.</p>
               <div class="premium-actions">
                 <a class="premium-link" href={applicationLinks.archolos}>Otwórz mapę Archolos</a>
                 <a class="premium-link" href={applicationLinks.archolosCatalogue}>Przejrzyj katalog przedmiotów</a>
@@ -167,31 +186,10 @@ const publishing = getProject(sitePaths.publishing);
         </div>
       </section>
 
-      <section id="expertise" class="premium-expertise" aria-labelledby="expertise-title">
-        <div class="premium-wrap premium-expertise-layout">
-          <h2 id="expertise-title">Kompetencje</h2>
-          <div class="premium-competences">
-            {expertiseAreas.map(area => (
-              <div>
-                <h3 id={area.id}>{area.title}</h3>
-                <p>{area.summary}</p>
-                {area.id === 'media-production' && (
-                  <div class="premium-media-results">
-                    <p><strong>Sprawdzanie źródeł i plików końcowych.</strong> Opracowałem i wdrożyłem usprawnienia, które wykazują pominięte lub błędne materiały, zachowują użyteczny tekst transkrypcji przy niepewnym czasie i sprawdzają ścieżkę audio w gotowym rozdziale.</p>
-                    <p><strong>Montaż i krótkie formaty.</strong> Na bazie istniejącego środowiska produkcyjnego zbudowałem własne narzędzia do prowadzenia pracy i walidacji. Integracja kontroluje czasy napisów, kadrowanie, długość audio i kompletność przekazanych materiałów. Przeszła testy GPU na zestawie próbnym. Odsłuch pozostaje osobnym etapem odbioru.</p>
-                  </div>
-                )}
-                <ul class="premium-skill-list" role="list">{area.skills.map(skill => <li>{skill}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="experience" class="premium-wrap premium-background" aria-labelledby="experience-title">
         <div>
           <h2 id="experience-title">Doświadczenie</h2>
-          <p class="premium-lead">Pierwsze strony tworzyłem w 2002 roku. Od tego czasu prowadziłem własny sklep internetowy i odpowiadałem za projektowanie, rozwój oraz wdrażanie coraz bardziej złożonych produktów cyfrowych.</p>
+          <p class="premium-lead">Łączę tworzenie oprogramowania z praktyką prowadzenia sklepu. Zanim wybiorę technologię, pytam, co ma się zmienić w firmie.</p>
         </div>
         <ol class="premium-timeline">
           {experienceItems.map(item => (
@@ -203,9 +201,17 @@ const publishing = getProject(sitePaths.publishing);
       <section id="about" class="premium-wrap premium-background premium-about" aria-labelledby="about-title">
         <h2 id="about-title">O mnie</h2>
         <div>
-          <p class="premium-about-lead">Prowadzę projekty od decyzji o tym, co zbudować, po sprawdzenie działania po wdrożeniu.</p>
-          <p>Ustalam wymagania i kryteria odbioru, podejmuję decyzje techniczne i uczestniczę we wdrożeniu. Codexa i Claude Code wykorzystuję do analizy, pisania kodu, testów i dokumentacji. Sprawdzam wyniki i biorę za nie odpowiedzialność.</p>
+          <p class="premium-about-lead">Prowadzę projekt od pomysłu do działającego wdrożenia i sprawdzam go po uruchomieniu.</p>
+          <p>Codexa i Claude Code używam do analizy, pisania kodu, testów i dokumentacji. Wymagania, decyzje techniczne i odbiór należą do mnie, a część wdrożenia wykonuję sam. Sprawdzam wyniki i biorę za nie odpowiedzialność.</p>
           <p>Studiowałem psychologię biznesu na SWPS. To doświadczenie pomaga mi pisać z myślą o odbiorcy i projektować narzędzia dla osób, które będą z nich korzystać i je utrzymywać.</p>
+          <div class="premium-start">
+            <h3 id="start-title">Jak zaczniemy</h3>
+            <ol aria-labelledby="start-title">
+              <li><strong>Piszesz, co chcesz zbudować albo usprawnić.</strong> <span>Wystarczy kilka zdań i link do obecnej strony, jeśli ją masz.</span></li>
+              <li><strong>Ustalamy zakres.</strong> <span>Zapisuję wymagania, kolejność prac i to, po czym poznamy, że całość jest gotowa.</span></li>
+              <li><strong>Buduję etapami.</strong> <span>Każdy etap sprawdzam przed uruchomieniem i po nim, a ryzykowne zmiany mają plan wycofania.</span></li>
+            </ol>
+          </div>
         </div>
       </section>
 

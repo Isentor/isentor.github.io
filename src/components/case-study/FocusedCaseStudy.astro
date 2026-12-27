@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyTransfer from './CaseStudyTransfer.astro';
 import { pagePath, type Language } from '../../data/site';
 import '../../styles/case-study.css';
 
@@ -30,9 +31,10 @@ interface Props {
   status: string;
   statusAsOf: string;
   sections: Section[];
+  transfer: string;
 }
 
-const { lang = 'en', title, description, canonical, category, headline, lead, stack, role, live, status, statusAsOf, sections } = Astro.props;
+const { lang = 'en', title, description, canonical, category, headline, lead, stack, role, live, status, statusAsOf, sections, transfer } = Astro.props;
 const polish = lang === 'pl';
 const projectsUrl = pagePath('home', lang) + '#projects';
 ---
@@ -75,6 +77,7 @@ const projectsUrl = pagePath('home', lang) + '#projects';
       </section>
     ))}
     <slot name="detail" />
+    <CaseStudyTransfer {lang} text={transfer} />
     <section class="cs-final-cta dark-section" aria-labelledby="next-project-heading">
       <div class="container">
         <span class="micro-label">{polish ? "POZOSTAŁE PROJEKTY" : "MORE WORK"}</span>

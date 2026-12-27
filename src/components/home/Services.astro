@@ -1,0 +1,93 @@
+---
+import { expertiseAreas as englishAreas } from '../../data/portfolio';
+import { expertiseAreas as polishAreas } from '../../data/portfolioPl';
+import type { Language } from '../../data/site';
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = 'en' } = Astro.props;
+const areas = lang === 'pl' ? polishAreas : englishAreas;
+const text = lang === 'pl'
+  ? {
+      title: 'W czym mogę pomóc',
+      intro: 'Sześć obszarów, w których pracuję. Przy każdym znajdziesz projekt, na którym możesz to sprawdzić.',
+      result: 'Co dostajesz',
+      proof: 'Zobacz na przykładzie',
+      skills: 'Technologie i metody',
+      unsure: 'Nie wiesz, czego dokładnie potrzebujesz? Opisz problem, a powiem, od czego bym zaczął.',
+      contact: 'Opisz mi swój projekt',
+      mediaProof: 'Własne narzędzia kontroli wokół istniejącego środowiska produkcyjnego. Integracja przeszła testy GPU na zestawie próbnym.',
+      mediaSummary: 'Co zbudowałem',
+      media: [
+        ['Zakres.', 'Tworzę narzędzia do montażu filmów i krótkich formatów. Automatyzuję przegląd źródeł, obróbkę mediów, synchronizację dźwięku i napisów, renderowanie oraz weryfikację plików końcowych. Prototypuję też narzędzia do pionowego wideo.'],
+        ['Sprawdzanie źródeł i plików końcowych.', 'Opracowałem i wdrożyłem usprawnienia, które wykazują pominięte lub błędne materiały, zachowują użyteczny tekst transkrypcji przy niepewnym czasie i sprawdzają ścieżkę audio w gotowym rozdziale.'],
+        ['Montaż i krótkie formaty.', 'Na bazie istniejącego środowiska produkcyjnego zbudowałem własne narzędzia do prowadzenia pracy i walidacji. Integracja kontroluje czasy napisów, kadrowanie, długość audio i kompletność przekazanych materiałów. Przeszła testy GPU na zestawie próbnym. Odsłuch pozostaje osobnym etapem odbioru.'],
+      ],
+    }
+  : {
+      title: 'What I can do for you',
+      intro: 'Six areas I work in. Each one points to a project where you can check it for yourself.',
+      result: 'What you get',
+      proof: 'See it in practice',
+      skills: 'Technologies and methods',
+      unsure: "Not sure what you need? Describe the problem and I'll tell you where I would start.",
+      contact: 'Tell me about your project',
+      mediaProof: 'My own validation tools around an existing production runtime. The integration has passed GPU tests on a fixture.',
+      mediaSummary: 'What I built',
+      media: [
+        ['Scope.', 'I build tools for film and short-form editing. My workflows automate source review, media processing, audio and caption alignment, rendering and delivery checks. I also prototype vertical-video tools.'],
+        ['Source review and delivery.', 'I developed and released improvements that report skipped or failed source inputs, retain useful transcript text when timing is unreliable and verify the audio in an existing chapter delivery.'],
+        ['Editing and short-form video.', 'I built workflow and validation tooling around an existing production runtime. My integration checks caption timing, framing and audio duration, verifies handoffs and has passed GPU tests on a fixture. Listening approval is a separate step.'],
+      ],
+    };
+---
+
+<section id="expertise" class="premium-expertise" aria-labelledby="expertise-title">
+  <div class="premium-wrap">
+    <div class="premium-section-intro">
+      <h2 id="expertise-title">{text.title}</h2>
+      <p>{text.intro}</p>
+    </div>
+    <div class="premium-services">
+      {areas.map(area => (
+        <article class="premium-service" aria-labelledby={area.id}>
+          <div class="premium-service-need">
+            <h3 id={area.id}>{area.title}</h3>
+            <p>{area.need}</p>
+          </div>
+          <div class="premium-service-offer">
+            <p>{area.summary}</p>
+            <p class="premium-service-result"><strong>{text.result}</strong> {area.result}</p>
+            <details>
+              <summary>{text.skills}</summary>
+              <p>{area.skills.join(', ')}.</p>
+            </details>
+          </div>
+          <div class="premium-service-proof">
+            <h4>{text.proof}</h4>
+            {area.proof.length > 0 && (
+              <ul role="list">
+                {area.proof.map(item => <li><a href={item.href}>{item.label}</a><span>{item.text}</span></li>)}
+              </ul>
+            )}
+            {area.id === 'media-production' && (
+              <Fragment>
+                <p>{text.mediaProof}</p>
+                <details>
+                  <summary>{text.mediaSummary}</summary>
+                  {text.media.map(([label, body]) => <p><strong>{label}</strong> {body}</p>)}
+                </details>
+              </Fragment>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="premium-services-close">
+      <p>{text.unsure}</p>
+      <a class="premium-button" href="#contact">{text.contact}</a>
+    </div>
+  </div>
+</section>

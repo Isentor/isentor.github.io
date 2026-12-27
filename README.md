@@ -6,7 +6,7 @@ Live site: [isentor.github.io](https://isentor.github.io)
 
 ## Status
 
-The English and Polish homepages present selected projects, public interactive tools and professional experience. The four case studies cover WordPress rebuilds, a verified publishing integration and the qualification of a multi-agent workflow. Site routes and public project links use stable identifiers in `src/data/site.ts`.
+The English and Polish homepages open with six service areas, then show the projects, public interactive tools and professional experience behind them. Service copy lives in `src/data/portfolio.ts` and `src/data/portfolioPl.ts`, project stories in `src/data/projectStories.ts`. The four case studies cover WordPress rebuilds, a verified publishing integration and the qualification of a multi-agent workflow. Site routes and public project links use stable identifiers in `src/data/site.ts`.
 
 English routes:
 

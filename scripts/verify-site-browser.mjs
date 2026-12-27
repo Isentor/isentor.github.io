@@ -222,7 +222,7 @@ try {
         assert.equal(new URL(page.url()).hash,'#projects');
         journey.push({caseStudy:route,h1,returnTo:'/#projects'});
       }
-      const sections = {Tools:'applications',Expertise:'expertise',Experience:'experience',About:'about',Contact:'contact'};
+      const sections = {Tools:'applications',Services:'expertise',Experience:'experience',About:'about',Contact:'contact'};
       if (baseline && !await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:'Tools',exact:true}).count()) delete sections.Tools;
       for(const [section,id] of Object.entries(sections)){
         await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:section,exact:true}).click();

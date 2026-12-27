@@ -44,8 +44,8 @@ const readAuthoredSource = async (directory) => {
 const authoredSource = (await readAuthoredSource(projectDirectory)).join('\n');
 assert.doesNotMatch(authoredSource, /[\u2013\u2014]/, 'authored source must use only ASCII hyphens');
 
-const homepageTitle = 'Maurycy Pytel | Digital Products, WordPress & Automation';
-const homepageDescription = 'Maurycy Pytel designs digital products, builds websites and software, and automates business processes. He has built and run a Shopify store.';
+const homepageTitle = 'Maurycy Pytel | Websites, WordPress, Automation & Apps';
+const homepageDescription = 'Maurycy Pytel designs, builds and launches websites, WordPress solutions, automation and web apps. See the projects and get in touch about yours.';
 const homepageIds = ['main-content', 'projects', 'applications', 'expertise', 'experience', 'about', 'contact'];
 const homepageText = [
   'Maurycy Pytel',
@@ -53,12 +53,19 @@ const homepageText = [
   'Tawerna Gothic',
   'Grytycy.pl',
   'Content Publishing Automation',
-  'What I Do',
+  'What I can do for you',
+  'I design, build and launch websites, apps and automation for your business.',
   'Gothic Remake Map',
   'Archolos Map',
   'Lockpicker',
-  'WordPress Engineering',
-  'Media Production &amp; Engineering',
+  'Websites &amp; Digital Products',
+  'WordPress, Themes, Plugins &amp; Integrations',
+  'Process Automation &amp; AI Orchestration',
+  'Interactive Applications &amp; Data Engineering',
+  'Audio &amp; Video Production Automation',
+  'E-commerce, Analytics &amp; Business Growth',
+  'Full execution remains deferred.',
+  '451 eligible articles',
   'Shopify Store Owner &amp; Operator',
   'Dyrygent',
   'Since 2002',
@@ -384,6 +391,21 @@ for (const [index, english] of expectedRoutes.entries()) {
     assert.ok(switcher && ['en', 'pl'].every(language => switcher.includes('href="' + new URL(alternates[language]).pathname + '" hreflang="' + language + '"')), file + ': language switch targets');
     assert.equal((switcher.match(/aria-current="page"/g) ?? []).length, 1, file + ': one active locale');
     assert.doesNotMatch(html, /<meta[^>]+content="[^"]*noindex/i, file + ': must be indexable');
+  }
+}
+
+const polishHomepage = generatedPages[htmlFiles.indexOf('pl/index.html')];
+for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Zaprojektuję, zbuduję i wdrożę Twoją stronę, aplikację lub automatyzację.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'Pełną kwalifikację wykonawczą odłożono.', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
+  assert.ok(polishHomepage.includes(text), 'Polish homepage must include: ' + text);
+}
+const serviceIds = ['web-development', 'wordpress-engineering', 'automation-engineering', 'interactive-applications', 'media-production', 'data-and-commerce'];
+for (const [language, html, home] of [['en', homepage, '/'], ['pl', polishHomepage, '/pl/']]) {
+  for (const id of serviceIds) assert.ok(html.includes('<h3 id="' + id + '"'), language + ': service #' + id);
+  assert.ok(html.indexOf('id="expertise"') < html.indexOf('id="projects"'), language + ': the offer must come before the projects');
+  assert.match(html, /<a class="premium-button" href="#contact"/, language + ': the primary hero action must lead to contact');
+  assert.equal((html.match(/<dl class="premium-story"/g) ?? []).length, 4, language + ': every main project must tell its story');
+  for (const route of allRoutes.filter(file => file !== 'index.html' && file !== 'pl/index.html' && file.startsWith('pl/') === (language === 'pl'))) {
+    assert.ok(generatedPages[htmlFiles.indexOf(route)].includes('class="premium-button" href="' + home + '#contact"'), route + ' must lead to contact');
   }
 }
 
