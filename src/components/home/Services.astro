@@ -1,93 +1,83 @@
 ---
-import { expertiseAreas as englishAreas } from '../../data/portfolio';
+import { complementaryAreas, expertiseAreas as englishAreas, type ExpertiseArea } from '../../data/portfolio';
 import { expertiseAreas as polishAreas } from '../../data/portfolioPl';
+import { homeCopy } from '../../data/homeCopy';
 import type { Language } from '../../data/site';
 
 interface Props {
-  lang?: Language;
+  lang: Language;
 }
 
-const { lang = 'en' } = Astro.props;
-const areas = lang === 'pl' ? polishAreas : englishAreas;
-const text = lang === 'pl'
-  ? {
-      title: 'W czym mogę pomóc',
-      intro: 'Sześć obszarów, w których pracuję. Przy każdym znajdziesz projekt, na którym możesz to sprawdzić.',
-      result: 'Co dostajesz',
-      proof: 'Zobacz na przykładzie',
-      skills: 'Technologie i metody',
-      unsure: 'Nie wiesz, czego dokładnie potrzebujesz? Opisz problem, a powiem, od czego bym zaczął.',
-      contact: 'Opisz mi swój projekt',
-      mediaProof: 'Własne narzędzia kontroli wokół istniejącego środowiska produkcyjnego. Integracja przeszła testy GPU na zestawie próbnym.',
-      mediaSummary: 'Co zbudowałem',
-      media: [
-        ['Zakres.', 'Tworzę narzędzia do montażu filmów i krótkich formatów. Automatyzuję przegląd źródeł, obróbkę mediów, synchronizację dźwięku i napisów, renderowanie oraz weryfikację plików końcowych. Prototypuję też narzędzia do pionowego wideo.'],
-        ['Sprawdzanie źródeł i plików końcowych.', 'Opracowałem i wdrożyłem usprawnienia, które wykazują pominięte lub błędne materiały, zachowują użyteczny tekst transkrypcji przy niepewnym czasie i sprawdzają ścieżkę audio w gotowym rozdziale.'],
-        ['Montaż i krótkie formaty.', 'Na bazie istniejącego środowiska produkcyjnego zbudowałem własne narzędzia do prowadzenia pracy i walidacji. Integracja kontroluje czasy napisów, kadrowanie, długość audio i kompletność przekazanych materiałów. Przeszła testy GPU na zestawie próbnym. Odsłuch pozostaje osobnym etapem odbioru.'],
-      ],
-    }
-  : {
-      title: 'What I can do for you',
-      intro: 'Six areas I work in. Each one points to a project where you can check it for yourself.',
-      result: 'What you get',
-      proof: 'See it in practice',
-      skills: 'Technologies and methods',
-      unsure: "Not sure what you need? Describe the problem and I'll tell you where I would start.",
-      contact: 'Tell me about your project',
-      mediaProof: 'My own validation tools around an existing production runtime. The integration has passed GPU tests on a fixture.',
-      mediaSummary: 'What I built',
-      media: [
-        ['Scope.', 'I build tools for film and short-form editing. My workflows automate source review, media processing, audio and caption alignment, rendering and delivery checks. I also prototype vertical-video tools.'],
-        ['Source review and delivery.', 'I developed and released improvements that report skipped or failed source inputs, retain useful transcript text when timing is unreliable and verify the audio in an existing chapter delivery.'],
-        ['Editing and short-form video.', 'I built workflow and validation tooling around an existing production runtime. My integration checks caption timing, framing and audio duration, verifies handoffs and has passed GPU tests on a fixture. Listening approval is a separate step.'],
-      ],
-    };
+const { lang } = Astro.props;
+const areas: ExpertiseArea[] = lang === 'pl' ? polishAreas : englishAreas;
+const main = areas.filter(area => !complementaryAreas.includes(area.id));
+const extra = areas.filter(area => complementaryAreas.includes(area.id));
+const text = homeCopy[lang].offer;
+const thumbnailAlt: Record<string, string> = lang === 'pl'
+  ? { tawerna: 'Strona główna Tawerny Gothic', grytycy: 'Strona główna Grytycy.pl', archolos: 'Fragment mapy Archolos ze znacznikami', lockpicker: 'Wynik w Lockpickerze' }
+  : { tawerna: 'Tawerna Gothic homepage', grytycy: 'Grytycy.pl homepage', archolos: 'Archolos map detail with markers', lockpicker: 'Lockpicker result' };
+const altFor = (image: string) => thumbnailAlt[image.replace(/^.*thumb-|\.webp$/g, '')];
 ---
 
-<section id="expertise" class="premium-expertise" aria-labelledby="expertise-title">
+<section id="expertise" class="home-offer" aria-labelledby="expertise-title">
   <div class="premium-wrap">
-    <div class="premium-section-intro">
+    <div class="home-intro">
       <h2 id="expertise-title">{text.title}</h2>
       <p>{text.intro}</p>
     </div>
-    <div class="premium-services">
-      {areas.map(area => (
-        <article class="premium-service" aria-labelledby={area.id}>
-          <div class="premium-service-need">
-            <h3 id={area.id}>{area.title}</h3>
-            <p>{area.need}</p>
-          </div>
-          <div class="premium-service-offer">
-            <p>{area.summary}</p>
-            <p class="premium-service-result"><strong>{text.result}</strong> {area.result}</p>
-            <details>
-              <summary>{text.skills}</summary>
-              <p>{area.skills.join(', ')}.</p>
-            </details>
-          </div>
-          <div class="premium-service-proof">
+    <div class="offer-grid">
+      {main.map(area => (
+        <article class:list={['offer', { 'offer-dark': area.id === 'automation-engineering' }]} aria-labelledby={area.id}>
+          <h3 id={area.id}>{area.title}</h3>
+          <p class="offer-summary">{area.summary}</p>
+          <div class="offer-proof">
             <h4>{text.proof}</h4>
-            {area.proof.length > 0 && (
-              <ul role="list">
-                {area.proof.map(item => <li><a href={item.href}>{item.label}</a><span>{item.text}</span></li>)}
-              </ul>
-            )}
-            {area.id === 'media-production' && (
-              <Fragment>
-                <p>{text.mediaProof}</p>
-                <details>
-                  <summary>{text.mediaSummary}</summary>
-                  {text.media.map(([label, body]) => <p><strong>{label}</strong> {body}</p>)}
-                </details>
-              </Fragment>
-            )}
+            <ul role="list">
+              {area.proof.map(item => (
+                <li>
+                  {item.image
+                    ? <img src={item.image} width="560" height="280" alt={altFor(item.image)} loading="lazy" decoding="async" />
+                    : <svg viewBox="0 0 96 60" aria-hidden="true"><path d="M20 30h56M66 30v16H42V34" /><rect x="10" y="21" width="18" height="18" rx="2" /><rect x="39" y="21" width="18" height="18" rx="2" /><rect class="last" x="68" y="21" width="18" height="18" rx="2" /></svg>}
+                  <div><a href={item.href}>{item.label}</a><span>{item.text}</span></div>
+                </li>
+              ))}
+            </ul>
           </div>
+          <details>
+            <summary>{text.skills}</summary>
+            <p>{area.skills.join(', ')}.</p>
+          </details>
         </article>
       ))}
     </div>
-    <div class="premium-services-close">
+    <div class="offer-extra">
+      <div class="offer-extra-intro">
+        <p class="offer-extra-title">{text.extra}</p>
+        <p>{text.extraText}</p>
+      </div>
+      {extra.map(area => (
+        <article aria-labelledby={area.id}>
+          <h3 id={area.id}>{area.title}</h3>
+          <p>{area.summary}</p>
+          {area.id === 'media-production'
+            ? <p class="offer-note">{text.mediaProof}</p>
+            : <ul role="list">{area.proof.map(item => <li><a href={item.href}>{item.label}</a><span>{item.text}</span></li>)}</ul>}
+          {area.id === 'media-production' && (
+            <details>
+              <summary>{text.mediaSummary}</summary>
+              {text.media.map(([label, body]) => <p><strong>{label}</strong> {body}</p>)}
+            </details>
+          )}
+          <details>
+            <summary>{text.skills}</summary>
+            <p>{area.skills.join(', ')}.</p>
+          </details>
+        </article>
+      ))}
+    </div>
+    <div class="offer-close">
       <p>{text.unsure}</p>
-      <a class="premium-button" href="#contact">{text.contact}</a>
+      <a class="premium-button" href="#contact">{homeCopy[lang].contact}</a>
     </div>
   </div>
 </section>

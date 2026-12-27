@@ -50,7 +50,7 @@ export const projects: Project[] = [
       'I directed a staged rebuild of this gaming publication, starting with the article model and the URLs readers already used.',
     details:
       'The child theme and Grytycy Core now support a new homepage, global search and hubs that bring related articles together.',
-    technologies: ['WordPress', 'PHP', 'Content Modelling', 'Migration Validation'],
+    technologies: ['WordPress', 'PHP', 'Content Modeling', 'Migration Validation'],
     visualType: 'architecture',
     liveUrl: 'https://grytycy.pl/',
     liveLabel: 'Visit live site',
@@ -75,89 +75,83 @@ export interface Proof {
   label: string;
   href: string;
   text: string;
+  /** Thumbnail of the delivered work, or the name of a drawn mark when there is no public interface. */
+  image?: string;
 }
 
-/** A service: the client's situation first, technology last. */
+/** A service: what I do for the client, what already exists and where to check it. Technology comes last. */
 export interface ExpertiseArea {
   id: string;
   title: string;
-  need: string;
   summary: string;
-  result: string;
   proof: Proof[];
   skills: string[];
 }
+
+const thumbs = '/projects/portfolio-v3/thumb-';
 
 export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'web-development',
     title: 'Websites & Digital Products',
-    need: 'You are starting from scratch, or your current site makes it hard to find anything.',
-    summary: 'I plan how visitors reach what they came for and build the site around that, for phones and desktops alike. On a rebuild I move your content and redirect the old addresses.',
-    result: 'A site that is easy to get around, with your existing content carried over and the old links checked.',
+    summary: 'I design and launch company websites, portals and news sites. When a site needs modernizing, I sort out its structure, move the content and take care of old addresses, mobile layouts and technical SEO.',
     proof: [
-      { label: 'Tawerna Gothic', href: '#tawerna', text: '1,017 posts moved to the new site and 9,299 URLs audited.' },
+      { label: 'Tawerna Gothic', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'A portal rebuilt with its archive: 1,017 posts moved, 9,299 URLs audited.' },
+      { label: 'Grytycy.pl', href: '#grytycy', image: thumbs + 'grytycy.webp', text: 'A publication with 451 migrated articles, modernized in stages.' },
     ],
     skills: ['Website and information architecture', 'HTML, CSS and JavaScript', 'Responsive UI', 'Technical SEO', 'Accessibility testing', 'Release verification and rollback', 'Git and GitHub'],
   },
   {
     id: 'wordpress-engineering',
     title: 'WordPress, Themes, Plugins & Integrations',
-    need: "WordPress can't do what you need, and another off-the-shelf plugin won't fix it.",
-    summary: 'I develop themes and plugins around the way you work, connect WordPress to other systems and migrate content from an older site.',
-    result: 'Editors get tools that match their work, and every change can be checked after it is saved.',
+    summary: 'When an off-the-shelf plugin is not enough, I build themes, plugins and REST API integrations that fit the way your team works.',
     proof: [
-      { label: 'Grytycy.pl', href: '#grytycy', text: 'Grytycy Core brings drafts, card thumbnails and game hubs into one plugin.' },
-      { label: 'Tawerna Gothic', href: '#tawerna', text: 'Tawerna Gothic Bridge checks that WordPress saved the approved draft or update.' },
+      { label: 'Grytycy Core', href: '#grytycy', image: thumbs + 'grytycy.webp', text: 'One plugin for drafts, card thumbnails and game hubs.' },
+      { label: 'Tawerna Gothic Bridge', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'Confirms that WordPress saved the approved change.' },
     ],
-    skills: ['WordPress, PHP and MySQL', 'Content modelling and migration validation', 'Custom plugins and themes', 'WordPress REST API', 'WooCommerce'],
+    skills: ['WordPress, PHP and MySQL', 'Content modeling and migration validation', 'Custom plugins and themes', 'WordPress REST API', 'WooCommerce'],
   },
   {
     id: 'automation-engineering',
     title: 'Process Automation & AI Orchestration',
-    need: 'Someone on the team keeps copying the same data, watching deadlines and checking whether everything went out.',
-    summary: 'I map the process, automate the repetitive steps and mark the points where a person decides. If AI agents are involved, I define what they may do and what they must hand over for approval.',
-    result: 'Less manual work, and a record of what was approved, what ran and where to resume after a failure.',
+    summary: 'I map a process and automate its repetitive steps: data flow, integrations, schedules and quality checks. AI agents get defined tasks and limits, and a person decides at the points we agree on.',
     proof: [
-      { label: 'Content Publishing Automation', href: '#publishing', text: 'A full week of posts scheduled, each one confirmed in the external service.' },
-      { label: 'Dyrygent', href: '#orchestration', text: '12 specialist routes checked in Codex up to the first acceptance gate. A person approves the decisions.' },
+      { label: 'Dyrygent', href: '#orchestration', text: 'Assigns tasks to AI agents and stops for human acceptance.' },
+      { label: 'Content Publishing Automation', href: '#publishing', text: 'Checks the state of the service before it tries again.' },
     ],
     skills: ['Python applications', 'REST APIs', 'SQLite transactions', 'Scheduling and queues', 'Data processing and validation', 'Approval workflows', 'Data integrity and deduplication', 'Integration and contract testing', 'Recovery workflows'],
   },
   {
     id: 'interactive-applications',
-    title: 'Interactive Applications & Data Engineering',
-    need: "You have data in files or another system, but people can't make use of it.",
-    summary: 'I extract and organise the data, then build a browser app around it: a map, a catalogue, a search tool or a calculator.',
-    result: 'People find the answer themselves, filter the results and share a link. The next data update goes through the same checked process.',
+    title: 'Web Applications & Data Processing',
+    summary: 'I turn data from files and other systems into applications people can use in a browser: catalogs, search tools, calculators, maps and configurators.',
     proof: [
-      { label: 'Archolos Map', href: '#archolos-title', text: '16 map sheets and a catalogue with 2,371 item pages.' },
-      { label: 'Gothic Remake Map', href: '#remake-title', text: 'The Colony and five submaps in one search.' },
+      { label: 'Archolos Map', href: '#archolos-title', image: thumbs + 'archolos.webp', text: '16 map sheets and a catalog with 2,371 item pages.' },
+      { label: 'Lockpicker', href: '#lockpicker-title', image: thumbs + 'lockpicker.webp', text: 'A browser calculator that works out a sequence of moves.' },
     ],
     skills: ['Leaflet', 'Data extraction and transformation', 'Map tiles and rendering', 'Search and filtering', 'Versioned data and reproducible releases'],
   },
   {
     id: 'media-production',
     title: 'Audio & Video Production Automation',
-    need: 'Every video means the same chores: reviewing sources, timing captions, exporting and checking files.',
-    summary: 'I automate those steps and adapt the software you already use. That includes short vertical formats, with layouts tested at phone sizes.',
-    result: 'Captions, framing and audio length are checked before the file goes out. A person still does the final listen.',
+    summary: 'I build tools that prepare source material, align audio and captions, render video and check the final files.',
     proof: [],
     skills: ['Media automation', 'Source and transcript validation', 'Caption timing', 'Preview and render QA', 'Delivery verification'],
   },
   {
     id: 'data-and-commerce',
-    title: 'E-commerce, Analytics & Business Growth',
-    need: "You run a shop or a site and can't tell what to improve first.",
-    summary: 'I organise the offer and product pages, set up GA4 and Google Search Console with analytics consent, and use the data to decide which changes come first.',
-    result: 'A list of changes in order of priority, based on your offer, traffic and search data.',
+    title: 'E-commerce, SEO & Business Analytics',
+    summary: "I know a store from the owner's side: the offer, product pages and pricing. I help with SEO, spreadsheets and GA4, so you can see what to improve first.",
     proof: [
-      { label: 'My own Shopify store', href: '#experience', text: 'Assortment, product pages, pricing, promotions, SEO and fulfilment.' },
+      { label: 'My own Shopify store', href: '#experience', text: 'Assortment, product pages, promotions and fulfillment.' },
       { label: 'Grytycy.pl', href: '#grytycy', text: 'Technical SEO and consent-based GA4 on a live site.' },
     ],
     skills: ['Shopify and e-commerce operations', 'Product and content architecture', 'SEO and digital acquisition', 'GA4 and Google Search Console', 'SQL, Excel, dashboards and reporting', 'Digital campaigns and social media workflows'],
   },
 ];
+
+/** Supporting skills. They back up a project and are scoped separately. */
+export const complementaryAreas = ['media-production', 'data-and-commerce'];
 
 export interface ExperienceItem {
   context: string;
@@ -169,16 +163,16 @@ export const experienceItems: ExperienceItem[] = [
   {
     context: 'Since 2002',
     title: 'Websites, CMS & Digital Products',
-    description: 'I have built and managed websites, blogs and digital content since 2002. That grew into custom WordPress platforms, content architecture, migrations, SEO and product ownership. Today I lead releases from the idea to the checks after launch: I set the scope, make the decisions and plan the way back if something fails.',
+    description: 'I started with websites and blogs. That grew into custom WordPress platforms, content architecture, migrations, SEO and product ownership.',
   },
   {
     context: 'Independent business',
     title: 'Shopify Store Owner & Operator',
-    description: 'I built and ran my own Shopify store. I managed the assortment, product pages, pricing and promotions, used SEO and analytics to guide acquisition, and coordinated fulfilment with an external printing partner. I know a shop from the owner\'s side too.',
+    description: 'I built and ran my own store. I handled the assortment, product pages, pricing, promotions, SEO and analytics, and coordinated fulfillment with an external printing partner.',
   },
   {
-    context: 'Current work',
+    context: 'Current projects',
     title: 'Software, Applications & Automation',
-    description: 'I develop plugins, browser applications and data pipelines. I also design publishing and agent workflows, test integrations and verify releases before people depend on them.',
+    description: 'I develop plugins, browser applications and data pipelines, design publishing and AI agent workflows, and test integrations.',
   },
 ];

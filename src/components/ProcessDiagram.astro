@@ -1,0 +1,119 @@
+---
+/** A left-to-right process with an optional correction loop and a stored handoff. Phones get a vertical drawing. */
+interface Step { name: string; note: string }
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  steps: Step[];
+  focal: number;
+  back: { from: number; to: number; label: string };
+  record?: { name: string; note: string; from: number; to: number };
+}
+
+const { slug, title, description, steps, focal, back, record } = Astro.props;
+
+function wrap(text: string, limit: number) {
+  const lines: string[] = [];
+  for (const word of text.split(' ')) {
+    const last = lines.at(-1);
+    if (last && (last + ' ' + word).length <= limit) lines[lines.length - 1] = last + ' ' + word;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+const wide = { w: 184, h: 124, gap: 52, x: 4, y: 76 };
+const wx = (i: number) => wide.x + i * (wide.w + wide.gap);
+const wideWidth = wx(steps.length - 1) + wide.w + 4;
+const wideBottom = wide.y + wide.h;
+const wideHeight = record ? 320 : wideBottom + 8;
+const loop = { a: wx(back.from) + wide.w / 2, b: wx(back.to) + wide.w / 2 };
+const recordBox = record && { x: wx(record.to + 1), w: wx(record.from - 1) + wide.w - wx(record.to + 1), y: 248, h: 68 };
+
+const tall = { x: 36, w: 228, h: 88, gap: 32, y: 4 };
+const ty = (i: number) => tall.y + i * (tall.h + tall.gap);
+const tallRight = tall.x + tall.w;
+const tallEnd = ty(steps.length - 1) + tall.h;
+const tallHeight = tallEnd + (record ? tall.gap + 92 : 0) + 4;
+const recordY = tallEnd + tall.gap;
+---
+
+<div class="process-diagram">
+  <svg class="process-wide" viewBox={`0 0 ${wideWidth} ${wideHeight}`} role="img" aria-labelledby={`${slug}-title ${slug}-desc`}>
+    <title id={`${slug}-title`}>{title}</title>
+    <desc id={`${slug}-desc`}>{description}</desc>
+    <defs>
+      <marker id={`${slug}-arrow`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="tip" points="0 0, 8 3, 0 6" /></marker>
+      <marker id={`${slug}-accent`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="tip-accent" points="0 0, 8 3, 0 6" /></marker>
+    </defs>
+    {steps.slice(1).map((_, i) => <line class="link" x1={wx(i) + wide.w} y1="138" x2={wx(i + 1) - 2} y2="138" marker-end={`url(#${slug}-arrow)`} />)}
+    <path class="link accent" d={`M ${loop.a} ${wide.y} V 44 A 8 8 0 0 0 ${loop.a - 8} 36 H ${loop.b + 8} A 8 8 0 0 0 ${loop.b} 44 V ${wide.y - 2}`} marker-end={`url(#${slug}-accent)`} />
+    <text class="label" x={(loop.a + loop.b) / 2} y="22" text-anchor="middle">{back.label}</text>
+    {record && recordBox && (
+      <Fragment>
+        <path class="link" d={`M ${wx(record.from) + wide.w / 2} ${wideBottom} V 274 A 8 8 0 0 1 ${wx(record.from) + wide.w / 2 - 8} 282 H ${recordBox.x + recordBox.w + 2}`} marker-end={`url(#${slug}-arrow)`} />
+        <path class="link dashed" d={`M ${recordBox.x} 282 H ${wx(record.to) + wide.w / 2 + 8} A 8 8 0 0 1 ${wx(record.to) + wide.w / 2} 274 V ${wideBottom + 2}`} marker-end={`url(#${slug}-arrow)`} />
+        <rect class="node store" x={recordBox.x} y={recordBox.y} width={recordBox.w} height={recordBox.h} rx="6" />
+        <text class="name small" x={recordBox.x + 20} y={recordBox.y + 29}>{record.name}</text>
+        <text class="note" x={recordBox.x + 20} y={recordBox.y + 51}>{record.note}</text>
+      </Fragment>
+    )}
+    {steps.map((step, i) => (
+      <g>
+        <rect class:list={['node', { focal: i === focal }]} x={wx(i)} y={wide.y} width={wide.w} height={wide.h} rx="6" />
+        <text class="name" x={wx(i) + 16} y={wide.y + 38}>{step.name}</text>
+        <text class="note" y={wide.y + 66}>{wrap(step.note, 21).map((line, n) => <tspan x={wx(i) + 16} dy={n ? 20 : 0}>{line}</tspan>)}</text>
+      </g>
+    ))}
+  </svg>
+
+  <svg class="process-tall" viewBox={`0 0 376 ${tallHeight}`} role="img" aria-labelledby={`${slug}-tall-title ${slug}-tall-desc`}>
+    <title id={`${slug}-tall-title`}>{title}</title>
+    <desc id={`${slug}-tall-desc`}>{description}</desc>
+    <defs>
+      <marker id={`${slug}-tall-arrow`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="tip" points="0 0, 8 3, 0 6" /></marker>
+      <marker id={`${slug}-tall-accent`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="tip-accent" points="0 0, 8 3, 0 6" /></marker>
+    </defs>
+    {steps.slice(1).map((_, i) => <line class="link" x1="148" y1={ty(i) + tall.h} x2="148" y2={ty(i + 1) - 2} marker-end={`url(#${slug}-tall-arrow)`} />)}
+    <path class="link accent" d={`M ${tallRight} ${ty(back.from) + 44} H 276 A 8 8 0 0 0 284 ${ty(back.from) + 36} V ${ty(back.to) + 52} A 8 8 0 0 0 276 ${ty(back.to) + 44} H ${tallRight + 2}`} marker-end={`url(#${slug}-tall-accent)`} />
+    <text class="label" y={(ty(back.from) + ty(back.to)) / 2 + 44 - (wrap(back.label, 9).length - 1) * 8}>{wrap(back.label, 9).map((line, n) => <tspan x="292" dy={n ? 17 : 0}>{line}</tspan>)}</text>
+    {record && (
+      <Fragment>
+        <line class="link" x1="148" y1={tallEnd} x2="148" y2={recordY - 2} marker-end={`url(#${slug}-tall-arrow)`} />
+        <path class="link dashed" d={`M ${tall.x} ${recordY + 44} H 20 A 8 8 0 0 1 12 ${recordY + 36} V ${ty(record.to) + 52} A 8 8 0 0 1 20 ${ty(record.to) + 44} H ${tall.x - 2}`} marker-end={`url(#${slug}-tall-arrow)`} />
+        <rect class="node store" x={tall.x} y={recordY} width={tall.w} height="92" rx="6" />
+        <text class="name small" x={tall.x + 16} y={recordY + 28}>{record.name}</text>
+        <text class="note" y={recordY + 51}>{wrap(record.note, 28).map((line, n) => <tspan x={tall.x + 16} dy={n ? 19 : 0}>{line}</tspan>)}</text>
+      </Fragment>
+    )}
+    {steps.map((step, i) => (
+      <g>
+        <rect class:list={['node', { focal: i === focal }]} x={tall.x} y={ty(i)} width={tall.w} height={tall.h} rx="6" />
+        <text class="name" x={tall.x + 16} y={ty(i) + 30}>{step.name}</text>
+        <text class="note" y={ty(i) + 53}>{wrap(step.note, 28).map((line, n) => <tspan x={tall.x + 16} dy={n ? 19 : 0}>{line}</tspan>)}</text>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<style>
+  svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+  .process-tall { display: none; max-width: 25rem; }
+  .node { fill: var(--dark-soft); stroke: var(--line-dark); }
+  .store { fill: var(--graphite); stroke-dasharray: none; }
+  .focal { stroke: var(--amber); stroke-width: 2; }
+  .link { fill: none; stroke: var(--line-dark); stroke-width: 1.5; }
+  .accent { stroke: var(--amber); }
+  .dashed { stroke-dasharray: 5 4; }
+  .tip { fill: var(--line-dark); }
+  .tip-accent { fill: var(--amber); }
+  .name { fill: var(--paper); font: 400 23px var(--serif); letter-spacing: -.02em; }
+  .small { font-size: 19px; }
+  .note, .label { fill: var(--soft-light); font-size: 14px; }
+  .label { fill: var(--amber); font-weight: 650; }
+  @media (max-width: 960px) {
+    .process-wide { display: none; }
+    .process-tall { display: block; }
+  }
+</style>

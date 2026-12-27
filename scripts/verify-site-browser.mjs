@@ -24,16 +24,16 @@ if (server) await new Promise((done,reject)=>{server.once('error',reject);server
 const origin = process.env.PORTFOLIO_QA_URL ?? 'http://127.0.0.1:'+server.address().port;
 const canon = 'https://isentor.github.io';
 const expected = {
-  '/':'Maurycy Pytel',
+  '/':'I build websites and web apps, and automate business processes.',
   '/projects/tawerna-gothic/':'Tawerna Gothic',
   '/projects/grytycy/':'Grytycy.pl',
   '/projects/content-publishing-automation/':'Content Publishing Automation',
-  '/projects/ai-workflow-orchestration/':'AI Workflow Orchestration',
-  '/pl/':'Maurycy Pytel',
+  '/projects/ai-workflow-orchestration/':'Dyrygent: AI agent orchestration',
+  '/pl/':'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.',
   '/pl/projekty/tawerna-gothic/':'Tawerna Gothic',
   '/pl/projekty/grytycy/':'Grytycy.pl',
   '/pl/projekty/automatyzacja-publikacji/':'Automatyzacja publikacji treści',
-  '/pl/projekty/orkiestracja-ai/':'Orkiestracja pracy agentów AI',
+  '/pl/projekty/orkiestracja-ai/':'Dyrygent: orkiestracja agentów AI',
 };
 const result = {origin,baseline,browser:'',routes:{},links:[],external:{},journeys:{},checks:[],failures:[]};
 const validate = (ok,label) => { if (!ok) result.failures.push(label); };
@@ -144,7 +144,8 @@ try {
   }
   await page.close();
 
-  for(const width of [320,390,768,1024,1440]) {
+  // Each width has its own page, so the widths are independent and run side by side.
+  await Promise.all([320,390,768,1024,1440].map(async width => {
     const height=width<=390?844:900;
     const page=await browser.newPage({viewport:{width,height}});
     const logs={console:[],resources:[]};
@@ -242,10 +243,10 @@ try {
       result.journeys[width]=journey;
     }
     await page.close();
-  }
+  }));
 
   if(!baseline) {
-    for(const options of [{javaScriptEnabled:false},{reducedMotion:'reduce'}]) {
+    await Promise.all([{javaScriptEnabled:false},{reducedMotion:'reduce'}].map(async options => {
       const page=await browser.newPage({...options,viewport:{width:390,height:844}});
       for(const route of discovered) {
         await readPage(page,route);
@@ -280,7 +281,7 @@ try {
         result.checks.push({route,mode:options.javaScriptEnabled===false?'no-js':'reduced-motion',keyboard:'PASS'});
       }
       await page.close();
-    }
+    }));
   }
 } finally {
   await writeFile(resolve(output,'results.json'),JSON.stringify(result,null,2)+'\n');

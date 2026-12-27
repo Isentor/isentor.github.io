@@ -44,8 +44,8 @@ const readAuthoredSource = async (directory) => {
 const authoredSource = (await readAuthoredSource(projectDirectory)).join('\n');
 assert.doesNotMatch(authoredSource, /[\u2013\u2014]/, 'authored source must use only ASCII hyphens');
 
-const homepageTitle = 'Maurycy Pytel | Websites, WordPress, Automation & Apps';
-const homepageDescription = 'Maurycy Pytel designs, builds and launches websites, WordPress solutions, automation and web apps. See the projects and get in touch about yours.';
+const homepageTitle = 'Maurycy Pytel | Web Development, WordPress & AI Automation';
+const homepageDescription = 'Websites, WordPress development, web apps with API integrations, and process automation with AI agents. See the projects and tell me about yours.';
 const homepageIds = ['main-content', 'projects', 'applications', 'expertise', 'experience', 'about', 'contact'];
 const homepageText = [
   'Maurycy Pytel',
@@ -54,17 +54,20 @@ const homepageText = [
   'Grytycy.pl',
   'Content Publishing Automation',
   'What I can do for you',
-  'I design, build and launch websites, apps and automation for your business.',
+  'I build websites and web apps, and automate business processes.',
   'Gothic Remake Map',
   'Archolos Map',
   'Lockpicker',
   'Websites &amp; Digital Products',
   'WordPress, Themes, Plugins &amp; Integrations',
   'Process Automation &amp; AI Orchestration',
-  'Interactive Applications &amp; Data Engineering',
+  'Web Applications &amp; Data Processing',
   'Audio &amp; Video Production Automation',
-  'E-commerce, Analytics &amp; Business Growth',
+  'E-commerce, SEO &amp; Business Analytics',
   'Full execution remains deferred.',
+  'Dyrygent v1.0.0: 12 routes verified up to the first acceptance gate.',
+  'Business applications',
+  'Tell me about your project',
   '451 eligible articles',
   'Shopify Store Owner &amp; Operator',
   'Dyrygent',
@@ -143,17 +146,19 @@ for (const name of ['grytycy-home-current-desktop', 'grytycy-home-current-mobile
   assert.ok((await readFile(new URL('.' + source, distDirectory))).byteLength > 0, 'V2 asset must be present in the build');
 }
 assert.ok(homepage.includes('Kamil Cieślik'), 'Lockpicker solver attribution must remain visible');
-assert.match(homepage, /<h1 id="opening">Maurycy Pytel<\/h1>/, 'the hero must introduce Maurycy by name');
+assert.match(homepage, /<h1 id="opening">I build websites and web apps, and automate business processes\.<\/h1>/, 'the offer must be the main heading');
+assert.match(homepage, /<p class="home-signature">Maurycy Pytel<\/p>\s*<h1/, 'the name must stay as a visible signature above the offer');
 for (const state of ['Intent saved', 'Result unknown', 'State check', 'Verified']) {
   assert.ok(homepage.includes(state), 'recovery state must be present: ' + state);
 }
 
-const homepageHeroImage = homepageImages.find((tag) => tag.includes('/projects/tawerna-gothic/hero-crop.webp')) ?? '';
+const homepageHeroImage = homepageImages.find((tag) => tag.includes('src="/projects/portfolio-v3/tawerna-home-960.webp"')) ?? '';
 assert.match(homepageHeroImage, /alt="[^"]+"/, 'homepage proof image must have meaningful alt text');
-assert.match(homepageHeroImage, /width="1000" height="700"/, 'hero image must reserve its natural dimensions');
+assert.match(homepageHeroImage, /width="960" height="600"/, 'hero image must reserve its natural dimensions');
 assert.ok(homepageHeroImage.includes('decoding="async"'), 'hero image must decode asynchronously');
 assert.ok(homepageHeroImage.includes('fetchpriority="high"'), 'homepage hero screenshot must receive high fetch priority');
 assert.ok(!homepageHeroImage.includes('loading="lazy"'), 'homepage hero screenshot must not be lazy loaded');
+assert.equal(homepageImages.filter((tag) => tag.includes('fetchpriority="high"')).length, 1, 'only one homepage image may claim high priority');
 
 for (const anchor of [...homepage.matchAll(/href="#([^"]+)"/g)].map((match) => match[1])) {
   assert.match(homepage, new RegExp(`id="${anchor}"`), `homepage local link #${anchor} must have a target`);
@@ -395,7 +400,7 @@ for (const [index, english] of expectedRoutes.entries()) {
 }
 
 const polishHomepage = generatedPages[htmlFiles.indexOf('pl/index.html')];
-for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Zaprojektuję, zbuduję i wdrożę Twoją stronę, aplikację lub automatyzację.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'Pełną kwalifikację wykonawczą odłożono.', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
+for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.', 'Zastosowania biznesowe', 'Dyrygent v1.0.0: 12 ścieżek zweryfikowanych do pierwszego punktu odbioru.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'Pełną kwalifikację wykonawczą odłożono.', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
   assert.ok(polishHomepage.includes(text), 'Polish homepage must include: ' + text);
 }
 const serviceIds = ['web-development', 'wordpress-engineering', 'automation-engineering', 'interactive-applications', 'media-production', 'data-and-commerce'];
@@ -406,6 +411,33 @@ for (const [language, html, home] of [['en', homepage, '/'], ['pl', polishHomepa
   assert.equal((html.match(/<dl class="premium-story"/g) ?? []).length, 4, language + ': every main project must tell its story');
   for (const route of allRoutes.filter(file => file !== 'index.html' && file !== 'pl/index.html' && file.startsWith('pl/') === (language === 'pl'))) {
     assert.ok(generatedPages[htmlFiles.indexOf(route)].includes('class="premium-button" href="' + home + '#contact"'), route + ' must lead to contact');
+  }
+}
+
+// Every image and srcset candidate must exist in the build.
+for (const source of new Set([...generatedHtml.matchAll(/(?:src|srcset)="([^"]+)"/g)].flatMap((match) => match[1].split(',').map((part) => part.trim().split(' ')[0])).filter((path) => path.startsWith('/projects/')))) {
+  assert.ok((await readFile(new URL('.' + source, distDirectory))).byteLength > 0, 'image must be present in the build: ' + source);
+}
+
+// v1.0.0 is Dyrygent's version. The evidence boundary must stay next to every orchestration page.
+assert.doesNotMatch(generatedHtml, /Codexa? v1\.0\.0/, 'v1.0.0 must not be presented as a Codex version');
+for (const [route, markers] of [
+  ['projects/ai-workflow-orchestration/index.html', ['Verified scope', 'reached the first acceptance gate on all 12 routes', 'Full Claude Code execution qualification remains deferred.', 'refers to Dyrygent, not to Codex']],
+  ['pl/projekty/orkiestracja-ai/index.html', ['Zweryfikowany zakres działania', 'dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach', 'Pełną kwalifikację wykonawczą Claude Code odłożono.', 'to numer Dyrygenta, nie Codexa']],
+]) {
+  const html = generatedPages[htmlFiles.indexOf(route)];
+  for (const marker of markers) assert.ok(html.includes(marker), route + ' must state: ' + marker);
+}
+// Lockpicker is built around another author's MIT solver. The credit and its link must stay on every page that shows it.
+for (const route of ['index.html', 'pl/index.html', 'projects/tawerna-gothic/index.html', 'pl/projekty/tawerna-gothic/index.html']) {
+  const html = generatedPages[htmlFiles.indexOf(route)];
+  assert.match(html, /<a href="https:\/\/github\.com\/kamilcieslik\/gothic-remake-lockbreaker"[^>]*>[^<]*Kamil[^<]* Cieślik[^<]*<\/a>[^.]*MIT/, route + ' must credit the Lockpicker solver author and licence');
+}
+
+for (const [index, html] of generatedPages.entries()) {
+  for (const svg of html.match(/<svg\b[^>]*role="img"[^>]*>/g) ?? []) {
+    const ids = svg.match(/aria-labelledby="([^"]+)"/)?.[1].split(' ') ?? [];
+    assert.ok(ids.length === 2 && ids.every((id) => html.includes('id="' + id + '"')), htmlFiles[index] + ': diagram needs a title and a description');
   }
 }
 

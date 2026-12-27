@@ -981,3 +981,114 @@
 @media (max-width: 810px) {
   .case-study-page .cs-transfer { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* M02: tighter rhythm, readable headings and process bands shared by every case study. */
+.case-study-page { --section-space: clamp(2.35rem, 4.6vw, 4.4rem); }
+.case-study-page .cs-hero-grid { padding-block: clamp(1.75rem, 4vw, 3.75rem); }
+.case-study-page .cs-hero h1 { font-size: clamp(2.4rem, 5vw, 4.7rem); letter-spacing: -.045em; line-height: 1.02; }
+.case-study-page .cs-hero-headline { font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.2; text-wrap: balance; }
+.case-study-page .cs-hero-lead { margin-bottom: 1.5rem; }
+.case-study-page .cs-hero-meta { gap: 1rem 2rem; margin-bottom: 1.6rem; padding-top: 1.2rem; }
+.case-study-page .cs-hero-meta dd { font-size: .95rem; }
+.case-study-page .cs-actions { align-items: center; gap: .6rem 1.4rem; }
+.case-study-page .cs-section-heading h2,
+.case-study-page .cs-two-column h2,
+.case-study-page .cs-final-cta h2,
+.case-study-page .cs-process h2,
+.case-study-page .cs-scope h2 { margin: .7rem 0 1rem; font: 400 clamp(1.8rem, 3.3vw, 2.9rem)/1.1 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+.case-study-page .cs-two-column h2,
+.case-study-page .cs-seo-layout h2,
+.case-study-page .cs-platform-layout h2,
+.case-study-page .cs-foundation-layout h2,
+.case-study-page .cs-lessons-layout h2 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.14; letter-spacing: -.03em; }
+.case-study-page .cs-platform-layout,
+.case-study-page .cs-performance-layout,
+.case-study-page .cs-seo-layout,
+.case-study-page .cs-foundation-layout,
+.case-study-page .cs-lessons-layout { gap: 1.75rem clamp(2rem, 5vw, 4.5rem); }
+.case-study-page .cs-supporting-copy { margin-top: 1.75rem; }
+.case-study-page .cs-supporting-copy p { max-width: 68ch; }
+.case-study-page .cs-metrics > div { padding-block: clamp(1.2rem, 2.4vw, 2rem); }
+.case-study-page .cs-metrics dt { font-size: clamp(2.3rem, 4vw, 3.8rem); }
+.case-study-page .cs-metrics dd { max-width: 24ch; margin-top: .4rem; font-size: .92rem; }
+.case-study-page .cs-facts .cs-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); border: 0; }
+.case-study-page .cs-facts { background: var(--light-soft); }
+.case-study-page .cs-facts .cs-metrics > div { border-bottom: 0; }
+/* Links in running text must read as links. The padding widens the tap area without moving the lines. */
+.case-study-page p > a:not([class]) { padding-block: .65rem; color: var(--graphite); font-weight: 600; text-decoration: underline; text-decoration-color: var(--link-rule); text-underline-offset: 5px; }
+.case-study-page p > a:not([class]):hover { text-decoration-thickness: 2px; }
+@media (min-width: 681px) and (max-width: 1080px) {
+  .case-study-page .cs-platform-branches > li:last-child:nth-child(5) { grid-column: span 2; }
+}
+.case-study-page .cs-editorial-list li { padding-block: .62rem; }
+.case-study-page .cs-editorial-list li::before { top: 1.35rem; }
+.case-study-page .cs-timeline li { padding-top: 1.6rem; }
+.case-study-page .cs-timeline h3 { margin: .5rem 0 .6rem; }
+.case-study-page .cs-ia-diagram { padding: clamp(1rem, 2.5vw, 2rem); }
+.case-study-page .cs-ia-card { padding: clamp(1.1rem, 2.5vw, 2rem); }
+.case-study-page .cs-ia-card h3 { margin: .6rem 0 1rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.case-study-page .cs-ia-equation { padding-block: clamp(1.2rem, 2.5vw, 2rem); }
+.case-study-page .cs-ia-card li, .case-study-page .cs-discovery li, .case-study-page .cs-validation-areas li { font-size: .88rem; }
+.case-study-page .cs-platform-branches ul li { font-size: .84rem; }
+.case-study-page .cs-challenges article { padding: clamp(1.25rem, 2.4vw, 1.9rem); }
+.case-study-page .cs-challenges h3 { margin: .7rem 0 1.1rem; font-size: clamp(1.45rem, 2.1vw, 1.9rem); line-height: 1.16; }
+.case-study-page .cs-challenges dd, .case-study-page .cs-timeline p { font-size: .97rem; }
+.case-study-page .cs-performance-callout > p { font-size: .88rem; }
+.case-study-page .cs-workflow-stages li { min-height: 96px; padding: 1rem 1.1rem; }
+.case-study-page .cs-workflow-roles article { padding: clamp(1.25rem, 3vw, 2.2rem); }
+.case-study-page .cs-workflow-roles h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); }
+.case-study-page .cs-workflow-closing { margin-top: 1.75rem; }
+.case-study-page .cs-wide-closing, .case-study-page .cs-foundation-layout .cs-supporting-copy { padding-top: 1.25rem; }
+
+.case-study-page .cs-metrics-compact > div:nth-child(odd) { padding-left: 0; }
+.case-study-page .cs-diagram-label, .case-study-page .cs-timeline-period, .case-study-page .cs-challenge-number, .case-study-page .cs-challenges dt, .case-study-page .cs-workflow-stages span { font-size: .78rem; letter-spacing: .06em; }
+
+.case-study-page .cs-process { background: var(--graphite); color: var(--paper); }
+.case-study-page .cs-process h2 { margin-top: 0; }
+.case-study-page .cs-process figure { margin: clamp(1.25rem, 3vw, 2.25rem) 0 0; }
+.case-study-page .cs-process figcaption { margin-top: .5rem; color: var(--soft-light); font-size: .88rem; }
+.case-study-page .cs-capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem); margin: clamp(1.75rem, 4vw, 3rem) 0 0; padding-top: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--line-dark); }
+.case-study-page .cs-capabilities dt { color: var(--amber); font-size: 1rem; font-weight: 700; }
+.case-study-page .cs-capabilities dd { margin: .25rem 0 0; color: var(--soft-light); }
+@media (min-width: 640px) and (max-width: 960px) {
+  .case-study-page .cs-process > .container { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 2rem; }
+  .case-study-page .cs-process figure { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .case-study-page .cs-process .cs-capabilities { grid-template-columns: minmax(0, 1fr); align-content: start; margin-top: 1rem; }
+}
+.case-study-page .cs-scope { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 1rem clamp(2rem, 5vw, 4.5rem); }
+.case-study-page .cs-scope h2 { margin-top: 0; }
+.case-study-page .cs-scope dl { margin: 0; }
+.case-study-page .cs-scope dl div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .2rem 1.5rem; padding-block: .95rem; border-top: 1px solid var(--rule); }
+.case-study-page .cs-scope dl div:first-child { padding-top: 0; border-top: 0; }
+.case-study-page .cs-scope dt { color: var(--green); font-weight: 720; }
+.case-study-page .cs-scope dd { margin: 0; }
+
+@media (min-width: 901px) {
+  .case-study-page .cs-text-hero .cs-hero-copy { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); gap: 0 clamp(2rem, 6vw, 5.5rem); }
+  .case-study-page .cs-text-hero .cs-hero-copy > .micro-label, .case-study-page .cs-text-hero h1 { grid-column: 1 / -1; max-width: none; }
+  .case-study-page .cs-text-hero .cs-hero-headline { grid-column: 1; }
+  .case-study-page .cs-text-hero .cs-hero-lead { grid-column: 1; }
+  .case-study-page .cs-text-hero .cs-hero-meta { grid-column: 2; grid-row: 3 / span 3; align-content: start; grid-template-columns: minmax(0, 1fr); gap: .85rem; margin: .35rem 0 0; padding: 0 0 0 1.5rem; border-top: 0; border-left: 1px solid var(--rule); }
+  .case-study-page .cs-text-hero .cs-hero-meta div:nth-child(2) { grid-column: auto; }
+  .case-study-page .cs-text-hero .cs-actions { grid-column: 1; }
+}
+@media (max-width: 900px) {
+  .case-study-page .cs-scope { grid-template-columns: minmax(0, 1fr); }
+  .case-study-page .cs-capabilities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-study-page .cs-hero-headline { max-width: 32ch; }
+}
+@media (max-width: 680px) {
+  .case-study-page .cs-hero h1 { font-size: clamp(2.1rem, 9.6vw, 3rem); overflow-wrap: normal; }
+  .case-study-page .cs-timeline li, .case-study-page .cs-timeline li:nth-child(n + 3) { padding: 0 0 1.5rem 1.5rem; }
+  .case-study-page .cs-capabilities, .case-study-page .cs-scope dl div { grid-template-columns: minmax(0, 1fr); }
+  .case-study-page .cs-facts .cs-metrics > div, .case-study-page .cs-facts .cs-metrics > div:nth-child(3) { padding: 1.1rem .75rem 1.1rem 0; border: 0; }
+  .case-study-page .cs-facts .cs-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-study-page .cs-facts dt { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .case-study-page .cs-facts dd { font-size: .84rem; line-height: 1.35; }
+}
+@media (min-width: 1081px) {
+  .case-study-page .cs-workflow-stages li:nth-child(5n)::after { content: none; }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .case-study-page .cs-workflow-stages li:nth-child(3n)::after { content: none; }
+}

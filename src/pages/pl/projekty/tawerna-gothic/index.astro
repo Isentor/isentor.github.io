@@ -37,6 +37,9 @@ import '../../../../styles/case-study.css';
 <BaseLayout lang="pl" title={caseStudySeo.title} description={caseStudySeo.description} canonical={new URL(sitePaths.tawerna, Astro.site).href}>
   <main id="main-content" tabindex="-1" class="case-study-page">
     <CaseStudyHero lang="pl" {hero} />
+    <section class="cs-facts light-section" data-progress-update aria-label="Najważniejsze wyniki migracji">
+      <div class="container"><CaseStudyMetrics metrics={[{ value: '1 017', label: 'Przeniesione i zweryfikowane wpisy' }, { value: '9 299', label: 'Sprawdzone adresy URL' }, { value: '0', label: 'Brakujące wpisy w audycie końcowym' }]} /></div>
+    </section>
 
     <section class="cs-section cs-overview light-section" aria-label="Omówienie projektu i roli">
       <div class="container cs-two-column">

@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProcessDiagram from '../ProcessDiagram.astro';
+import RecoveryDemo from '../RecoveryDemo.astro';
+import ProjectStory from './ProjectStory.astro';
+import ProjectTransfer from './ProjectTransfer.astro';
+import Services from './Services.astro';
+import { experienceItems as englishExperience } from '../../data/portfolio';
+import { experienceItems as polishExperience } from '../../data/portfolioPl';
+import { homeCopy } from '../../data/homeCopy';
+import { orchestrationProcess } from '../../data/processes';
+import { applicationLinks, archolosCapture, archolosRelease, grytycyHomeCapture, grytycyHubUrl, lockpickerSolver, pagePath, type Language } from '../../data/site';
+import '../../styles/premium-home.css';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const text = homeCopy[lang];
+const { projects, tools } = text;
+const process = orchestrationProcess[lang];
+const experienceItems = lang === 'pl' ? polishExperience : englishExperience;
+const canonical = new URL(pagePath('home', lang), Astro.site).href;
+const grytycyText = lang === 'pl' ? grytycyHomeCapture.pl : grytycyHomeCapture;
+const archolosText = lang === 'pl' ? archolosCapture.pl : archolosCapture;
+const publishingName = lang === 'pl' ? 'Automatyzacja publikacji treści' : 'Content Publishing Automation';
+---
+
+<BaseLayout title={text.title} description={text.description} {canonical} {lang}>
+  <div class="premium-home">
+    <main id="main-content" tabindex="-1">
+      <section class="premium-wrap home-hero" aria-labelledby="opening">
+        <p class="home-signature">Maurycy Pytel</p>
+        <h1 id="opening">{text.headline}</h1>
+        <div class="home-hero-copy">
+          <p class="home-lead">{text.lead}</p>
+          <div>
+            <div class="premium-actions">
+              <a class="premium-button" href="#contact">{text.contact}</a>
+              <a class="premium-link" href="#projects">{text.seeProjects}</a>
+            </div>
+            <p class="home-hiring">{text.hiring} <a href="#experience">{text.seeExperience}</a></p>
+          </div>
+        </div>
+        <ul class="home-focus" role="list" aria-label={text.focusLabel}>
+          <li>
+            <div class="focus-visual media-frame">
+              <img src="/projects/portfolio-v3/tawerna-home-960.webp" srcset="/projects/portfolio-v3/tawerna-home-560.webp 560w, /projects/portfolio-v3/tawerna-home-960.webp 960w" sizes="(max-width: 640px) 36vw, (max-width: 1280px) 40vw, 480px" width="960" height="600" alt={text.focus.web.alt} decoding="async" fetchpriority="high" />
+            </div>
+            <div><a href="#web-development">{text.focus.web.title}</a><span>{text.focus.web.text}</span></div>
+          </li>
+          <li>
+            <div class="focus-visual media-frame focus-process" aria-hidden="true">
+              <ol>{process.steps.map(step => <li>{step.name}</li>)}</ol>
+            </div>
+            <div><a href="#automation-engineering">{text.focus.automation.title}</a><span>{text.focus.automation.text}</span></div>
+          </li>
+          <li>
+            <div class="focus-visual media-frame">
+              <img src="/projects/portfolio-v3/map-detail-704.webp" srcset="/projects/portfolio-v3/map-detail-400.webp 400w, /projects/portfolio-v3/map-detail-704.webp 704w" sizes="(max-width: 640px) 36vw, 360px" width="704" height="440" alt={text.focus.apps.alt} decoding="async" />
+            </div>
+            <div><a href="#interactive-applications">{text.focus.apps.title}</a><span>{text.focus.apps.text}</span></div>
+          </li>
+        </ul>
+      </section>
+
+      <Services {lang} />
+
+      <section id="projects" class="home-projects" aria-labelledby="projects-title">
+        <div class="premium-wrap home-intro">
+          <h2 id="projects-title">{projects.title}</h2>
+          <p>{projects.intro}</p>
+        </div>
+
+        <article id="tawerna" class="premium-wrap project project-tawerna" aria-labelledby="tawerna-title">
+          <header>
+            <p class="project-kicker">{projects.tawerna.kicker}</p>
+            <h3 id="tawerna-title">Tawerna Gothic</h3>
+          </header>
+          <div class="project-stats">
+            <dl>{projects.tawerna.stats.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+            <p>{projects.tawerna.audit}</p>
+          </div>
+          <figure class="project-pair">
+            <img class="media-frame" src="/projects/tawerna-gothic/case-study/gothic-remake-hub-desktop.webp" width="1440" height="900" alt={projects.tawerna.desktopAlt} loading="lazy" decoding="async" />
+            <img class="media-frame" src="/projects/tawerna-gothic/case-study/gothic-remake-hub-mobile.webp" width="390" height="844" alt={projects.tawerna.mobileAlt} loading="lazy" decoding="async" />
+            <figcaption class="media-caption">{projects.tawerna.caption}</figcaption>
+          </figure>
+          <ProjectStory id="tawerna" {lang} />
+          <ProjectTransfer id="tawerna" {lang}>
+            <a class="premium-link" aria-label={projects.tawerna.caseLabel} href={pagePath('tawerna', lang)}>{projects.openCase}</a>
+            <a class="premium-link" aria-label={projects.tawerna.liveLabel} href="https://tawerna-gothic.pl" target="_blank" rel="noopener noreferrer">{projects.tawerna.live}</a>
+          </ProjectTransfer>
+        </article>
+
+        <article id="orchestration" class="project-dark" aria-labelledby="orchestration-title">
+          <div class="premium-wrap project project-orchestration">
+            <header>
+              <h3 id="orchestration-title">{projects.orchestration.name}</h3>
+              <p class="project-subtitle">{projects.orchestration.subtitle}</p>
+            </header>
+            <p class="project-lead">{projects.orchestration.lead}</p>
+            <figure class="project-diagram">
+              <ProcessDiagram slug="orchestration" {...process} />
+              <figcaption class="media-caption">{projects.orchestration.diagram}</figcaption>
+            </figure>
+            <ProjectStory id="orchestration" {lang} />
+            <div class="project-scope">
+              <h4>{projects.orchestration.scope}</h4>
+              <ul role="list">{projects.orchestration.scopeItems.map(([label, body]) => <li><strong>{label}</strong><span>{body}</span></li>)}</ul>
+            </div>
+            <ProjectTransfer id="orchestration" {lang}>
+              <a class="premium-button premium-button-amber" aria-label={projects.orchestration.caseLabel} href={pagePath('orchestration', lang)}>{projects.openCase}</a>
+            </ProjectTransfer>
+          </div>
+        </article>
+
+        <article id="grytycy" class="premium-wrap project project-grytycy" aria-labelledby="grytycy-title">
+          <div class="project-copy">
+            <p class="project-kicker">{projects.grytycy.kicker}</p>
+            <h3 id="grytycy-title">Grytycy.pl</h3>
+            <ProjectStory id="grytycy" {lang} />
+          </div>
+          <figure>
+            <picture class="media-frame">
+              <source media="(max-width: 640px)" srcset={grytycyHomeCapture.mobile} width="390" height="844" />
+              <img src={grytycyHomeCapture.desktop} width="1440" height="900" alt={grytycyText.alt} loading="lazy" decoding="async" />
+            </picture>
+            <figcaption class="media-caption">{grytycyText.caption}</figcaption>
+          </figure>
+          <div class="project-shipped">
+            <h4>{projects.grytycy.shipped}</h4>
+            <ul role="list">{projects.grytycy.items.map(([label, body]) => <li><strong>{label}</strong><span>{body}</span></li>)}</ul>
+          </div>
+          <ProjectTransfer id="grytycy" {lang}>
+            <a class="premium-link" aria-label={projects.grytycy.caseLabel} href={pagePath('grytycy', lang)}>{projects.openCase}</a>
+            <a class="premium-link" aria-label={projects.grytycy.liveLabel} href="https://grytycy.pl/" target="_blank" rel="noopener noreferrer">{projects.grytycy.live}</a>
+            <a class="premium-link" href={grytycyHubUrl}>{projects.grytycy.hub}</a>
+          </ProjectTransfer>
+        </article>
+
+        <article id="publishing" class="premium-wrap project project-publishing" aria-labelledby="publishing-title">
+          <div class="project-copy">
+            <p class="project-kicker">{projects.publishing.kicker}</p>
+            <h3 id="publishing-title">{publishingName}</h3>
+            <ProjectStory id="publishing" {lang} />
+          </div>
+          <RecoveryDemo {lang} />
+          <ProjectTransfer id="publishing" {lang}>
+            <a class="premium-link" aria-label={projects.publishing.caseLabel} href={pagePath('publishing', lang)}>{projects.openCase}</a>
+          </ProjectTransfer>
+        </article>
+      </section>
+
+      <section id="applications" class="home-tools" aria-labelledby="applications-title">
+        <div class="premium-wrap">
+          <div class="home-intro">
+            <h2 id="applications-title">{tools.title}</h2>
+            <p>{tools.intro}</p>
+          </div>
+          <div class="tool-grid">
+            <article class="tool tool-archolos" aria-labelledby="archolos-title">
+              <figure>
+                <img class="media-frame" src={archolosCapture.src} srcset={archolosCapture.srcset} sizes="(max-width: 900px) 92vw, 780px" width="1280" height="800" alt={archolosText.alt} loading="lazy" decoding="async" />
+                <figcaption class="media-caption">{archolosText.caption}</figcaption>
+              </figure>
+              <div class="tool-copy">
+                <h3 id="archolos-title">{tools.archolos.title}</h3>
+                <p>{tools.archolos.text}</p>
+                <p class="tool-use">{tools.archolos.use}</p>
+                <div class="premium-actions">
+                  <a class="premium-link" href={applicationLinks.archolos}>{tools.archolos.open}</a>
+                  <a class="premium-link" href={applicationLinks.archolosCatalogue}>{tools.archolos.catalog}</a>
+                </div>
+              </div>
+              <dl class="tool-stats">
+                <div><dt>{tools.archolos.sheets}</dt><dd>{archolosRelease.mapSheets}</dd></div>
+                <div><dt>{tools.archolos.pages}</dt><dd>{archolosRelease.itemPages.toLocaleString(lang === 'pl' ? 'pl-PL' : 'en', { useGrouping: true })}</dd></div>
+              </dl>
+            </article>
+            <article class="tool tool-lockpicker" aria-labelledby="lockpicker-title">
+              <figure>
+                <img class="media-frame" src="/projects/portfolio-v2/lockpicker.webp" width="390" height="844" alt={tools.lockpicker.alt} loading="lazy" decoding="async" />
+                <figcaption class="media-caption">{tools.lockpicker.caption}</figcaption>
+              </figure>
+              <div class="tool-copy">
+                <h3 id="lockpicker-title">{tools.lockpicker.title}</h3>
+                <p>{tools.lockpicker.before} <a href={lockpickerSolver.source}>{tools.lockpicker.link}</a> {tools.lockpicker.after}</p>
+                <p class="tool-use">{tools.lockpicker.use}</p>
+                <a class="premium-link" href={applicationLinks.lockpicker}>{tools.lockpicker.open}</a>
+              </div>
+            </article>
+            <article class="tool tool-remake" aria-labelledby="remake-title">
+              <figure>
+                <img class="media-frame" src="/projects/portfolio-v2/map.webp" srcset="/projects/portfolio-v2/map-mobile.webp 640w, /projects/portfolio-v2/map.webp 1100w" sizes="(max-width: 640px) 92vw, 420px" width="1100" height="653" alt={tools.remake.alt} loading="lazy" decoding="async" />
+                <figcaption class="media-caption">{tools.remake.caption}</figcaption>
+              </figure>
+              <div class="tool-copy">
+                <h3 id="remake-title">{tools.remake.title}</h3>
+                <p>{tools.remake.text}</p>
+                <p class="tool-use">{tools.remake.use}</p>
+                <a class="premium-link" href={applicationLinks.remake}>{tools.remake.open}</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="premium-wrap home-split" aria-labelledby="experience-title">
+        <div>
+          <h2 id="experience-title">{text.experience.title}</h2>
+          <p class="home-lead">{text.experience.lead}</p>
+        </div>
+        <ol class="home-timeline" role="list">
+          {experienceItems.map(item => (
+            <li><p class="home-period">{item.context}</p><div><h3>{item.title}</h3><p>{item.description}</p></div></li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="about" class="premium-wrap home-split home-about" aria-labelledby="about-title">
+        <h2 id="about-title">{text.about.title}</h2>
+        <div>
+          <p class="home-about-lead">{text.about.lead}</p>
+          {text.about.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        </div>
+        <div class="home-start">
+          <h3 id="start-title">{text.start.title}</h3>
+          <ol role="list" aria-labelledby="start-title">
+            {text.start.steps.map(([step, detail]) => <li><strong>{step}</strong> <span>{detail}</span></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

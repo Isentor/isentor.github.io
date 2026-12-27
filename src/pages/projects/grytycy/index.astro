@@ -5,7 +5,7 @@ import { grytycyHubUrl, grytycyHomeCapture, grytycyNotFoundCapture, sitePaths } 
 const sections = [
   {
     label: 'THE REBUILD',
-    title: 'Keep the Archive Working',
+    title: 'An archive preserved through the rebuild',
     paragraphs: [
       'Grytycy.pl had years of published articles and URLs readers already used. I led the rebuild in stages: settle the content model and redirects, then replace the public layouts in releases we could verify independently.',
       'As technical owner and product lead, I set the requirements, made decisions about the content model and routes, directed the work and accepted each release.',
@@ -13,15 +13,15 @@ const sections = [
   },
   {
     label: 'MIGRATION',
-    title: 'Prove That the Content Arrived',
+    title: '451 articles checked after the move',
     paragraphs: [
       'Grytycy Core gives each article a consistent identity, topic and format. The migration checked all 451 articles in scope for the right classification and duplicate records. A separate readback verified the result on the live site.',
-      'I kept earlier entry points working by normalising legacy hub and search parameters and checking that redirects landed in one step. The regression checks covered existing routes and their canonical URLs.',
+      'I kept earlier entry points working by normalizing legacy hub and search parameters and checking that redirects landed in one step. The regression checks covered existing routes and their canonical URLs.',
     ],
   },
   {
     label: 'WORDPRESS ENGINEERING',
-    title: 'Give Editors a Common Set of Tools',
+    title: 'One set of tools for editors',
     paragraphs: [
       'I directed development of the child theme and Grytycy Core. The PHP and MySQL backend gives editorial content a shared structure. The responsive theme presents it consistently across the homepage, global search, archives, articles and game hubs.',
       'Core exposes REST endpoints for approved draft and hub operations. It reads drafts back to verify what was saved, generates card thumbnails and attaches existing coverage to hubs with the right format. The GTA VI hub collects news and guides under one public address.',
@@ -30,7 +30,7 @@ const sections = [
   },
   {
     label: 'DELIVERY IN STAGES',
-    title: 'Verify Each Piece of the Rollout',
+    title: 'Each release checked on its own',
     paragraphs: [
       'The responsive foundation shipped in October. It was checked on seven routes at six screen sizes, with no serious findings in that accessibility run. The new homepage, search, hubs, article pages, archives and 404 template followed in stages with a rollback plan.',
       'Keyboard testing found controls hidden behind the fixed header. I reproduced the failure with the previous styles to check that the correction addressed it. Integration tests and live checks covered the route and publishing changes.',
@@ -38,7 +38,7 @@ const sections = [
   },
   {
     label: 'SEARCH AND ANALYTICS',
-    title: 'Help Readers Find the Right Version',
+    title: 'One clear address for each page',
     paragraphs: [
       'The SEO work covered indexing rules, canonical links, structured data and social previews. Article metadata can credit an individual or the publication. I also introduced consent-based GA4 analytics and kept search results out of measurement.',
       'A privacy-policy page and the site identity shipped alongside the new templates. Each rollout had its own checks, so a staging result and a verified live release could be reviewed on their own evidence.',
@@ -48,18 +48,23 @@ const sections = [
 ---
 
 <FocusedCaseStudy
-  transfer="If your site has articles, products or addresses that people already rely on, it can be modernised in stages. We decide what has to stay, I plan the redirects and each release gets its own checks."
+  transfer="If your site has articles, products or addresses that people already rely on, it can be modernized in stages. We decide what has to stay, I plan the redirects and each release gets its own checks."
   title="Grytycy.pl"
   description="How Maurycy Pytel led the Grytycy.pl rebuild, verified the migration of 451 articles and delivered custom WordPress tooling."
   canonical={new URL(sitePaths.grytycy, Astro.site).href}
   category="WEB ARCHITECTURE"
   headline="A new publication built around an archive worth keeping."
   lead="I led the rebuild from the article model and migration through to the new homepage, search and game hubs."
-  stack="WordPress · PHP · MySQL · Responsive UI · Integration Testing · Technical SEO"
+  stack="WordPress, PHP, MySQL, responsive UI, integration testing, technical SEO"
   role={'Technical Owner & Product Lead'}
   live={{ label: "Visit Grytycy.pl", href: "https://grytycy.pl/" }}
   statusAsOf="December 2026"
   status="Frontend, search visibility, consent-based analytics and game hubs live."
+  facts={[
+    { value: '451', label: 'Articles migrated and checked' },
+    { value: '7', label: 'Pages in the accessibility run' },
+    { value: '6', label: 'Screen sizes checked on each page' },
+  ]}
   {sections}
 >
   <figure slot="visual" class="media-frame cs-hero-evidence">
@@ -72,7 +77,7 @@ const sections = [
   <section slot="detail" class="cs-section light-section" aria-labelledby="grytycy-404-heading">
     <div class="container cs-two-column">
       <div class="cs-supporting-copy">
-        <h2 id="grytycy-404-heading">A Way Back After a Broken Link</h2>
+        <h2 id="grytycy-404-heading">A way back after a broken link</h2>
         <p>The custom 404 template gives readers site search and direct links to the main sections when an address no longer resolves.</p>
       </div>
       <figure class="media-frame cs-supporting-evidence">

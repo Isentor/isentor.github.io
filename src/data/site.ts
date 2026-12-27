@@ -31,6 +31,14 @@ export const grytycyNotFoundCapture = {
   pl: { alt: 'Własna strona 404 Grytycy.pl z wyszukiwarką i linkami do głównych działów', caption: 'Zrzut działającego Grytycy.pl. Strona 404 pomaga wrócić do treści przez wyszukiwarkę i linki do działów.' },
 } as const;
 
+export const archolosCapture = {
+  src: '/projects/portfolio-v3/archolos-1280.webp',
+  srcset: '/projects/portfolio-v3/archolos-720.webp 720w, /projects/portfolio-v3/archolos-1280.webp 1280w',
+  alt: 'Archolos interactive map with item categories, search and numbered marker groups',
+  caption: 'Live application, December 2026. Map artwork from The Chronicles of Myrtana: Archolos.',
+  pl: { alt: 'Interaktywna mapa Archolos z kategoriami, wyszukiwarką i grupami znaczników', caption: 'Działająca aplikacja, grudzień 2026. Podkład mapy pochodzi z modyfikacji Kroniki Myrtany: Archolos.' },
+} as const;
+
 export const archolosRelease = {
   version: '0.6.9',
   mapSheets: 16,

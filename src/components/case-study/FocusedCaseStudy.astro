@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyMetrics from './CaseStudyMetrics.astro';
 import CaseStudyTransfer from './CaseStudyTransfer.astro';
+import ProcessDiagram from '../ProcessDiagram.astro';
+import { orchestrationProcess, publishingProcess } from '../../data/processes';
 import { pagePath, type Language } from '../../data/site';
 import '../../styles/case-study.css';
 
@@ -17,6 +20,8 @@ interface Section {
   links?: CaseStudyLink[];
 }
 
+type Labelled = readonly [label: string, text: string];
+
 interface Props {
   lang?: Language;
   title: string;
@@ -32,9 +37,15 @@ interface Props {
   statusAsOf: string;
   sections: Section[];
   transfer: string;
+  /** Key figures shown right after the opening. */
+  facts?: { value: string; label: string }[];
+  /** Process drawing with its heading, note and optional list of what the process covers. */
+  process?: { slug: string; data: (typeof orchestrationProcess)['en'] | (typeof publishingProcess)['en']; title: string; note: string; items?: Labelled[] };
+  /** What has actually been verified, separate from the design description. */
+  scope?: { title: string; items: Labelled[] };
 }
 
-const { lang = 'en', title, description, canonical, category, headline, lead, stack, role, live, status, statusAsOf, sections, transfer } = Astro.props;
+const { lang = 'en', title, description, canonical, category, headline, lead, stack, role, live, status, statusAsOf, sections, transfer, facts, process, scope } = Astro.props;
 const polish = lang === 'pl';
 const projectsUrl = pagePath('home', lang) + '#projects';
 ---
@@ -54,6 +65,7 @@ const projectsUrl = pagePath('home', lang) + '#projects';
             <div><dt>Status / {statusAsOf}</dt><dd>{status}</dd></div>
           </dl>
           <div class="cs-actions">
+            <a class="premium-button" href={pagePath('home', lang) + '#contact'}>{polish ? 'Opowiedz o swoim projekcie' : 'Tell me about your project'}</a>
             <a class="premium-link" href={projectsUrl}>{polish ? "Wróć do projektów" : "Back to projects"}</a>
             {live && <a class="premium-link" href={live.href}>{live.label}</a>}
           </div>
@@ -61,6 +73,27 @@ const projectsUrl = pagePath('home', lang) + '#projects';
         <slot name="visual" />
       </div>
     </section>
+    {facts && <div class="cs-facts light-section"><div class="container"><CaseStudyMetrics metrics={facts} /></div></div>}
+    {process && (
+      <section class="cs-section cs-section-dark cs-process dark-section" aria-labelledby="process-heading">
+        <div class="container">
+          <h2 id="process-heading">{process.title}</h2>
+          <figure>
+            <ProcessDiagram slug={process.slug} {...process.data} />
+            <figcaption>{process.note}</figcaption>
+          </figure>
+          {process.items && <dl class="cs-capabilities">{process.items.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>}
+        </div>
+      </section>
+    )}
+    {scope && (
+      <section class="cs-section cs-section-neutral light-section" aria-labelledby="scope-heading">
+        <div class="container cs-scope">
+          <h2 id="scope-heading">{scope.title}</h2>
+          <dl>{scope.items.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+        </div>
+      </section>
+    )}
     {sections.map((section, index) => (
       <section class:list={['cs-section', 'cs-focused-section', 'light-section', { 'cs-section-neutral': index % 2 === 1 }]} aria-labelledby={`section-${index}`}>
         <div class="container cs-foundation-layout">

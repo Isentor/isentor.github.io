@@ -1,45 +1,34 @@
 ---
 import FocusedCaseStudy from '../../../../components/case-study/FocusedCaseStudy.astro';
+import { orchestrationProcess } from '../../../../data/processes';
 import { polishPaths } from '../../../../data/site';
 
 const sections = [
   {
-    "label": "PROJEKT PRODUKTU",
-    "title": "Przygotować pracę specjalistów do odbioru",
-    "paragraphs": [
-      "Projekty łączące research, pisanie, programowanie i media potrzebują sposobu na przekazywanie decyzji i dowodów między specjalistami. Zaprojektowałem Dyrygenta, żeby wyznaczał wykonawcę, sprawdzał wymagane wejścia i umożliwiał przegląd wyniku przed dalszą pracą.",
-      "Odpowiadam za projekt procesu, wymagania integracyjne i kryteria odbioru. Decyzje zmieniające projekt lub prowadzące do publikacji zatwierdza człowiek."
-    ]
-  },
-  {
-    "label": "ORKIESTRACJA",
-    "title": "Ustalić, co musi zawierać przekazanie",
-    "paragraphs": [
-      "Każda ścieżka ma odpowiedzialnego specjalistę, kontrole warunków wejściowych i kontrakt określający zwracane materiały. Przekazanie przenosi dowody źródłowe, decyzje i otwarte sprawy. Dzięki temu redaktor lub programista może wznowić pracę w innej sesji.",
-      "Dodałem kontrole wersji zależności, kontraktów wejścia i wyjścia oraz adapterów łączących narzędzia z procesem. Wersjonowana konfiguracja i przećwiczone wycofanie zmian pozwalają odtworzyć proces z innej kopii repozytorium."
+    label: 'PROJEKT PRODUKTU',
+    title: 'Praca, którą człowiek może sprawdzić',
+    paragraphs: [
+      'Gdy projekt łączy research, pisanie, programowanie i media, decyzje i dowody muszą przechodzić między specjalistami. Zaprojektowałem Dyrygenta tak, żeby każdy wynik można było sprawdzić, zanim ktoś go wykorzysta.',
+      'Odpowiadam za projekt procesu, wymagania integracyjne i kryteria odbioru.',
     ],
-    "items": [
-      "Przydział według zadania i warunków wejściowych",
-      "Dowody do przeglądu i punkty odbioru",
-      "Wersjonowane zależności i kontrakty integracji"
-    ]
   },
   {
-    "label": "KWALIFIKACJA WYKONAWCZA",
-    "title": "Sprawdzić zakres w każdym środowisku",
-    "paragraphs": [
-      "W kwalifikacji v1.0.0 rzeczywista sesja Codexa w świeżej kopii repozytorium wybrała oczekiwanego specjalistę i dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach. Próby poszczególnych narzędzi i dalszych etapów mają odrębne wyniki.",
-      "W Claude Code sprawdziłem wykrywanie umiejętności, generowanie adapterów poleceń i symulowane przekazanie pracy. Pełną kwalifikację wykonawczą Claude Code odłożono."
-    ]
+    label: 'ORKIESTRACJA',
+    title: 'Co zawiera każde przekazanie',
+    paragraphs: [
+      'Każda ścieżka ma kontrakt, który określa zwracane materiały. Redaktor lub programista, który wznawia pracę w innej sesji, dostaje źródła, decyzje i listę otwartych spraw.',
+      'Dodałem kontrole wersji zależności, kontraktów wejścia i wyjścia oraz adapterów łączących narzędzia z procesem. Dzięki wersjonowanej konfiguracji i przećwiczonemu wycofaniu zmian proces można odtworzyć z innej kopii repozytorium.',
+    ],
+    items: ['Przydział według zadania i warunków wejściowych', 'Dowody do przeglądu i punkty odbioru', 'Wersjonowane zależności i kontrakty integracji'],
   },
   {
-    "label": "INTEGRACJA",
-    "title": "Powiązać dowody wydania z pracą",
-    "paragraphs": [
-      "Zaprojektowałem kontrole integracyjne tak, aby można było ocenić zmianę na podstawie wersji zależności i rzeczywistych materiałów przekazanych narzędziu publikacyjnemu lub montażowemu.",
-      "Osoba odbierająca pracę może wykorzystać sprawdzony wynik, zwrócić go do poprawy albo wznowić zadanie od ostatniego zatwierdzonego kroku. Przed odbiorem nowego procesu lub wydania sprawdzam zakres dowodów."
-    ]
-  }
+    label: 'INTEGRACJA',
+    title: 'Dowody zostają przy wydaniu',
+    paragraphs: [
+      'Kontrole integracyjne pozwalają ocenić zmianę na podstawie wersji zależności i materiałów, które faktycznie dostało narzędzie publikacyjne lub montażowe.',
+      'Osoba odbierająca pracę może wykorzystać sprawdzony wynik, zwrócić go do poprawy albo wznowić zadanie od ostatniego zatwierdzonego kroku. Zanim odbiorę nowy proces lub wydanie, sprawdzam zakres dowodów.',
+    ],
+  },
 ];
 ---
 
@@ -48,13 +37,35 @@ const sections = [
   lang="pl"
   canonical={new URL(polishPaths.orchestration, Astro.site).href}
   statusAsOf="grudzień 2026"
-  title={"Orkiestracja pracy agentów AI"}
-  description={"Jak Maurycy Pytel zaprojektował Dyrygenta, system wieloagentowy z przydziałem zadań, przenośnymi zależnościami i sprawdzalnym przekazywaniem pracy."}
-  category={"AUTOMATYZACJA I OPROGRAMOWANIE"}
-  headline={"Dyrygent przydziela zadania specjalistom i zostawia czytelny zapis dla osób odbierających pracę."}
-  lead={"Proces wieloagentowy umożliwia przydział zadań, przekazywanie dowodów między specjalistami i sprawdzenie wyniku przed następną operacją."}
-  stack={"Codex · Adaptery Claude Code · Walidacja w Pythonie · Testy kontraktowe"}
-  role={"Architekt procesów i właściciel techniczny"}
-  status={"Zakończono kwalifikację Codexa v1.0.0 w udokumentowanym zakresie."}
+  title="Dyrygent: orkiestracja agentów AI"
+  description="Dyrygent Maurycego Pytla koordynuje agentów AI w pracy wieloetapowej: przydział zadań, przekazywanie źródeł, kontrola jakości i odbiór."
+  category="AUTOMATYZACJA I OPROGRAMOWANIE"
+  headline="Wyspecjalizowani agenci wykonują pracę. O odbiorze decyduje człowiek."
+  lead="Zaprojektowałem Dyrygenta do koordynowania agentów AI w projektach wieloetapowych. System przydziela zadania, przekazuje źródła i decyzje, sprawdza wyniki i pozwala wznowić pracę od zweryfikowanego etapu."
+  stack="Codex, adaptery Claude Code, walidacja w Pythonie, testy kontraktowe"
+  role="Architekt procesów i właściciel techniczny"
+  status="Dyrygent v1.0.0, zweryfikowany w zakresie opisanym poniżej."
+  process={{
+    slug: 'dyrygent',
+    data: orchestrationProcess.pl,
+    title: 'Od zadania do odebranego wyniku',
+    note: 'Schemat zaprojektowanego procesu.',
+    items: [
+      ['Wyspecjalizowani agenci', 'Każda ścieżka ma odpowiedzialnego specjalistę. Zanim zacznie, system sprawdza, czy ma potrzebne materiały.'],
+      ['Procesy wieloetapowe', 'Research, pisanie, programowanie i media przechodzą przez ustalone etapy.'],
+      ['Źródła, decyzje i wyniki', 'Przekazanie zawiera dowody źródłowe, decyzje i otwarte sprawy dla następnego specjalisty.'],
+      ['Kontrola jakości', 'Wynik jest porównywany z wymaganiami, zanim zacznie się kolejna operacja.'],
+      ['Zatwierdzanie przez człowieka', 'Decyzje, które zmieniają projekt lub prowadzą do publikacji, zatwierdza człowiek.'],
+      ['Wznawianie pracy', 'Zadanie można kontynuować w innej sesji od ostatniego zatwierdzonego kroku.'],
+    ],
+  }}
+  scope={{
+    title: 'Zweryfikowany zakres działania',
+    items: [
+      ['Codex', 'W kwalifikacji Dyrygenta v1.0.0 rzeczywista sesja Codexa w świeżej kopii repozytorium wybrała oczekiwanego specjalistę i dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach.'],
+      ['Claude Code', 'Sprawdziłem wykrywanie skilli, generowanie adapterów poleceń i symulowane przekazanie pracy. Pełną kwalifikację wykonawczą Claude Code odłożono.'],
+      ['Czego dotyczy numer', 'Wersja v1.0.0 to numer Dyrygenta, nie Codexa. Próby poszczególnych narzędzi i dalszych etapów mają odrębne wyniki.'],
+    ],
+  }}
   {sections}
 />

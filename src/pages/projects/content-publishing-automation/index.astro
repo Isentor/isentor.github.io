@@ -1,11 +1,12 @@
 ---
 import FocusedCaseStudy from '../../../components/case-study/FocusedCaseStudy.astro';
+import { publishingProcess } from '../../../data/processes';
 import { sitePaths } from '../../../data/site';
 
 const sections = [
   {
     label: 'THE PRODUCT',
-    title: 'An Approved Plan People Can Trust',
+    title: 'An approved plan that can be checked',
     paragraphs: [
       'Content Publishing Automation prepares, selects and schedules social media posts. As technical owner and product lead, I designed the architecture, set the approval and acceptance rules, guided implementation in Python and took responsibility for verifying the result.',
       'The workflow had to answer two questions: what exactly was approved, and what did the external service actually schedule? I designed it to keep a record of both.',
@@ -13,7 +14,7 @@ const sections = [
   },
   {
     label: 'PACKAGES AND SCHEDULING',
-    title: 'Send the Package That Was Approved',
+    title: 'Only the approved package goes out',
     paragraphs: [
       'A modular Python CLI selects content, checks for duplicates and validates the package. Transactional SQLite state records the schedule and reserves each slot for its approved content.',
       'The REST API integration checks that each operation is within the approved scope before sending it. Credential, identity and permission errors are reported separately without exposing sensitive values.',
@@ -21,7 +22,7 @@ const sections = [
   },
   {
     label: 'RECOVERY',
-    title: 'Check the Result Before Another Attempt',
+    title: 'The result is checked before another attempt',
     paragraphs: [
       'If a request times out, the external service may already have accepted it. The tool records the intended change first, checks the external state separately and reconciles the original operation before deciding whether further action is safe.',
       'Contract tests and simulated failures cover interruptions after a request may have succeeded. On restart the workflow can recover the verified result without scheduling the same item again.',
@@ -29,7 +30,7 @@ const sections = [
   },
   {
     label: 'VERIFIED USE',
-    title: 'Confirm Scheduling on the Live Service',
+    title: 'Scheduling confirmed on the live service',
     paragraphs: [
       'An approved run scheduled a full week of posts. External readback confirmed each item, and a separate live check confirmed that a scheduled item was delivered.',
       'I kept schedule verification and delivery verification as separate outcomes. That gives the operator a clear record of what was intended, attempted and confirmed.',
@@ -44,11 +45,17 @@ const sections = [
   description="A Python publishing case study on checking scheduled work and recovering from an uncertain API response without sending a duplicate."
   canonical={new URL(sitePaths.publishing, Astro.site).href}
   category="SOFTWARE & AUTOMATION"
-  headline="Approved publishing, with a record of what actually went out."
-  lead="I designed and led delivery of a publishing system for content selection, approval, scheduling and recovery."
-  stack="Python · SQLite · REST APIs · Scheduling · Contract Testing · Recovery"
+  headline="Before it sends anything again, it checks what the service already accepted."
+  lead="I designed a publishing system for selecting, approving and scheduling content. When an external service gives no clear answer, it can still recover the state of the work."
+  stack="Python, SQLite, REST APIs, scheduling, contract testing, recovery"
   role={'Technical Owner & Product Lead'}
   statusAsOf="December 2026"
   status="Scheduling verified in controlled live runs. Delivery verified separately."
+  process={{
+    slug: 'publishing',
+    data: publishingProcess.en,
+    title: 'One approved operation, one confirmed result',
+    note: 'Simplified diagram of a scheduling operation.',
+  }}
   {sections}
 />

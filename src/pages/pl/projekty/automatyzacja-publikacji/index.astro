@@ -1,5 +1,6 @@
 ---
 import FocusedCaseStudy from '../../../../components/case-study/FocusedCaseStudy.astro';
+import { publishingProcess } from '../../../../data/processes';
 import { polishPaths } from '../../../../data/site';
 
 const sections = [
@@ -8,12 +9,12 @@ const sections = [
     "title": "Plan, który można sprawdzić",
     "paragraphs": [
       "System przygotowuje, wybiera i planuje posty w mediach społecznościowych. Jako właściciel techniczny i lider produktu zaprojektowałem architekturę, ustaliłem zasady zatwierdzania i odbioru, kierowałem implementacją w Pythonie i odpowiadałem za weryfikację wyniku.",
-      "Proces miał odpowiadać na dwa pytania: co dokładnie zatwierdzono i co usługa zewnętrzna faktycznie zaplanowała? Zapisałem oba wyniki w historii operacji."
+      "Proces miał odpowiadać na dwa pytania: co dokładnie zatwierdzono i co usługa zewnętrzna faktycznie zaplanowała? Obie odpowiedzi zostają w historii operacji."
     ]
   },
   {
     "label": "PACZKI I HARMONOGRAM",
-    "title": "Wysłać dokładnie zatwierdzoną paczkę",
+    "title": "Wychodzi tylko zatwierdzona paczka",
     "paragraphs": [
       "Modułowe narzędzie wiersza poleceń w Pythonie wybiera treść, wykrywa duplikaty i waliduje paczkę. Transakcje w SQLite utrwalają harmonogram i rezerwują każdy termin dla zatwierdzonej treści.",
       "Integracja REST API przed wysłaniem sprawdza, czy operacja mieści się w zatwierdzonym zakresie. Błędy poświadczeń, tożsamości i uprawnień mają osobne komunikaty, które nie ujawniają danych wrażliwych."
@@ -21,7 +22,7 @@ const sections = [
   },
   {
     "label": "ODZYSKIWANIE STANU",
-    "title": "Sprawdzić wynik przed kolejną próbą",
+    "title": "Najpierw stan usługi, potem kolejna próba",
     "paragraphs": [
       "Gdy upłynie czas oczekiwania, usługa mogła już przyjąć żądanie. Narzędzie zapisuje zamiar, osobno sprawdza stan usługi i rozlicza pierwotną operację przed decyzją, czy można bezpiecznie działać dalej.",
       "Testy kontraktowe i symulacje awarii obejmują przerwy po możliwym przyjęciu żądania. Po wznowieniu system potrafi odzyskać potwierdzony wynik bez ponownego planowania tej samej publikacji."
@@ -29,7 +30,7 @@ const sections = [
   },
   {
     "label": "SPRAWDZONE UŻYCIE",
-    "title": "Potwierdzić planowanie w działającej usłudze",
+    "title": "Planowanie potwierdzone w działającej usłudze",
     "paragraphs": [
       "Zatwierdzony przebieg zaplanował pełny tydzień postów. Odczyt w usłudze potwierdził każdą pozycję, a osobna próba potwierdziła dostarczenie jednego zaplanowanego wpisu.",
       "Rozdzieliłem weryfikację harmonogramu od weryfikacji dostarczenia. Operator widzi, co zamierzano wykonać, czego spróbowano i co udało się potwierdzić."
@@ -46,10 +47,16 @@ const sections = [
   title={"Automatyzacja publikacji treści"}
   description={"Studium systemu w Pythonie, który sprawdza zaplanowane publikacje i odzyskuje stan po niejednoznacznej odpowiedzi API bez wysyłania duplikatu."}
   category={"OPROGRAMOWANIE I AUTOMATYZACJA"}
-  headline={"Zatwierdzony plan publikacji z zapisem faktycznego wyniku."}
-  lead={"Zaprojektowałem i poprowadziłem dostarczenie systemu do wyboru treści, zatwierdzania, planowania i odzyskiwania stanu."}
-  stack={"Python · SQLite · REST API · Harmonogramowanie · Testy kontraktowe · Odzyskiwanie stanu"}
+  headline={"Zanim system wyśle coś ponownie, sprawdza, co usługa już przyjęła."}
+  lead={"Zaprojektowałem system do wyboru, zatwierdzania i planowania publikacji. Potrafi odtworzyć stan pracy także wtedy, gdy zewnętrzna usługa nie da jasnej odpowiedzi."}
+  stack={"Python, SQLite, REST API, harmonogramowanie, testy kontraktowe, odzyskiwanie stanu"}
   role={"Właściciel techniczny i lider produktu"}
   status={"Planowanie potwierdzone w kontrolowanych próbach na działającej usłudze. Dostarczenie sprawdzono osobno."}
+  process={{
+    slug: 'publishing',
+    data: publishingProcess.pl,
+    title: 'Jedna zatwierdzona operacja, jeden potwierdzony wynik',
+    note: 'Uproszczony schemat planowania publikacji.',
+  }}
   {sections}
 />

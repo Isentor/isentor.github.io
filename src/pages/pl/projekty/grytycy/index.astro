@@ -5,15 +5,15 @@ import { polishPaths, grytycyHubUrl, grytycyHomeCapture, grytycyNotFoundCapture 
 const sections = [
   {
     "label": "PRZEBUDOWA",
-    "title": "Zachować działające archiwum",
+    "title": "Archiwum zachowane w przebudowie",
     "paragraphs": [
-      "Grytycy.pl mieli za sobą lata publikacji i adresy, z których czytelnicy już korzystali. Poprowadziłem przebudowę etapami: najpierw model treści i przekierowania, potem nowe widoki wdrażane w osobno sprawdzanych wydaniach.",
+      "Portal Grytycy.pl miał za sobą lata publikacji i adresy, z których czytelnicy już korzystali. Przebudowę podzieliłem na etapy: najpierw model treści i przekierowania, potem nowe widoki, wdrażane w osobno sprawdzanych wydaniach.",
       "Jako właściciel techniczny i lider produktu ustalałem wymagania, decydowałem o modelu treści i adresach, kierowałem pracami i odbierałem każde wydanie."
     ]
   },
   {
     "label": "MIGRACJA",
-    "title": "Sprawdzić, czy treść dotarła na miejsce",
+    "title": "451 artykułów sprawdzonych po przeniesieniu",
     "paragraphs": [
       "Grytycy Core nadaje artykułom spójną tożsamość, temat i format. Sprawdziłem klasyfikację i brak duplikatów we wszystkich 451 artykułach objętych migracją. Niezależny odczyt na działającym serwisie potwierdził wynik.",
       "Znormalizowałem parametry dawnych centrów gier i wyszukiwarki oraz sprawdziłem, czy przekierowania prowadzą do celu w jednym kroku. Testy regresji objęły istniejące adresy oraz ich wersje kanoniczne."
@@ -29,7 +29,7 @@ const sections = [
   },
   {
     "label": "ETAPOWE WDROŻENIE",
-    "title": "Odbierać każdy etap osobno",
+    "title": "Każde wydanie sprawdzone osobno",
     "paragraphs": [
       "Responsywną podstawę wdrożyłem w październiku. Sprawdziłem siedem tras w sześciu rozmiarach ekranu. Próba dostępności nie wykazała poważnych problemów. Nowa strona główna, wyszukiwarka, centra, strony artykułów, archiwa i szablon 404 wchodziły etapami, z planem wycofania zmian.",
       "Testy klawiaturą wykazały elementy zasłaniane przez przypięty nagłówek. Odtworzyłem błąd na poprzednich stylach, żeby sprawdzić, czy poprawka rozwiązuje właściwy problem. Testy integracyjne i kontrole produkcyjne objęły zmiany adresów i publikacji."
@@ -37,10 +37,10 @@ const sections = [
   },
   {
     "label": "WYSZUKIWANIE I ANALITYKA",
-    "title": "Pomóc czytelnikom znaleźć właściwą stronę",
+    "title": "Jeden właściwy adres dla każdej treści",
     "paragraphs": [
       "Prace SEO objęły zasady indeksowania, adresy kanoniczne, dane strukturalne i podglądy w mediach społecznościowych. Metadane artykułu pozwalają wskazać autora lub redakcję. Wdrożyłem też GA4 uruchamiane po zgodzie i wyłączyłem pomiar na stronach wyników wyszukiwania.",
-      "Razem z szablonami wdrożyłem politykę prywatności i identyfikację serwisu. Każdy etap miał własne kontrole, więc wyniki stagingu i sprawdzonego wdrożenia widoczne są osobno."
+      "Razem z szablonami wdrożyłem politykę prywatności i identyfikację serwisu. Każdy etap miał własne kontrole, więc wynik ze środowiska testowego i wynik sprawdzonego wdrożenia można ocenić osobno."
     ]
   }
 ];
@@ -57,10 +57,15 @@ const sectionsWithHub = sections.map((section, index) => index === 2 ? { ...sect
   category={"ARCHITEKTURA WWW"}
   headline={"Nowy serwis wokół archiwum, które warto zachować."}
   lead={"Prowadziłem przebudowę od modelu artykułu i migracji po nową stronę główną, wyszukiwarkę i centra gier."}
-  stack={"WordPress · PHP · MySQL · Responsywny interfejs · Testy integracyjne · SEO techniczne"}
+  stack={"WordPress, PHP, MySQL, responsywny interfejs, testy integracyjne, SEO techniczne"}
   role={"Właściciel techniczny i lider produktu"}
   status={"Działa nowy interfejs, rozwiązania SEO, analityka oparta na zgodzie i centra gier."}
   live={{ label: "Otwórz Grytycy.pl", href: "https://grytycy.pl/" }}
+  facts={[
+    { value: '451', label: 'Przeniesione i sprawdzone artykuły' },
+    { value: '7', label: 'Podstrony w próbie dostępności' },
+    { value: '6', label: 'Rozmiary ekranu dla każdej podstrony' },
+  ]}
   sections={sectionsWithHub}
 >
   <figure slot="visual" class="media-frame cs-hero-evidence">
@@ -73,7 +78,7 @@ const sectionsWithHub = sections.map((section, index) => index === 2 ? { ...sect
   <section slot="detail" class="cs-section light-section" aria-labelledby="grytycy-404-heading">
     <div class="container cs-two-column">
       <div class="cs-supporting-copy">
-        <h2 id="grytycy-404-heading">Jak wrócić do treści po trafieniu na nieaktualny link</h2>
+        <h2 id="grytycy-404-heading">Droga powrotna z nieaktualnego linku</h2>
         <p>Własny szablon 404 pokazuje wyszukiwarkę i bezpośrednie linki do głównych działów, gdy adres przestaje działać.</p>
       </div>
       <figure class="media-frame cs-supporting-evidence">

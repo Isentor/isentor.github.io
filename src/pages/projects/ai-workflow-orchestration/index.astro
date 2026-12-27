@@ -1,39 +1,32 @@
 ---
 import FocusedCaseStudy from '../../../components/case-study/FocusedCaseStudy.astro';
+import { orchestrationProcess } from '../../../data/processes';
 import { sitePaths } from '../../../data/site';
 
 const sections = [
   {
     label: 'PRODUCT DESIGN',
-    title: 'Make Specialist Work Reviewable',
+    title: 'Work a person can review',
     paragraphs: [
-      'Projects that involve research, writing, software and media need a way to carry decisions and evidence from one specialist to the next. I designed Dyrygent to route a task, check what the specialist needs and make the result reviewable before anyone acts on it.',
-      'I own the workflow design, integration requirements and acceptance criteria. The system asks for a person to approve decisions that can change the project or publish material.',
+      'Projects that involve research, writing, software and media need a way to carry decisions and evidence from one specialist to the next. I designed Dyrygent so that every result can be reviewed before anyone acts on it.',
+      'I own the workflow design, integration requirements and acceptance criteria.',
     ],
   },
   {
     label: 'ORCHESTRATION',
-    title: 'Define What Each Handoff Must Carry',
+    title: 'What every handoff contains',
     paragraphs: [
-      'Each route has a responsible specialist, prerequisite checks and a contract for the material returned. The handoff carries source evidence, decisions and open issues. This matters when an editor or developer has to resume work from another session.',
+      'Each route has a contract for the material that comes back. An editor or developer who resumes the work in another session starts with the sources, the decisions and the list of open issues.',
       'I added checks for pinned dependencies, input and output contracts, and the adapters that connect tools to the workflow. A versioned setup and a rollback rehearsal make the workflow portable across checkouts.',
     ],
     items: ['Routing by task and prerequisites', 'Reviewable evidence and acceptance gates', 'Versioned dependencies and integration contracts'],
   },
   {
-    label: 'EXECUTION QUALIFICATION',
-    title: 'Verify the Scope in Each Host',
-    paragraphs: [
-      'For the v1.0.0 qualification, a real Codex session in a fresh checkout selected the expected specialist and reached the first acceptance gate on all 12 routes. Checks of individual tools and later execution stages have their own results.',
-      'For Claude Code I verified skill discovery, command adapter generation and a simulated handoff. Full Claude Code execution qualification remains deferred.',
-    ],
-  },
-  {
     label: 'INTEGRATION',
-    title: 'Keep Release Evidence Tied to the Work',
+    title: 'Evidence stays with the release',
     paragraphs: [
       'I designed the integration checks so a change can be reviewed against the dependency versions and the actual handoff that a publishing or media tool received.',
-      'A reviewer can use a validated result, return it for correction or resume at the last accepted step. I review what was verified before accepting a new workflow or release.',
+      'A reviewer can use a validated result, return it for correction or resume at the last accepted step. I check what was verified before I accept a new workflow or release.',
     ],
   },
 ];
@@ -41,15 +34,37 @@ const sections = [
 
 <FocusedCaseStudy
   transfer="If you want AI to help with documents, content or incoming requests, the first step is deciding what it may do alone and what a person has to approve. I design that flow and the checks around it."
-  title="AI Workflow Orchestration"
-  description="How Maurycy Pytel designed Dyrygent, a multi-agent workflow system with specialist routing, portable dependencies and verifiable handoffs."
+  title="Dyrygent: AI agent orchestration"
+  description="Dyrygent by Maurycy Pytel coordinates AI agents in multi-stage work: task routing, handoffs with sources, quality checks and human approval."
   canonical={new URL(sitePaths.orchestration, Astro.site).href}
-  category={'AUTOMATION & SOFTWARE'}
-  headline="Dyrygent gives specialist agents a clear route and people a clear record."
-  lead="A multi-agent workflow for routing, carrying evidence between specialists and reviewing the result before the next operation."
-  stack="Codex · Claude Code adapters · Python validation · Contract testing"
-  role={'Workflow Architect & Technical Owner'}
+  category="AUTOMATION & SOFTWARE"
+  headline="Specialized agents do the work. A person decides what to accept."
+  lead="I designed Dyrygent to coordinate AI agents in multi-stage projects. It assigns tasks, passes on sources and decisions, checks results and lets you resume work from a verified stage."
+  stack="Codex, Claude Code adapters, Python validation, contract testing"
+  role="Workflow Architect & Technical Owner"
   statusAsOf="December 2026"
-  status="Codex v1.0.0 qualification completed for the documented scope."
+  status="Dyrygent v1.0.0, verified within the scope described below."
+  process={{
+    slug: 'dyrygent',
+    data: orchestrationProcess.en,
+    title: 'From a task to an accepted result',
+    note: 'Diagram of the designed process.',
+    items: [
+      ['Specialized agents', 'Each route has a responsible specialist and a check of what that specialist needs before starting.'],
+      ['Multi-stage processes', 'Research, writing, software and media work move through defined stages.'],
+      ['Sources, decisions and results', 'Each handoff carries source evidence, decisions and open issues to the next specialist.'],
+      ['Quality control', 'The result is compared with the requirements before the next operation begins.'],
+      ['Human approval', 'A person approves decisions that change the project or lead to publication.'],
+      ['Resuming work', 'Work can continue in another session from the last accepted step.'],
+    ],
+  }}
+  scope={{
+    title: 'Verified scope',
+    items: [
+      ['Codex', 'In the qualification of Dyrygent v1.0.0, a real Codex session in a fresh checkout selected the expected specialist and reached the first acceptance gate on all 12 routes.'],
+      ['Claude Code', 'I verified skill discovery, command adapter generation and a simulated handoff. Full Claude Code execution qualification remains deferred.'],
+      ['What the number covers', 'Version v1.0.0 refers to Dyrygent, not to Codex. Checks of individual tools and later execution stages have their own results.'],
+    ],
+  }}
   {sections}
 />
