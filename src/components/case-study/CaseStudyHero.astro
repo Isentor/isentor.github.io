@@ -1,11 +1,12 @@
 ---
-import type { hero as heroData } from '../../data/tawernaGothicCaseStudy';
 
 interface Props {
-  hero: typeof heroData;
+  lang?: 'en' | 'pl';
+  hero: { label: string; title: string; headline: string; lead: string; metadata: readonly { label: string; value: string }[]; image: { src: string; alt: string; width: number; height: number } };
 }
 
 const { hero } = Astro.props;
+const polish = Astro.props.lang === 'pl';
 ---
 
 <section class="cs-hero light-section" aria-labelledby="case-study-title">
@@ -27,9 +28,9 @@ const { hero } = Astro.props;
 
       <div class="cs-actions">
         <a class="premium-button premium-button-amber" href="https://tawerna-gothic.pl" target="_blank" rel="noopener noreferrer">
-          Visit live site
+          {polish ? 'Otwórz serwis' : 'Visit live site'}
         </a>
-        <a class="premium-link" href="/#projects">Back to projects</a>
+        <a class="premium-link" href={polish ? '/pl/#projects' : '/#projects'}>{polish ? "Wróć do projektów" : "Back to projects"}</a>
       </div>
     </div>
 

@@ -4,25 +4,27 @@ import { readFile, readdir } from 'node:fs/promises';
 
 const distDirectory = new URL('../dist/', import.meta.url);
 const projectDirectory = new URL('../', import.meta.url);
-const expectedRoutes = ['index.html', 'projects/content-publishing-automation/index.html', 'projects/grytycy/index.html', 'projects/tawerna-gothic/index.html'];
+const expectedRoutes = ['index.html', 'projects/ai-workflow-orchestration/index.html', 'projects/content-publishing-automation/index.html', 'projects/grytycy/index.html', 'projects/tawerna-gothic/index.html'];
+const polishRoutes = ["pl/index.html","pl/projekty/orkiestracja-ai/index.html","pl/projekty/automatyzacja-publikacji/index.html","pl/projekty/grytycy/index.html","pl/projekty/tawerna-gothic/index.html"];
+const allRoutes = [...expectedRoutes, ...polishRoutes].sort();
 const htmlFiles = (await readdir(distDirectory, { recursive: true }))
   .filter((file) => file.endsWith('.html'))
   .map((file) => file.replaceAll('\\', '/'))
   .sort();
 
-assert.deepEqual(htmlFiles, expectedRoutes, 'build must generate the homepage and all three project case studies');
+assert.deepEqual(htmlFiles, allRoutes, 'build must generate both homepages and all eight case studies');
 
 const homepage = await readFile(new URL('index.html', distDirectory), 'utf8');
 const caseStudy = await readFile(new URL('projects/tawerna-gothic/index.html', distDirectory), 'utf8');
 const generatedPages = await Promise.all(htmlFiles.map((file) => readFile(new URL(file, distDirectory), 'utf8')));
 const generatedHtml = generatedPages.join('\n');
 
-for (const route of ['projects/grytycy/index.html', 'projects/content-publishing-automation/index.html']) {
+for (const route of ['projects/grytycy/index.html', 'projects/content-publishing-automation/index.html', 'projects/ai-workflow-orchestration/index.html']) {
   const html = generatedPages[htmlFiles.indexOf(route)];
   assert.match(html, /<dt>Status \/ December 2026<\/dt>/, `${route} must show the reviewed status date`);
 }
 const grytycyCaseStudy = generatedPages[htmlFiles.indexOf('projects/grytycy/index.html')];
-assert.ok(grytycyCaseStudy.includes('A validated content model behind a live editorial homepage.'), 'Grytycy must describe the deployed editorial homepage');
+assert.ok(grytycyCaseStudy.includes('A new publication built around an archive worth keeping.'), 'Grytycy must describe the deployed editorial homepage');
 
 
 const ignoredSourceDirectories = new Set(['.git', '.superpowers', '.astro', 'dist', 'node_modules', 'qa']);
@@ -42,9 +44,9 @@ const readAuthoredSource = async (directory) => {
 const authoredSource = (await readAuthoredSource(projectDirectory)).join('\n');
 assert.doesNotMatch(authoredSource, /[\u2013\u2014]/, 'authored source must use only ASCII hyphens');
 
-const homepageTitle = 'Maurycy Pytel | Web Development & Automation';
-const homepageDescription = 'Portfolio of Maurycy Pytel - WordPress platforms, Python automation and system integration, informed by e-commerce, analytics and digital operations.';
-const homepageIds = ['main-content', 'projects', 'expertise', 'experience', 'about', 'contact'];
+const homepageTitle = 'Maurycy Pytel | Digital Products, WordPress & Automation';
+const homepageDescription = 'Maurycy Pytel designs digital products, builds websites and software, and automates business processes. He has built and run a Shopify store.';
+const homepageIds = ['main-content', 'projects', 'applications', 'expertise', 'experience', 'about', 'contact'];
 const homepageText = [
   'Maurycy Pytel',
   'Selected Projects',
@@ -52,6 +54,22 @@ const homepageText = [
   'Grytycy.pl',
   'Content Publishing Automation',
   'What I Do',
+  'Gothic Remake Map',
+  'Archolos Map',
+  'Lockpicker',
+  'WordPress Engineering',
+  'Media Production &amp; Engineering',
+  'Shopify Store Owner &amp; Operator',
+  'Dyrygent',
+  'Since 2002',
+  'Websites, CMS &amp; Digital Products',
+  'Software, Applications &amp; Automation',
+  'Tawerna Gothic Bridge',
+  'Grytycy Core',
+  'Source review and delivery.',
+  'Editing and short-form video.',
+  'Google Search Console',
+  'Integration and contract testing',
   'Experience',
   'About',
   "Let's build something useful.",
@@ -83,7 +101,7 @@ assert.equal((homepage.match(/<h1(?:\s|>)/g) ?? []).length, 1, 'homepage must co
 assert.equal((homepage.match(/Case study coming soon/g) ?? []).length, 0, 'all selected projects must have available case studies');
 assert.equal((homepage.match(/href="\/projects\/tawerna-gothic\/"/g) ?? []).length, 1, 'homepage must link once to the Tawerna Gothic case study');
 assert.match(homepage, /<a\b[^>]*href="\/projects\/tawerna-gothic\/"[^>]*>\s*View case study\s*<\/a>/, 'Tawerna Gothic must expose the View case study CTA');
-for (const slug of ['grytycy', 'content-publishing-automation']) {
+for (const slug of ['grytycy', 'content-publishing-automation', 'ai-workflow-orchestration']) {
   assert.match(homepage, new RegExp(`<a\\b[^>]*href="/projects/${slug}/"[^>]*>\\s*View case study\\s*</a>`), `${slug} must expose an active case study CTA`);
 }
 assert.equal((homepage.match(/data-recovery(?=[\s>])/g) ?? []).length, 1, 'homepage must include one recovery demonstration');
@@ -94,8 +112,25 @@ assert.ok(tawernaHomepageLink.includes('Visit live site'), 'Tawerna Gothic homep
 assert.ok(tawernaHomepageLink.includes('target="_blank"'), 'Tawerna Gothic homepage live CTA must open in a new tab');
 assert.ok(tawernaHomepageLink.includes('rel="noopener noreferrer"'), 'Tawerna Gothic homepage live CTA must protect opener context');
 
+const applications = homepage.match(/<section\b[^>]*id="applications"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const href of [
+  'https://interactivemap.tawerna-gothic.pl/',
+  'https://interactivemap-archolos.tawerna-gothic.pl/',
+  'https://interactivemap-archolos.tawerna-gothic.pl/przedmioty.html',
+  'https://lockpicker.tawerna-gothic.pl/',
+]) {
+  assert.ok(applications.includes(`href="${href}"`), `tool section must link to ${href}`);
+}
+const contact = homepage.match(/<section\b[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const href of contactLinks) {
+  assert.ok(contact.includes(`href="${href}"`), `protected contact must retain ${href}`);
+}
+
+assert.ok(grytycyCaseStudy.includes('grytycy-404-desktop.webp'), 'the separate 404 example must remain available');
+assert.ok(!homepage.includes('grytycy-404-desktop.webp'), 'the homepage must present the Grytycy editorial layout');
+
 const homepageImages = homepage.match(/<img\b[^>]*>/g) ?? [];
-for (const name of ['grytycy-desktop', 'grytycy-mobile', 'map', 'map-mobile', 'lockpicker']) {
+for (const name of ['grytycy-home-current-desktop', 'grytycy-home-current-mobile', 'map', 'map-mobile', 'lockpicker']) {
   const source = '/projects/portfolio-v2/' + name + '.webp';
   assert.ok(homepage.includes(source), 'homepage must expose V2 evidence ' + name);
   assert.ok((await readFile(new URL('.' + source, distDirectory))).byteLength > 0, 'V2 asset must be present in the build');
@@ -241,7 +276,7 @@ assert.equal(
   'case study visible copy and ordering must match the approved version',
 );
 
-for (const href of ['/#projects', '/#expertise', '/#experience', '/#about', '/#contact']) {
+for (const href of ['/#projects', '/#applications', '/#expertise', '/#experience', '/#about', '/#contact']) {
   assert.ok(caseStudy.includes(`href="${href}"`), `case study header must link to ${href}`);
 }
 assert.ok(caseStudy.includes('class="premium-brand" href="/"'), 'case study brand must link to the homepage');
@@ -277,7 +312,8 @@ for (const [index, html] of generatedPages.entries()) {
   const route = htmlFiles[index];
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${route} must contain exactly one h1`);
   assert.match(html, /<main\b[^>]*id="main-content"/, `${route} must expose the skip-link target`);
-  assert.match(html, /<header class="premium-header">/, `${route} must use the shared V3 header`);
+  assert.ok(html.includes(route.startsWith('pl/') ? '<html lang="pl">' : '<html lang="en">'), `${route} must declare its language`);
+  assert.match(html, /<header class="premium-header"[^>]*>/, `${route} must use the shared V3 header`);
   assert.match(html, /<footer class="premium-footer">/, `${route} must use the shared V3 footer`);
   assert.match(html, /<main\b[^>]*id="main-content"[^>]*tabindex="-1"/, `${route} must expose a focusable skip link target`);
   assert.doesNotMatch(html, /class="(?:site-header|site-footer|nav-toggle)"/, `${route} must not render legacy navigation`);
@@ -286,7 +322,7 @@ for (const [index, html] of generatedPages.entries()) {
   for (const match of html.matchAll(/href="(\/[^"?#]*)(?:[?#][^"]*)?"/g)) {
     const path = match[1];
     if (path.endsWith('/')) {
-      assert.ok(expectedRoutes.includes(`${path.slice(1)}index.html`), `${route} must not link to missing route ${path}`);
+      assert.ok(allRoutes.includes(`${path.slice(1)}index.html`), `${route} must not link to missing route ${path}`);
     }
   }
   for (const anchor of [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1])) {
@@ -295,17 +331,25 @@ for (const [index, html] of generatedPages.entries()) {
 }
 
 assert.doesNotMatch(generatedHtml, /href="(?:\s*|#)"/, 'generated HTML must not contain empty links');
+assert.doesNotMatch(generatedHtml, /&amp;amp;/, 'visible labels must not contain double-escaped ampersands');
 assert.doesNotMatch(generatedHtml, /[\u2013\u2014]/, 'generated HTML must use only ASCII hyphens');
 
+const publishingCaseStudy = generatedPages[htmlFiles.indexOf('projects/content-publishing-automation/index.html')];
+assert.ok(publishingCaseStudy.includes('Technical Owner &amp; Product Lead'), 'the publishing case study must preserve the full role');
+assert.doesNotMatch(publishingCaseStudy, /Tawerna Gothic Bridge|Grytycy Core|Cyniczny|Romantyzm|Instagram Reels/i, 'the publishing case study must remain anonymous');
+
 const publicPrivacyPatterns = [
-  /\bbridge\b/i,
+  /OpenMontage|Reja Short Maker|\bRAEA\b/i,
+  /cyniczny|romantyzm|\/Isentor\/(?:grytycy|tawerna-gothic|openmontage|raea-short-maker-tg|dyrygent-tawerna-gothic)\b/i,
+  /\bwp-admin\b/i,
   /\bAUTHORSHIP\b/,
   /\bSENSITIVE INFORMATION\b/,
   /\b\d+\.\d+\.\d+\b/,
   /[A-Za-z]:\\/,
 ];
+const privacyHtml = generatedHtml.replaceAll('v1.0.0', '').replaceAll('0.6.9', '');
 for (const forbidden of publicPrivacyPatterns) {
-  assert.doesNotMatch(generatedHtml, forbidden, `generated HTML must not expose forbidden text matching ${forbidden}`);
+  assert.doesNotMatch(privacyHtml, forbidden, `generated HTML must not expose forbidden text matching ${forbidden}`);
 }
 assert.doesNotMatch(generatedHtml, /[A-Za-z]:\\(?:Users|Projects|Projekty|www|sites)\\/i, 'generated HTML must not expose a local Windows path');
 
@@ -318,6 +362,29 @@ for (const assetPath of [
 ]) {
   const asset = await readFile(new URL(assetPath, distDirectory));
   assert.ok(asset.byteLength > 10_000, `${assetPath} must be a non-empty optimized screenshot`);
+}
+
+
+const sitemap = await readFile(new URL('sitemap.xml', distDirectory), 'utf8');
+const robots = await readFile(new URL('robots.txt', distDirectory), 'utf8');
+assert.ok(robots.includes('Sitemap: https://isentor.github.io/sitemap.xml'));
+const absolute = file => 'https://isentor.github.io/' + file.replace(/index\.html$/, '');
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), allRoutes.map(absolute).sort());
+for (const [index, english] of expectedRoutes.entries()) {
+  const polish = polishRoutes[index];
+  const alternates = { en: absolute(english), pl: absolute(polish), 'x-default': absolute(english) };
+  for (const file of [english, polish]) {
+    const html = generatedPages[htmlFiles.indexOf(file)];
+    for (const [language, href] of Object.entries(alternates)) {
+      assert.ok(html.includes('rel="alternate" hreflang="' + language + '" href="' + href + '"'), file + ': reciprocal alternate ' + language);
+      const entry = sitemap.split('<url>').find(node => node.startsWith('<loc>' + absolute(file) + '</loc>'));
+      assert.ok(entry?.includes('rel="alternate" hreflang="' + language + '" href="' + href + '"'), file + ': sitemap alternate ' + language);
+    }
+    const switcher = html.match(/<nav[^>]*class="[^"]*language-switch[^"]*"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(switcher && ['en', 'pl'].every(language => switcher.includes('href="' + new URL(alternates[language]).pathname + '" hreflang="' + language + '"')), file + ': language switch targets');
+    assert.equal((switcher.match(/aria-current="page"/g) ?? []).length, 1, file + ': one active locale');
+    assert.doesNotMatch(html, /<meta[^>]+content="[^"]*noindex/i, file + ': must be indexable');
+  }
 }
 
 const assetDirectory = new URL('_astro/', distDirectory);

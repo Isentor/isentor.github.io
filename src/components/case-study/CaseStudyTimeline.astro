@@ -2,17 +2,19 @@
 import type { TimelineEntry } from '../../data/tawernaGothicCaseStudy';
 
 interface Props {
+  lang?: 'en' | 'pl';
   entries: TimelineEntry[];
 }
 
 const { entries } = Astro.props;
+const polish = Astro.props.lang === 'pl';
 ---
 
 <section class="cs-section cs-section-dark dark-section" aria-labelledby="evolution-heading">
   <div class="container">
     <div class="cs-section-heading cs-section-heading-dark">
-      <span class="micro-label">PROJECT HISTORY</span>
-      <h2 id="evolution-heading">Evolution</h2>
+      <span class="micro-label">{polish ? "HISTORIA PROJEKTU" : "PROJECT HISTORY"}</span>
+      <h2 id="evolution-heading">{polish ? "Rozwój serwisu" : "Evolution"}</h2>
     </div>
     <ol class="cs-timeline">
       {entries.map((entry) => (

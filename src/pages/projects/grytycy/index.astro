@@ -1,67 +1,86 @@
 ---
 import FocusedCaseStudy from '../../../components/case-study/FocusedCaseStudy.astro';
+import { grytycyHubUrl, grytycyHomeCapture, grytycyNotFoundCapture, sitePaths } from '../../../data/site';
 
 const sections = [
   {
-    label: 'THE PROBLEM',
-    title: 'Rebuild the Content Foundation',
+    label: 'THE REBUILD',
+    title: 'Keep the Archive Working',
     paragraphs: [
-      'Grytycy.pl is a gaming website with years of articles and links worth keeping. I rebuilt it in stages: first the article model and the old links, then the new look, so nothing readers or search engines relied on was lost along the way.',
-      'I own the requirements, the structure and the final sign-off. AI tools speed up implementation and testing; I review the results and decide when something is ready.',
+      'Grytycy.pl had years of published articles and URLs readers already used. I led the rebuild in stages: settle the content model and redirects, then replace the public layouts in releases we could verify independently.',
+      'As technical owner and product lead, I set the requirements, made decisions about the content model and routes, directed the work and accepted each release.',
     ],
   },
   {
-    label: 'DATA INTEGRITY',
-    title: 'A Canonical Article Model',
+    label: 'MIGRATION',
+    title: 'Prove That the Content Arrived',
     paragraphs: [
-      'A custom WordPress backend gives every article one clear identity, topic and format. Existing content was treated as data to classify and verify, not as something to import and hope for the best.',
-      'Every article chosen for migration arrived intact, with the right topic and format and no duplicates. An independent check on the live site confirmed it.',
+      'Grytycy Core gives each article a consistent identity, topic and format. The migration checked all 451 articles in scope for the right classification and duplicate records. A separate readback verified the result on the live site.',
+      'I kept earlier entry points working by normalising legacy hub and search parameters and checking that redirects landed in one step. The regression checks covered existing routes and their canonical URLs.',
     ],
   },
   {
-    label: 'COMPATIBILITY AND DISCOVERABILITY',
-    title: 'Legacy Routing and Technical SEO',
+    label: 'WORDPRESS ENGINEERING',
+    title: 'Give Editors a Common Set of Tools',
     paragraphs: [
-      'Old links keep working. Legacy hub and search addresses redirect once, cleanly, to their new home, so readers and search engines land where they expect.',
-      'Rich search results and social previews are built in, and the site can credit either a person or the publication as the author.',
+      'I directed development of the child theme and Grytycy Core. The PHP and MySQL backend gives editorial content a shared structure. The responsive theme presents it consistently across the homepage, global search, archives, articles and game hubs.',
+      'Core exposes REST endpoints for approved draft and hub operations. It reads drafts back to verify what was saved, generates card thumbnails and attaches existing coverage to hubs with the right format. The GTA VI hub collects news and guides under one public address.',
     ],
-    items: ['Canonical URL behavior', 'Legacy compatibility', 'Parameter normalization', 'Regression checks for existing routes'],
+    links: [{ label: 'See the GTA VI hub', href: grytycyHubUrl }],
   },
   {
     label: 'DELIVERY IN STAGES',
-    title: 'Frontend Foundation and Homepage',
+    title: 'Verify Each Piece of the Rollout',
     paragraphs: [
-      'The responsive foundation went live in October, checked on seven pages at six screen sizes with no serious accessibility findings. The editorial homepage, hubs, search, article pages, archives and 404 page followed in stages in early November, with a rollback plan ready throughout.',
-      'Keyboard testing found controls hidden behind the fixed header. The fix was confirmed by reproducing the problem with the old styles first.',
-      'November added the finishing layer: a site identity, clear rules for what search engines should index, a privacy-policy page and analytics that respect reader consent. A plugin release then added automatic card thumbnails and a faster way to launch new game hubs.',
+      'The responsive foundation shipped in October. It was checked on seven routes at six screen sizes, with no serious findings in that accessibility run. The new homepage, search, hubs, article pages, archives and 404 template followed in stages with a rollback plan.',
+      'Keyboard testing found controls hidden behind the fixed header. I reproduced the failure with the previous styles to check that the correction addressed it. Integration tests and live checks covered the route and publishing changes.',
     ],
   },
   {
-    label: 'REFLECTION',
-    title: 'What I Bring to a Rebuild',
-    paragraphs: ['A content rebuild works best when the data model and the old links are settled first and each release is accepted on its own. A passing local check and a verified live release are different things, and I treat them that way.'],
-    items: ['Content modelling and controlled migrations', 'Custom WordPress and PHP development', 'Technical SEO and legacy compatibility', 'Responsive UI and accessibility verification', 'Reviewing AI-assisted work against clear acceptance criteria'],
+    label: 'SEARCH AND ANALYTICS',
+    title: 'Help Readers Find the Right Version',
+    paragraphs: [
+      'The SEO work covered indexing rules, canonical links, structured data and social previews. Article metadata can credit an individual or the publication. I also introduced consent-based GA4 analytics and kept search results out of measurement.',
+      'A privacy-policy page and the site identity shipped alongside the new templates. Each rollout had its own checks, so a staging result and a verified live release could be reviewed on their own evidence.',
+    ],
   },
 ];
 ---
 
 <FocusedCaseStudy
   title="Grytycy.pl"
-  description="A staged WordPress rebuild with a canonical article model, validated migration, legacy URL normalization and a responsive frontend foundation."
-  canonical="https://isentor.github.io/projects/grytycy/"
+  description="How Maurycy Pytel led the Grytycy.pl rebuild, verified the migration of 451 articles and delivered custom WordPress tooling."
+  canonical={new URL(sitePaths.grytycy, Astro.site).href}
   category="WEB ARCHITECTURE"
-  headline="A validated content model behind a live editorial homepage."
-  lead="A content foundation built to last: every article and old link preserved, with a new editorial front end on top."
-  stack="WordPress · PHP · MySQL · Responsive UI · Integration Testing"
+  headline="A new publication built around an archive worth keeping."
+  lead="I led the rebuild from the article model and migration through to the new homepage, search and game hubs."
+  stack="WordPress · PHP · MySQL · Responsive UI · Integration Testing · Technical SEO"
+  role={'Technical Owner & Product Lead'}
+  live={{ label: "Visit Grytycy.pl", href: "https://grytycy.pl/" }}
   statusAsOf="December 2026"
   status="Frontend, search visibility, consent-based analytics and game hubs live."
   {sections}
 >
   <figure slot="visual" class="media-frame cs-hero-evidence">
     <picture>
-      <source media="(max-width: 640px)" srcset="/projects/portfolio-v2/grytycy-mobile.webp" width="390" height="844" />
-      <img src="/projects/portfolio-v2/grytycy-desktop.webp" width="1440" height="900" alt="Grytycy.pl homepage with the editorial lead story, navigation and earlier articles" decoding="async" />
+      <source media="(max-width: 640px)" srcset={grytycyHomeCapture.mobile} width="390" height="844" />
+      <img src={grytycyHomeCapture.desktop} width="1440" height="900" alt={grytycyHomeCapture.alt} decoding="async" />
     </picture>
-    <figcaption class="media-caption">Grytycy.pl homepage, production capture</figcaption>
+    <figcaption class="media-caption">{grytycyHomeCapture.caption}</figcaption>
   </figure>
+  <section slot="detail" class="cs-section light-section" aria-labelledby="grytycy-404-heading">
+    <div class="container cs-two-column">
+      <div class="cs-supporting-copy">
+        <h2 id="grytycy-404-heading">A Way Back After a Broken Link</h2>
+        <p>The custom 404 template gives readers site search and direct links to the main sections when an address no longer resolves.</p>
+      </div>
+      <figure class="media-frame cs-supporting-evidence">
+        <picture>
+          <source media="(max-width: 640px)" srcset={grytycyNotFoundCapture.mobile} width="390" height="844" />
+          <img src={grytycyNotFoundCapture.desktop} width="1440" height="900" alt={grytycyNotFoundCapture.alt} decoding="async" loading="lazy" />
+        </picture>
+        <figcaption class="media-caption">{grytycyNotFoundCapture.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
 </FocusedCaseStudy>

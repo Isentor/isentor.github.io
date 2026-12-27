@@ -1,19 +1,22 @@
 # Maurycy Pytel - Portfolio
 
-Personal portfolio for Maurycy Pytel, focused on web development, software automation, data, e-commerce and practical digital projects.
+Professional portfolio for Maurycy Pytel, covering digital products, WordPress engineering, automation, interactive applications, media production and experience running a Shopify store.
 
 Live site: [isentor.github.io](https://isentor.github.io)
 
 ## Status
 
-Homepage and three project case studies, with project progress reviewed in December 2026. Case studies identify deployed features, local work and controlled experiments.
+The English and Polish homepages present selected projects, public interactive tools and professional experience. The four case studies cover WordPress rebuilds, a verified publishing integration and the qualification of a multi-agent workflow. Site routes and public project links use stable identifiers in `src/data/site.ts`.
 
-Routes:
+English routes:
 
 - `/`
+- `/projects/ai-workflow-orchestration/`
 - `/projects/content-publishing-automation/`
 - `/projects/grytycy/`
 - `/projects/tawerna-gothic/`
+
+Polish routes: /pl/, /pl/projekty/tawerna-gothic/, /pl/projekty/grytycy/, /pl/projekty/automatyzacja-publikacji/, /pl/projekty/orkiestracja-ai/. Each pair shares a page ID and is listed in the sitemap.
 
 ## Stack
 
@@ -45,7 +48,7 @@ npm run build
 npm run verify
 ```
 
-The verification script checks all four generated routes, working case-study links, metadata, heading and skip-link structure, privacy guards and reduced motion support. It also preserves the previously approved Tawerna Gothic platform narrative independently of the added progress sections.
+The verification script checks all ten generated routes, working case-study links, metadata, heading and skip-link structure, privacy guards and reduced motion support. It also preserves the previously approved Tawerna Gothic platform narrative independently of the added progress sections.
 
 ### Browser regression
 
@@ -57,7 +60,7 @@ After building, run `node scripts/verify-site-browser.mjs` with Playwright avail
 npm run build
 ```
 
-The generated static site is written to `dist/`.
+The generated static site is written to `dist/`. For a local review, run `npm run preview -- --host 127.0.0.1 --port 4321` after building.
 
 ## Deployment
 

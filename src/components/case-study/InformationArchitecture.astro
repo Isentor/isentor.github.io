@@ -1,14 +1,15 @@
 ---
-import type { informationArchitecture as informationArchitectureData } from '../../data/tawernaGothicCaseStudy';
 
 interface Props {
-  architecture: typeof informationArchitectureData;
+  lang?: 'en' | 'pl';
+  architecture: { dimensions: readonly { label: string; title: string; examples: readonly string[] }[]; discoveryPaths: readonly string[] };
 }
 
 const { architecture } = Astro.props;
+const polish = Astro.props.lang === 'pl';
 ---
 
-<div class="cs-ia-diagram" role="group" aria-label="Information architecture">
+<div class="cs-ia-diagram" role="group" aria-label={polish ? "Architektura informacji" : "Information architecture"}>
   <div class="cs-ia-dimensions">
     {architecture.dimensions.map((dimension) => (
       <article class="cs-ia-card">
@@ -21,10 +22,10 @@ const { architecture } = Astro.props;
     ))}
   </div>
   <div class="cs-ia-equation">
-    <span>Topic</span><i aria-hidden="true">+</i><span>Content Function</span><i aria-hidden="true">-&gt;</i><strong>One article</strong>
+    <span>{polish ? "Temat" : "Topic"}</span><i aria-hidden="true">+</i><span>{polish ? "Funkcja treści" : "Content Function"}</span><i aria-hidden="true">-&gt;</i><strong>{polish ? "Jeden artykuł" : "One article"}</strong>
   </div>
   <div class="cs-discovery">
-    <span class="cs-diagram-label">MULTIPLE DISCOVERY PATHS</span>
+    <span class="cs-diagram-label">{polish ? "RÓŻNE DROGI DO TREŚCI" : "MULTIPLE DISCOVERY PATHS"}</span>
     <ul>
       {architecture.discoveryPaths.map((path) => <li>{path}</li>)}
     </ul>

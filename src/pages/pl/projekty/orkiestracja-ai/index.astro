@@ -1,0 +1,59 @@
+---
+import FocusedCaseStudy from '../../../../components/case-study/FocusedCaseStudy.astro';
+import { polishPaths } from '../../../../data/site';
+
+const sections = [
+  {
+    "label": "PROJEKT PRODUKTU",
+    "title": "Przygotować pracę specjalistów do odbioru",
+    "paragraphs": [
+      "Projekty łączące research, pisanie, programowanie i media potrzebują sposobu na przekazywanie decyzji i dowodów między specjalistami. Zaprojektowałem Dyrygenta, żeby wyznaczał wykonawcę, sprawdzał wymagane wejścia i umożliwiał przegląd wyniku przed dalszą pracą.",
+      "Odpowiadam za projekt procesu, wymagania integracyjne i kryteria odbioru. Decyzje zmieniające projekt lub prowadzące do publikacji zatwierdza człowiek."
+    ]
+  },
+  {
+    "label": "ORKIESTRACJA",
+    "title": "Ustalić, co musi zawierać przekazanie",
+    "paragraphs": [
+      "Każda ścieżka ma odpowiedzialnego specjalistę, kontrole warunków wejściowych i kontrakt określający zwracane materiały. Przekazanie przenosi dowody źródłowe, decyzje i otwarte sprawy. Dzięki temu redaktor lub programista może wznowić pracę w innej sesji.",
+      "Dodałem kontrole wersji zależności, kontraktów wejścia i wyjścia oraz adapterów łączących narzędzia z procesem. Wersjonowana konfiguracja i przećwiczone wycofanie zmian pozwalają odtworzyć proces z innej kopii repozytorium."
+    ],
+    "items": [
+      "Przydział według zadania i warunków wejściowych",
+      "Dowody do przeglądu i punkty odbioru",
+      "Wersjonowane zależności i kontrakty integracji"
+    ]
+  },
+  {
+    "label": "KWALIFIKACJA WYKONAWCZA",
+    "title": "Sprawdzić zakres w każdym środowisku",
+    "paragraphs": [
+      "W kwalifikacji v1.0.0 rzeczywista sesja Codexa w świeżej kopii repozytorium wybrała oczekiwanego specjalistę i dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach. Próby poszczególnych narzędzi i dalszych etapów mają odrębne wyniki.",
+      "W Claude Code sprawdziłem wykrywanie umiejętności, generowanie adapterów poleceń i symulowane przekazanie pracy. Pełną kwalifikację wykonawczą Claude Code odłożono."
+    ]
+  },
+  {
+    "label": "INTEGRACJA",
+    "title": "Powiązać dowody wydania z pracą",
+    "paragraphs": [
+      "Zaprojektowałem kontrole integracyjne tak, aby można było ocenić zmianę na podstawie wersji zależności i rzeczywistych materiałów przekazanych narzędziu publikacyjnemu lub montażowemu.",
+      "Osoba odbierająca pracę może wykorzystać sprawdzony wynik, zwrócić go do poprawy albo wznowić zadanie od ostatniego zatwierdzonego kroku. Przed odbiorem nowego procesu lub wydania sprawdzam zakres dowodów."
+    ]
+  }
+];
+---
+
+<FocusedCaseStudy
+  lang="pl"
+  canonical={new URL(polishPaths.orchestration, Astro.site).href}
+  statusAsOf="grudzień 2026"
+  title={"Orkiestracja pracy agentów AI"}
+  description={"Jak Maurycy Pytel zaprojektował Dyrygenta, system wieloagentowy z przydziałem zadań, przenośnymi zależnościami i sprawdzalnym przekazywaniem pracy."}
+  category={"AUTOMATYZACJA I OPROGRAMOWANIE"}
+  headline={"Dyrygent przydziela zadania specjalistom i zostawia czytelny zapis dla osób odbierających pracę."}
+  lead={"Proces wieloagentowy umożliwia przydział zadań, przekazywanie dowodów między specjalistami i sprawdzenie wyniku przed następną operacją."}
+  stack={"Codex · Adaptery Claude Code · Walidacja w Pythonie · Testy kontraktowe"}
+  role={"Architekt procesów i właściciel techniczny"}
+  status={"Zakończono kwalifikację Codexa v1.0.0 w udokumentowanym zakresie."}
+  {sections}
+/>

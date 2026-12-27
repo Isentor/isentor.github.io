@@ -1,16 +1,20 @@
 ---
 import { externalLinks } from '../data/portfolio';
 
-const isHomepage = Astro.url.pathname === '/';
+import type { Language, PageId } from '../data/site';
+
+interface Props { lang: Language; page: PageId }
+const { lang, page } = Astro.props;
+const isHomepage = page === 'home';
 ---
 
 <footer class="premium-footer">
   <div class="premium-wrap">
     <span>Maurycy Pytel</span>
-    {!isHomepage && <nav aria-label="Profiles">
+    {!isHomepage && <nav aria-label={lang === 'pl' ? 'Profile' : 'Profiles'}>
       <a href={externalLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href={externalLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </nav>}
-    <a href="#top">Back to top ↑</a>
+    <a href="#top">{lang === 'pl' ? 'Wróć na górę ↑' : 'Back to top ↑'}</a>
   </div>
 </footer>

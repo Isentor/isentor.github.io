@@ -9,6 +9,7 @@ interface ArchitectureBranch {
 }
 
 interface Props {
+  lang?: 'en' | 'pl';
   architecture: {
     user: string;
     platform: string;
@@ -17,9 +18,10 @@ interface Props {
 }
 
 const { architecture } = Astro.props;
+const polish = Astro.props.lang === 'pl';
 ---
 
-<div class="cs-platform-diagram" role="group" aria-label="Platform architecture">
+<div class="cs-platform-diagram" role="group" aria-label={polish ? "Architektura platformy" : "Platform architecture"}>
   <ul class="cs-platform-root">
     <li>
       <span class="cs-platform-user">{architecture.user}</span>

@@ -756,7 +756,8 @@
   font-weight: 720;
 }
 
-.case-study-page .cs-hero-evidence figcaption {
+.case-study-page .cs-hero-evidence figcaption,
+.case-study-page .cs-supporting-evidence figcaption {
   padding: .6rem .25rem 0;
   color: var(--soft-light);
 }

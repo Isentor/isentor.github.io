@@ -29,10 +29,11 @@ import {
   workflowRoles,
   workflowStages,
 } from '../../../data/tawernaGothicCaseStudy';
+import { applicationLinks, archolosRelease, lockpickerSolver, sitePaths } from '../../../data/site';
 import '../../../styles/case-study.css';
 ---
 
-<BaseLayout title={caseStudySeo.title} description={caseStudySeo.description} canonical={caseStudySeo.canonical}>
+<BaseLayout title={caseStudySeo.title} description={caseStudySeo.description} canonical={new URL(sitePaths.tawerna, Astro.site).href}>
   <main id="main-content" tabindex="-1" class="case-study-page">
     <CaseStudyHero {hero} />
 
@@ -185,14 +186,14 @@ import '../../../styles/case-study.css';
           <span class="micro-label">EDITORIAL ECOSYSTEM / DECEMBER 2026</span>
           <h2 id="orchestration-heading">Human-Led Workflow Orchestration</h2>
           <p>Around the platform sits a coordinated editorial workflow: research, scripting, thumbnails, short-form content, localization and portal writing.</p>
-          <p>A director routes each task to the right specialist, checks prerequisites and defines the handoff, the quality check and the final acceptance. It coordinates AI-assisted work. It is not an autonomous service, and a person always signs off.</p>
+          <p>I designed the routing and handoff rules so research, writing and production can move between specialists with their sources and review decisions attached. I approve the result before work moves into production.</p>
         </div>
         <ol class="cs-workflow-stages" aria-label="Editorial handoff sequence">
           {['Task and prerequisites', 'Specialist workflow', 'Validated handoff', 'Content and source QA', 'Human acceptance'].map((stage, index) => (
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">The director has its own versioned repository, so the whole workflow can be set up on a new machine and verified there. Supporting tools check files, sources and handoffs, and editorial checks keep sources, facts and uncertainty intact instead of treating a polished draft as proof.</p>
+        <p class="cs-workflow-closing">I packaged the workflow so it can be set up on a separate machine. Qualification on a fresh Codex checkout checked that tasks reached the intended specialists and met their first acceptance requirements.</p>
       </div>
     </section>
 
@@ -201,16 +202,16 @@ import '../../../styles/case-study.css';
         <article>
           <span class="micro-label">WORDPRESS PUBLISHING</span>
           <h2 id="publishing-progress-heading">Verify Each Change After Writing</h2>
-          <p>A Python package builder and a custom WordPress integration prepare structured articles, validate media and compare the published result with the plan.</p>
+          <p>I designed Tawerna Gothic Bridge, a custom WordPress plugin connected to a Python package builder through the WordPress REST API. It validates approved drafts, media and article updates, then reads the saved result back from WordPress.</p>
           <p>Preparing, publishing and verifying are separate steps, with safeguards against conflicting retries and duplicate uploads.</p>
-          <p>I redesigned the retry flow after the first version needed too much manual handling. It now keeps one operation identity, blocks concurrent writers and checks the live state before continuing, so a retry is easy to run and still cannot write twice.</p>
+          <p>I redesigned the retry flow so the integration can look up the original change before another write. A pending operation keeps its identity so it can be investigated or resumed.</p>
         </article>
         <article>
-          <span class="micro-label">STATUS / NOVEMBER 2026</span>
+          <span class="micro-label">PRODUCTION AND STAGING</span>
           <h3>Draft creation and live edits verified</h3>
           <p>A November production run created and verified two drafts with eight illustrations. A separate run added illustrations to three published articles and confirmed that featured images and embeds were left untouched.</p>
-          <p>In December I kept the integration working through a WordPress update and made it handle larger media batches.</p>
-          <p>Every write needs its own approval. Still open: a few transport tests and an older WordPress version I have not yet verified.</p>
+          <p>December staging work checked compatibility with a WordPress update and validated substantially larger media packages.</p>
+          <p>I sign off on the scope of each live change. The staging checks support a later release decision.</p>
         </article>
       </div>
     </section>
@@ -224,28 +225,28 @@ import '../../../styles/case-study.css';
         <div class="cs-two-column">
           <article>
             <h3>Interactive Map</h3>
-            <p>A searchable map of Gothic Remake with filters and shareable links to individual markers.</p>
-            <p>The data pipeline checks its inputs, publishes only approved fields and flags changes in the game files for review. Locations I could only approximate are marked as such.</p>
-            <p><a href="https://interactivemap.tawerna-gothic.pl/">Open the interactive map</a></p>
+            <p>A Leaflet map of Gothic Remake with search, filters and shareable links to individual markers. I led the work from extracted game records to the interface and release checks.</p>
+            <p>The versioned pipeline extracts and transforms game records into positioned features. It checks its inputs, publishes approved fields and flags changed game files for review. Approximate locations are marked in the app.</p>
+            <p><a href={applicationLinks.remake}>Open the interactive map</a></p>
           </article>
           <article>
             <h3>Lockpicker</h3>
-            <p>Enter the lock clues, get the solution and share it. The calculation runs in your browser, using a solver by Kamil Cieślik released under the MIT License.</p>
+            <p>Enter the lock clues, get the solution and share it. The calculation runs in your browser, using <a href={lockpickerSolver.source}>{lockpickerSolver.author}'s solver</a> under the {lockpickerSolver.license} License.</p>
             <p>Checked with automated tests and on desktop and mobile, then verified again on the live site after release.</p>
-            <p><a href="https://lockpicker.tawerna-gothic.pl/">Try Lockpicker</a></p>
+            <p><a href={applicationLinks.lockpicker}>Try Lockpicker</a></p>
           </article>
         </div>
         <div class="cs-two-column" style="margin-top: 2.5rem;">
           <article>
             <h3>Archolos Map</h3>
-            <p>A second interactive map, for The Chronicles of Myrtana: Archolos, launched in December 2026. Players can search more than 24,000 locations and items across 14 map sheets, from the main world to underground areas and world variants.</p>
-            <p>Next up: clearer location names, better filters and more readable markers.</p>
-            <p><a href="https://interactivemap-archolos.tawerna-gothic.pl/">Open the Archolos map</a></p>
+            <p>I launched a second map for The Chronicles of Myrtana: Archolos. Release {archolosRelease.version} covers {archolosRelease.mapSheets} sheets, including underground areas and world variants, rendered as HD WebP tiles.</p>
+            <p>When several markers share a spot, players can pick the one they need. I built a separate <a href={applicationLinks.archolosCatalogue}>item catalogue</a> with {archolosRelease.itemPages.toLocaleString("en")} item pages, links by category and a sitemap. The catalogue counts items separately from map markers.</p>
+            <p><a href={applicationLinks.archolos}>Open the Archolos map</a></p>
           </article>
           <article>
             <h3>From Game Files to a Published Map</h3>
-            <p>The data comes straight from the game, is checked automatically and is aligned to the map artwork, so what players see matches what is in the game.</p>
-            <p>Every release is tested, verified on the live site and can be rolled back, which is how the map reached 14 sheets in a few days without breaking what was already published.</p>
+            <p>The pipeline extracts coordinates and item records, transforms them into versioned records and aligns them with map art from the mod. I designed the searchable interface and the release checks for map tiles, marker positions and catalogue routes.</p>
+            <p>I verify the release manifest and check the published routes after an update. The previous package is kept so the atlas can be restored if a release fails.</p>
           </article>
         </div>
       </div>

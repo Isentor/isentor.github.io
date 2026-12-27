@@ -2,24 +2,34 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { pageId, pagePath, type Language } from '../data/site';
 
 interface Props {
   title: string;
   description: string;
   canonical: string;
+  lang?: Language;
 }
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, lang = 'en' } = Astro.props;
+const page = pageId(Astro.url.pathname);
+const en = new URL(pagePath(page, 'en'), Astro.site).href;
+const pl = new URL(pagePath(page, 'pl'), Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={en} />
+    <link rel="alternate" hreflang="pl" href={pl} />
+    <link rel="alternate" hreflang="x-default" href={en} />
+    <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_US' : 'pl_PL'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -27,8 +37,8 @@ const { title, description, canonical } = Astro.props;
     <title>{title}</title>
   </head>
   <body id="top">
-    <Header />
+    <Header {page} {lang} />
     <slot />
-    <Footer />
+    <Footer {page} {lang} />
   </body>
 </html>

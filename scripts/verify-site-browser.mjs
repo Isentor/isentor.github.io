@@ -28,10 +28,16 @@ const expected = {
   '/projects/tawerna-gothic/':'Tawerna Gothic',
   '/projects/grytycy/':'Grytycy.pl',
   '/projects/content-publishing-automation/':'Content Publishing Automation',
+  '/projects/ai-workflow-orchestration/':'AI Workflow Orchestration',
+  '/pl/':'Maurycy Pytel',
+  '/pl/projekty/tawerna-gothic/':'Tawerna Gothic',
+  '/pl/projekty/grytycy/':'Grytycy.pl',
+  '/pl/projekty/automatyzacja-publikacji/':'Automatyzacja publikacji treści',
+  '/pl/projekty/orkiestracja-ai/':'Orkiestracja pracy agentów AI',
 };
 const result = {origin,baseline,browser:'',routes:{},links:[],external:{},journeys:{},checks:[],failures:[]};
 const validate = (ok,label) => { if (!ok) result.failures.push(label); };
-const slug = route => route==='/'?'home':route.split('/').filter(Boolean).at(-1);
+const slug = route => route==='/'?'home':route==='/pl/'?'pl-home':(route.startsWith('/pl/')?'pl-':'')+route.split('/').filter(Boolean).at(-1);
 const pathOf = url => new URL(url).pathname;
 const browser = await chromium.launch(process.env.PORTFOLIO_BROWSER?{executablePath:process.env.PORTFOLIO_BROWSER}:{});
 await mkdir(output,{recursive:true});
@@ -69,7 +75,7 @@ async function renderData(page) {
       tokens:['--paper','--graphite','--green','--amber','--gutter','--serif'].map(t=>getComputedStyle(document.documentElement).getPropertyValue(t).trim()),
       legacy:!!document.querySelector('.site-header,.site-footer,.nav-toggle'),
       viewport:innerWidth, width:document.documentElement.scrollWidth, bodyWidth:document.body.scrollWidth,
-      overflowing:[...document.querySelectorAll('main h1, main h2, main a, main img')].filter(el=>{
+      overflowing:[...document.querySelectorAll('header a, main h1, main h2, main a, main img')].filter(el=>{
         const r=el.getBoundingClientRect();
         return r.width>0&&(r.left< -1 || r.right>innerWidth+1);
       }).map(el=>el.tagName+':'+(el.textContent||el.getAttribute('alt')||'').trim().slice(0,65)),
@@ -121,7 +127,8 @@ try {
       result.links.push({source:route,...a,type:internal?(to.hash?'anchor':'page'):to.protocol==='mailto:'?'mailto':'external',destination:internal?to.pathname+to.hash:to.href});
     }
   }
-  validate(JSON.stringify([...discovered].sort())===JSON.stringify(Object.keys(expected).sort()),'discovered route inventory');
+  const expectedRoutes = Object.keys(expected).filter(route => !baseline || (route !== '/projects/ai-workflow-orchestration/' && !route.startsWith('/pl/')) || discovered.has(route));
+  validate(JSON.stringify([...discovered].sort())===JSON.stringify(expectedRoutes.sort()),'discovered route inventory');
   for(const edge of result.links.filter(e=>e.type==='page'||e.type==='anchor')) {
     const dest=new URL(edge.href,origin+edge.source);
     const response=await page.request.get(dest.href,{maxRedirects:0});
@@ -145,23 +152,26 @@ try {
     page.on('console',m=>{if(m.type()==='error')logs.console.push(m.text());});
     page.on('requestfailed',r=>logs.resources.push({url:r.url(),error:r.failure()?.errorText}));
     page.on('response',r=>{if(r.status()>=400)logs.resources.push({url:r.url(),http:r.status()});});
-    let home;
+    const homes = {};
     for(const route of discovered) {
       logs.console.length=0; logs.resources.length=0;
       await readPage(page,route);
       const view=await renderData(page);
-      if(route==='/')home=view;
-      else {
+      const polish = route.startsWith('/pl/');
+      const homePath = polish ? '/pl/' : '/';
+      if(route===homePath)homes[homePath]=view;
+      const home = homes[homePath];
+      if(route!==homePath) {
         for(const key of ['header','footer','headerWidth','nav','h1','surface','tokens']) {
           const normalized=(v)=>key==='h1'?{fontFamily:v?.fontFamily}:v;
           validate(JSON.stringify(normalized(view[key]))===JSON.stringify(normalized(home[key])),'shared '+key+' '+route+' '+width);
         }
         validate(!view.legacy,'legacy shell '+route+' '+width);
       }
-      validate(view.footerLinks.some(label=>label.startsWith('Back to top')),'footer return '+route+' '+width);
+      validate(view.footerLinks.some(label=>label.startsWith(polish ? 'Wróć na górę' : 'Back to top')),'footer return '+route+' '+width);
       if (!baseline) {
         validate(view.tokens.every(Boolean),'missing shared tokens '+route+' '+width);
-        if (route !== '/') validate(view.cta?.borderRadius===home.cta?.borderRadius&&view.cta?.fontWeight===home.cta?.fontWeight,'shared CTA geometry '+route+' '+width);
+        if (route !== homePath) validate(view.cta?.borderRadius===home.cta?.borderRadius&&view.cta?.fontWeight===home.cta?.fontWeight,'shared CTA geometry '+route+' '+width);
       }
       validate(view.width===width&&view.bodyWidth===width&&!view.overflowing.length,'overflow '+route+' '+width+' '+view.overflowing.join(','));
       const images=await page.locator('main img').all();
@@ -203,7 +213,7 @@ try {
 
       await readPage(page,'/');
       const journey=[];
-      for(const [route,h1] of Object.entries(expected).slice(1)) {
+      for(const [route,h1] of Object.entries(expected).slice(1).filter(([route]) => expectedRoutes.includes(route) && !route.startsWith('/pl/'))) {
         await page.locator('main a[href="'+route+'"]').click();
         assert.equal(await page.locator('h1').textContent(),h1);
         await page.locator('main section').last().scrollIntoViewIfNeeded();
@@ -212,9 +222,11 @@ try {
         assert.equal(new URL(page.url()).hash,'#projects');
         journey.push({caseStudy:route,h1,returnTo:'/#projects'});
       }
-      for(const section of ['Expertise','Experience','About','Contact']){
+      const sections = {Tools:'applications',Expertise:'expertise',Experience:'experience',About:'about',Contact:'contact'};
+      if (baseline && !await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:'Tools',exact:true}).count()) delete sections.Tools;
+      for(const [section,id] of Object.entries(sections)){
         await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:section,exact:true}).click();
-        assert.equal(new URL(page.url()).hash,'#'+section.toLowerCase());
+        assert.equal(new URL(page.url()).hash,'#'+id);
         journey.push({section});
       }
       const demo=page.locator('[data-recovery]');
@@ -244,7 +256,17 @@ try {
         await page.keyboard.press('Enter');
         assert.equal(new URL(page.url()).hash,'#main-content');
         assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
-        const nav=page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:'Projects',exact:true});
+        const polish=route.startsWith('/pl/');
+        const alternate=page.locator('.language-switch a[hreflang='+ (polish ? 'en' : 'pl') +']');
+        const alternatePath=await alternate.getAttribute('href');
+        const alternateUrl=await page.locator('link[hreflang='+ (polish ? 'en' : 'pl') +']').getAttribute('href');
+        assert.equal(alternatePath,new URL(alternateUrl).pathname);
+        assert.ok(await alternate.evaluate(el=>el.getBoundingClientRect().width>=44 && el.querySelector('img').getBoundingClientRect().width>=30));
+        await alternate.press('Enter');
+        assert.equal(pathOf(page.url()),alternatePath);
+        assert.equal(await page.locator('html').getAttribute('lang'),polish?'en':'pl');
+        await readPage(page,route);
+        const nav=page.getByRole('navigation',{name:polish?'Nawigacja główna':'Primary navigation'}).getByRole('link',{name:polish?'Projekty':'Projects',exact:true});
         await nav.press('Enter');
         assert.equal(new URL(page.url()).hash,'#projects');
         if(options.javaScriptEnabled===false){
@@ -253,7 +275,7 @@ try {
         } else {
           assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
           await page.locator('[data-recovery] button').press('Enter');
-          assert.match(await page.getByRole('status').textContent(),/intent saved/i);
+          assert.match(await page.getByRole('status').textContent(),polish?/zapisano zamiar/i:/intent saved/i);
         }
         result.checks.push({route,mode:options.javaScriptEnabled===false?'no-js':'reduced-motion',keyboard:'PASS'});
       }

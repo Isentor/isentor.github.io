@@ -5,14 +5,16 @@ interface Roles {
 }
 
 interface Props {
+  lang?: 'en' | 'pl';
   stages: string[];
   roles: Roles;
 }
 
 const { stages, roles } = Astro.props;
+const polish = Astro.props.lang === 'pl';
 ---
 
-<div class="cs-workflow" role="group" aria-label="AI-assisted development workflow">
+<div class="cs-workflow" role="group" aria-label={polish ? "Rozwój oprogramowania ze wsparciem AI" : "AI-assisted development workflow"}>
   <ol class="cs-workflow-stages">
     {stages.map((stage, index) => (
       <li>
@@ -23,13 +25,13 @@ const { stages, roles } = Astro.props;
   </ol>
   <div class="cs-workflow-roles">
     <article>
-      <span class="cs-diagram-label">OWNERSHIP</span>
-      <h3>Human-owned</h3>
+      <span class="cs-diagram-label">{polish ? "ODPOWIEDZIALNOŚĆ" : "OWNERSHIP"}</span>
+      <h3>{polish ? "Decyzje człowieka" : "Human-owned"}</h3>
       <ul>{roles.human.map((item) => <li>{item}</li>)}</ul>
     </article>
     <article>
-      <span class="cs-diagram-label">ACCELERATION</span>
-      <h3>AI-assisted</h3>
+      <span class="cs-diagram-label">{polish ? "WSPARCIE TECHNICZNE" : "ACCELERATION"}</span>
+      <h3>{polish ? "Praca wspierana przez AI" : "AI-assisted"}</h3>
       <ul>{roles.ai.map((item) => <li>{item}</li>)}</ul>
     </article>
   </div>

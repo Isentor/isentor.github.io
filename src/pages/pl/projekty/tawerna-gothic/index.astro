@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import CaseStudyGallery from '../../../../components/case-study/CaseStudyGallery.astro';
+import CaseStudyHero from '../../../../components/case-study/CaseStudyHero.astro';
+import CaseStudyMetrics from '../../../../components/case-study/CaseStudyMetrics.astro';
+import CaseStudyTimeline from '../../../../components/case-study/CaseStudyTimeline.astro';
+import DevelopmentWorkflow from '../../../../components/case-study/DevelopmentWorkflow.astro';
+import InformationArchitecture from '../../../../components/case-study/InformationArchitecture.astro';
+import PlatformArchitecture from '../../../../components/case-study/PlatformArchitecture.astro';
+import {
+  caseStudySeo,
+  challenges,
+  galleryItems,
+  hero,
+  informationArchitecture,
+  lessons,
+  migrationMetrics,
+  overviewCopy,
+  performanceFeatures,
+  performanceMetrics,
+  platformArchitecture,
+  platformFeatures,
+  reusableFoundation,
+  roleCopy,
+  seoFeatures,
+  timeline,
+  validationAreas,
+  validationMetrics,
+  workflowRoles,
+  workflowStages,
+} from '../../../../data/tawernaGothicCaseStudyPl';
+import { applicationLinks, archolosRelease, lockpickerSolver, polishPaths as sitePaths } from '../../../../data/site';
+import '../../../../styles/case-study.css';
+---
+
+<BaseLayout lang="pl" title={caseStudySeo.title} description={caseStudySeo.description} canonical={new URL(sitePaths.tawerna, Astro.site).href}>
+  <main id="main-content" tabindex="-1" class="case-study-page">
+    <CaseStudyHero lang="pl" {hero} />
+
+    <section class="cs-section cs-overview light-section" aria-label="Omówienie projektu i roli">
+      <div class="container cs-two-column">
+        <article>
+          <span class="micro-label">PLATFORMA</span>
+          <h2>Omówienie</h2>
+          {overviewCopy.map((paragraph) => <p>{paragraph}</p>)}
+        </article>
+        <article>
+          <span class="micro-label">ODPOWIEDZIALNOŚĆ</span>
+          <h2>Moja rola</h2>
+          {roleCopy.map((paragraph) => <p>{paragraph}</p>)}
+        </article>
+      </div>
+    </section>
+
+    <CaseStudyTimeline lang="pl" entries={timeline} />
+
+    <section class="cs-section light-section" aria-labelledby="migration-heading">
+      <div class="container">
+        <div class="cs-section-heading">
+          <span class="micro-label">KONTROLOWANA MIGRACJA</span>
+          <h2 id="migration-heading">Migracja z zachowaniem archiwum</h2>
+          <p>Migrując archiwum, skupiłem się na integralności danych.</p>
+        </div>
+        <CaseStudyMetrics metrics={migrationMetrics} />
+        <div class="cs-supporting-copy">
+          <p>Zapisałem migawki, kontrolowałem kolejne etapy i porównałem stan po migracji.</p>
+          <p>Audyt integralności nie wykazał braków wśród przeniesionych wpisów ani różnic w porównanych treściach.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-neutral light-section" aria-labelledby="information-architecture-heading">
+      <div class="container">
+        <div class="cs-section-heading">
+          <span class="micro-label">MODEL TREŚCI</span>
+          <h2 id="information-architecture-heading">Architektura informacji</h2>
+          <p>Jedną z najważniejszych decyzji było oddzielenie dwóch wymiarów, które trudno ująć w jednym drzewie kategorii.</p>
+        </div>
+        <InformationArchitecture lang="pl" architecture={informationArchitecture} />
+        <div class="cs-supporting-copy">
+          <p>Drugi wymiar obsługuje własna taksonomia hierarchiczna w WordPressie.</p>
+          <p>Artykuł zachowuje powiązanie z grą lub tematem i może jednocześnie pojawić się w odpowiednim dziale funkcjonalnym. W bazie wystarczy jeden tekst.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-dark dark-section" aria-labelledby="wordpress-platform-heading">
+      <div class="container cs-platform-layout">
+        <div class="cs-section-heading cs-section-heading-dark">
+          <span class="micro-label">WDROŻENIE</span>
+          <h2 id="wordpress-platform-heading">Własne wdrożenie WordPressa</h2>
+          <p>Wdrożenie korzysta z WordPressa i motywu ColorMag, do którego przygotowałem motyw potomny Tawerny Gothic.</p>
+        </div>
+        <ul class="cs-editorial-list cs-editorial-list-dark">
+          {platformFeatures.map((feature) => <li>{feature}</li>)}
+        </ul>
+        <div class="cs-supporting-copy cs-supporting-copy-dark">
+          <p>Stronę główną ułożyłem według potrzeb redakcji. Kolejność materiałów wynika z ich miejsca w układzie serwisu.</p>
+          <p>Redakcja zyskuje kontrolę nad hierarchią, a użytkownicy łatwiej trafiają do przydatnych materiałów.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-dark cs-architecture-section dark-section" aria-labelledby="platform-architecture-heading">
+      <div class="container">
+        <div class="cs-section-heading cs-section-heading-dark">
+          <span class="micro-label">WIDOK SYSTEMU</span>
+          <h2 id="platform-architecture-heading">Architektura platformy</h2>
+        </div>
+        <PlatformArchitecture lang="pl" architecture={platformArchitecture} />
+      </div>
+    </section>
+
+    <section class="cs-section light-section" aria-labelledby="challenges-heading">
+      <div class="container">
+        <div class="cs-section-heading">
+          <span class="micro-label">PROBLEMY I ROZWIĄZANIA</span>
+          <h2 id="challenges-heading">Najważniejsze wyzwania</h2>
+        </div>
+        <div class="cs-challenges">
+          {challenges.map((challenge, index) => (
+            <article>
+              <span class="cs-challenge-number">0{index + 1}</span>
+              <h3>{challenge.title}</h3>
+              <dl>
+                <div><dt>Problem</dt><dd>{challenge.problem}</dd></div>
+                <div><dt>Podejście</dt><dd>{challenge.approach}</dd></div>
+                <div><dt>Wynik</dt><dd>{challenge.result}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-neutral light-section" aria-labelledby="performance-heading">
+      <div class="container">
+        <div class="cs-section-heading">
+          <span class="micro-label">WYDAJNOŚĆ OD POCZĄTKU</span>
+          <h2 id="performance-heading">Wydajność wpisana w projekt</h2>
+          <p>Przy przebudowie od początku dbałem o lekką architekturę serwisu.</p>
+        </div>
+        <div class="cs-performance-layout">
+          <ul class="cs-editorial-list">
+            {performanceFeatures.map((feature) => <li>{feature}</li>)}
+          </ul>
+          <aside class="cs-performance-callout" aria-label="Laboratoryjny pomiar wydajności">
+            <span class="cs-diagram-label">POMIAR LABORATORYJNY / SIERPIEŃ 2026</span>
+            <CaseStudyMetrics metrics={performanceMetrics} compact />
+            <p>To pomiar laboratoryjny z sierpnia 2026. Bieżące terenowe wyniki Core Web Vitals wymagają odrębnego pomiaru.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section light-section" aria-labelledby="seo-heading">
+      <div class="container cs-seo-layout">
+        <div class="cs-section-heading">
+          <span class="micro-label">WIDOCZNOŚĆ TREŚCI</span>
+          <h2 id="seo-heading">SEO i weryfikacja migracji</h2>
+          <p>Zachowanie widoczności treści było ważnym warunkiem przeniesienia wieloletniego portalu.</p>
+          <p>Audyt objął 9 299 adresów URL. Sprawdziłem niedziałające linki, przekierowania i odwołania do nieaktualnych środowisk.</p>
+        </div>
+        <ul class="cs-editorial-list">
+          {seoFeatures.map((feature) => <li>{feature}</li>)}
+        </ul>
+        <p class="cs-wide-closing">Widoczność w wyszukiwarkach uwzględniłem już w architekturze serwisu.</p>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-dark dark-section" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="cs-section-heading cs-section-heading-dark">
+          <span class="micro-label">SPOSÓB REALIZACJI</span>
+          <h2 id="workflow-heading">Rozwój oprogramowania ze wsparciem AI</h2>
+          <p>Rozwijam projekt w uporządkowanym procesie, w którym AI wspiera pracę techniczną.</p>
+        </div>
+        <DevelopmentWorkflow lang="pl" stages={workflowStages} roles={workflowRoles} />
+        <p class="cs-workflow-closing">AI przyspiesza implementację i analizę. Za decyzje produktowe, architekturę, wymagania i odbiór odpowiadam osobiście.</p>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-dark dark-section" data-progress-update aria-labelledby="orchestration-heading">
+      <div class="container">
+        <div class="cs-section-heading cs-section-heading-dark">
+          <span class="micro-label">PRACA REDAKCJI / GRUDZIEŃ 2026</span>
+          <h2 id="orchestration-heading">Koordynacja pracy redakcyjnej z odbiorem człowieka</h2>
+          <p>Proces redakcyjny obejmuje zbieranie źródeł, scenariusze, miniatury, krótkie formaty, lokalizację i pisanie na portal.</p>
+          <p>Zaprojektowałem reguły przydziału i przekazywania pracy tak, by materiały przechodziły między specjalistami wraz ze źródłami i decyzjami z przeglądu. Zatwierdzam wynik przed przejściem do produkcji.</p>
+        </div>
+        <ol class="cs-workflow-stages" aria-label="Kolejność etapów przekazania redakcyjnego">
+          {['Zadanie i warunki wejściowe', 'Praca specjalisty', 'Sprawdzone przekazanie', 'Kontrola treści i źródeł', 'Odbiór przez człowieka'].map((stage, index) => (
+            <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
+          ))}
+        </ol>
+        <p class="cs-workflow-closing">Przygotowałem proces do uruchomienia na osobnej maszynie. Próba w świeżej kopii repozytorium z Codexem potwierdziła właściwy przydział zadań i spełnienie pierwszych kryteriów odbioru.</p>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-neutral light-section" data-progress-update aria-labelledby="publishing-progress-heading">
+      <div class="container cs-two-column">
+        <article>
+          <span class="micro-label">PUBLIKACJA W WORDPRESSIE</span>
+          <h2 id="publishing-progress-heading">Weryfikacja każdej zmiany po zapisie</h2>
+          <p>Zaprojektowałem Tawerna Gothic Bridge, własną wtyczkę połączoną przez WordPress REST API z narzędziem do budowy paczek w Pythonie. Sprawdza zatwierdzone szkice, multimedia i aktualizacje artykułów, a po zapisie odczytuje wynik z WordPressa.</p>
+          <p>Przygotowanie, publikacja i weryfikacja mają osobne kroki. Proces zabezpieczyłem przed sprzecznymi ponowieniami i przesyłaniem duplikatów.</p>
+          <p>Przeprojektowałem ponawianie tak, by integracja mogła znaleźć pierwotną zmianę przed kolejnym zapisem. Oczekująca operacja zachowuje identyfikator potrzebny do diagnozy lub wznowienia.</p>
+        </article>
+        <article>
+          <span class="micro-label">PRODUKCJA I ŚRODOWISKO TESTOWE</span>
+          <h3>Potwierdzone szkice i zmiany produkcyjne</h3>
+          <p>Listopadowy przebieg produkcyjny utworzył i zweryfikował dwa szkice z ośmioma ilustracjami. W osobnym przebiegu dodałem ilustracje do trzech opublikowanych artykułów i potwierdziłem zachowanie obrazów wyróżniających oraz osadzeń.</p>
+          <p>W grudniu na środowisku testowym sprawdziłem zgodność z aktualizacją WordPressa i zweryfikowałem znacznie większe paczki multimediów.</p>
+          <p>Zatwierdzam zakres każdej zmiany produkcyjnej. Wyniki testów służą do późniejszej decyzji o wdrożeniu.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cs-section light-section" data-progress-update aria-labelledby="public-tools-heading">
+      <div class="container">
+        <div class="cs-section-heading">
+          <span class="micro-label">PUBLICZNE NARZĘDZIA / GRUDZIEŃ 2026</span>
+          <h2 id="public-tools-heading">Trzy narzędzia dla graczy Gothic</h2>
+        </div>
+        <div class="cs-two-column">
+          <article>
+            <h3>Mapa interaktywna</h3>
+            <p>Mapa Gothic Remake oparta na Leaflet, z wyszukiwarką, filtrami i linkami do poszczególnych znaczników. Prowadziłem prace od ekstrakcji danych gry po interfejs i kontrole wydania.</p>
+            <p>Wersjonowany proces przekształca rekordy z gry w obiekty ze współrzędnymi. Sprawdza wejście, publikuje zatwierdzone pola i sygnalizuje pliki gry, które zmieniły się i wymagają przeglądu. Przybliżone lokalizacje są oznaczone w aplikacji.</p>
+            <p><a href={applicationLinks.remake}>Otwórz mapę interaktywną</a></p>
+          </article>
+          <article>
+            <h3>Lockpicker</h3>
+            <p>Wprowadź wskazówki zamka, odczytaj rozwiązanie i udostępnij wynik. Obliczenia wykonuje przeglądarka, korzystając z <a href={lockpickerSolver.source}>algorytmu Kamila Cieślika</a> na licencji {lockpickerSolver.license}.</p>
+            <p>Narzędzie sprawdziłem automatycznie oraz na komputerze i telefonie. Po wydaniu powtórzyłem kontrolę na działającym serwisie.</p>
+            <p><a href={applicationLinks.lockpicker}>Wypróbuj Lockpicker</a></p>
+          </article>
+        </div>
+        <div class="cs-two-column" style="margin-top: 2.5rem;">
+          <article>
+            <h3>Mapa Archolos</h3>
+            <p>Udostępniłem drugą mapę, dla Kronik Myrtany: Archolos. Wydanie {archolosRelease.version} obejmuje {archolosRelease.mapSheets} arkuszy, w tym podziemia i warianty świata, renderowane jako kafle WebP w wysokiej rozdzielczości.</p>
+            <p>Gdy znaczniki się nakładają, gracz może wybrać właściwy. Stworzyłem osobny <a href={applicationLinks.archolosCatalogue}>katalog przedmiotów</a> z {archolosRelease.itemPages.toLocaleString("pl-PL", { useGrouping: true })} stronami przedmiotów, podziałem na kategorie i mapą witryny. Katalog liczy przedmioty osobno od znaczników mapy.</p>
+            <p><a href={applicationLinks.archolos}>Otwórz mapę Archolos</a></p>
+          </article>
+          <article>
+            <h3>Od plików gry do publicznej mapy</h3>
+            <p>Proces pobiera współrzędne i dane przedmiotów, zapisuje je w wersjonowanej postaci i dopasowuje do podkładów mapy z moda. Zaprojektowałem wyszukiwarkę i kontrole kafli, położenia znaczników oraz adresów katalogu przed wydaniem.</p>
+            <p>Sprawdzam manifest wydania i opublikowane adresy po aktualizacji. Poprzednia paczka umożliwia przywrócenie atlasu przy nieudanym wdrożeniu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section light-section" aria-labelledby="validation-heading">
+      <div class="container">
+        <div class="cs-section-heading">
+          <span class="micro-label">KONTROLA JAKOŚCI</span>
+          <h2 id="validation-heading">Weryfikacja</h2>
+          <p>Weryfikacja przebudowy objęła także zachowanie całego serwisu i działające adresy produkcyjne.</p>
+        </div>
+        <CaseStudyMetrics metrics={validationMetrics} />
+        <ul class="cs-validation-areas" aria-label="Sprawdzone obszary">
+          {validationAreas.map((area) => <li>{area}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section-neutral light-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="cs-section-heading">
+          <span class="micro-label">WIDOKI SERWISU</span>
+          <h2 id="gallery-heading">Wybrane widoki</h2>
+        </div>
+        <CaseStudyGallery items={galleryItems} />
+      </div>
+    </section>
+
+    <section class="cs-section light-section" aria-labelledby="foundation-heading">
+      <div class="container cs-foundation-layout">
+        <div class="cs-section-heading">
+          <span class="micro-label">ROZWIĄZANIA DO PONOWNEGO UŻYCIA</span>
+          <h2 id="foundation-heading">Podstawa do kolejnych wdrożeń</h2>
+          <p>Tawerna Gothic służy mi także do rozwijania rozwiązań dla innych serwisów redakcyjnych opartych na WordPressie.</p>
+        </div>
+        <ul class="cs-editorial-list">
+          {reusableFoundation.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="cs-supporting-copy">
+          <p>W każdym projekcie punktem wyjścia są potrzeby danej redakcji i czytelników.</p>
+          <p>Sprawdzone elementy techniczne można wyodrębnić i dostosować, zachowując indywidualną architekturę informacji i identyfikację wizualną nowego projektu.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section light-section cs-lessons-section" aria-labelledby="lessons-heading">
+      <div class="container cs-lessons-layout">
+        <div class="cs-section-heading">
+          <span class="micro-label">WNIOSKI</span>
+          <h2 id="lessons-heading">Czego się nauczyłem</h2>
+          <p>Rozwój Tawerny Gothic towarzyszył mojemu rozwojowi technicznemu.</p>
+          <p>Prosta strona fanowska w HTML stała się miejscem wieloletniej praktyki w tworzeniu stron, projektowaniu architektury treści, WordPressie, hostingu, analityce, automatyzacji i pracy nad oprogramowaniem.</p>
+        </div>
+        <ol class="cs-lessons">
+          {lessons.map((lesson, index) => (
+            <li><span>{String(index + 1).padStart(2, '0')}</span><p>{lesson}</p></li>
+          ))}
+        </ol>
+        <p class="cs-wide-closing">Nadal utrzymuję i rozwijam serwis jako publiczny portal o grach oraz projekt techniczny.</p>
+      </div>
+    </section>
+
+    <section class="cs-final-cta dark-section" aria-labelledby="final-cta-heading">
+      <div class="container">
+        <span class="micro-label">TAWERNA GOTHIC</span>
+        <h2 id="final-cta-heading">Zobacz działający serwis.</h2>
+        <div class="cs-actions">
+          <a class="premium-button premium-button-amber" href="https://tawerna-gothic.pl" target="_blank" rel="noopener noreferrer">Otwórz Tawernę Gothic</a>
+          <a class="premium-link" href="/pl/#projects">Wróć do projektów</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

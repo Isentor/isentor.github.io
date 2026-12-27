@@ -17,14 +17,11 @@ const { areas } = Astro.props;
     </div>
 
     <div class="expertise-grid">
-      {areas.map((area, index) => (
+      {areas.map((area) => (
         <article class="expertise-item" data-reveal>
-          <span class="expertise-number">{String(index + 1).padStart(2, '0')}</span>
           <h3>{area.title}</h3>
           <p>{area.summary}</p>
-          <ul>
-            {area.skills.map((skill) => <li>{skill}</li>)}
-          </ul>
+          <ul>{area.skills.map(skill => <li>{skill}</li>)}</ul>
         </article>
       ))}
     </div>

@@ -19,7 +19,7 @@ const { items } = Astro.props;
     <ol class="timeline">
       {items.map((item) => (
         <li data-reveal>
-          <span class="timeline-period">{item.period}</span>
+          <span class="timeline-period">{item.context}</span>
           <div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>

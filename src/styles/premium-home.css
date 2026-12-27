@@ -35,7 +35,7 @@
 
 .premium-projects { border-top: 1px solid var(--rule); padding-block: 1.65rem clamp(3.5rem, 7vw, 7rem); }
 .premium-projects > h2 { font-size: clamp(1.65rem, 3.3vw, 2.8rem); }
-.premium-project-index { display: grid; grid-template-columns: 1fr 1fr 1.25fr; list-style: none; gap: 1rem; margin-block: 1.25rem 2.15rem; }
+.premium-project-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; gap: 1rem; margin-block: 1.25rem 2.15rem; }
 .premium-project-index a { display: grid; gap: .2rem; height: 100%; align-content: start; padding: .8rem 1rem; background: var(--light-soft); border-left: 2px solid var(--green); border-radius: .15rem; }
 .premium-project-index a:hover { background: var(--surface-hover); }
 .premium-project-index a strong { text-decoration: underline; text-decoration-color: var(--link-rule); text-underline-offset: 4px; }
@@ -130,13 +130,9 @@
   letter-spacing: -.025em;
 }
 
-.premium-tool-gallery { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: clamp(1rem, 3vw, 2rem); }
-.premium-tool-gallery h4 { margin-bottom: 1rem; }
 .premium-tool-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); align-items: start; gap: clamp(1rem, 3vw, 2.25rem); }
 .premium-tool-grid figure { margin: 0; }
 .premium-tool-grid figcaption p { color: var(--soft-ink); }
-.premium-tool-lockpicker { max-width: 15rem; justify-self: center; }
-.premium-tool-lockpicker img { aspect-ratio: 2 / 3; object-fit: cover; object-position: top; }
 
 .premium-grytycy {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -164,7 +160,6 @@
 @media (max-width: 640px) {
   .premium-hero h1 { font-size: clamp(2.55rem, 12vw, 4rem); margin-bottom: .6rem; }
   .premium-tool-grid, .premium-grytycy { grid-template-columns: 1fr; }
-  .premium-tool-lockpicker { max-width: min(14rem, 76%); justify-self: start; }
   .premium-demo ol { grid-template-columns: 1fr; }
 }
 
@@ -244,3 +239,121 @@
 @media (prefers-reduced-motion: reduce) {
   .premium-home *, .premium-home *::before, .premium-home *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.premium-applications {
+  border-top: 1px solid var(--rule);
+  padding-block: var(--section-space);
+}
+
+.premium-applications-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .66fr);
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.premium-applications h2 {
+  font-family: var(--serif);
+  font-size: var(--heading-size);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.premium-applications-intro p,
+.premium-tool-grid article > p,
+.premium-tool-archolos p {
+  max-width: 49ch;
+  color: var(--soft-ink);
+}
+
+.premium-tool-grid article h3 {
+  margin-top: .95rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+}
+
+.premium-tool-grid article p {
+  margin-block: .4rem;
+}
+
+.premium-tool-lockpicker {
+  max-width: 19rem;
+  width: 100%;
+}
+
+.premium-tool-lockpicker img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+}
+
+.premium-tool-archolos {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .68fr);
+  align-items: center;
+  gap: 1rem 2rem;
+  background: var(--light-soft);
+  padding: clamp(1rem, 4vw, 2.25rem);
+  border-top: 1px solid var(--rule);
+}
+
+.premium-tool-grid .premium-tool-archolos h3 {
+  margin-top: 0;
+}
+
+.premium-atlas-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1rem;
+}
+
+.premium-atlas-stats div {
+  padding-top: .65rem;
+  border-top: 1px solid var(--rule);
+}
+
+.premium-atlas-stats dt {
+  color: var(--soft-ink);
+}
+
+.premium-atlas-stats dd {
+  color: var(--green);
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  line-height: 1.16;
+}
+
+.premium-expertise .premium-competences h3 {
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+  .premium-applications-intro,
+  .premium-tool-archolos {
+    grid-template-columns: 1fr;
+  }
+
+  .premium-tool-lockpicker {
+    max-width: min(100%, 20rem);
+  }
+
+  .premium-tool-lockpicker img {
+    max-width: 14rem;
+  }
+}
+
+.premium-orchestration {
+  padding-top: clamp(1.25rem, 3vw, 2.35rem);
+  border-top: 1px solid var(--rule);
+}
+
+.premium-media-results {
+  border-left: 2px solid var(--green);
+  padding-left: .85rem;
+  margin-block: .9rem;
+}
+
+.premium-skill-list { margin-top: .75rem; }

@@ -1,5 +1,12 @@
 ---
-const steps = [
+interface Props { lang?: 'en' | 'pl' }
+const polish = Astro.props.lang === 'pl';
+const steps = polish ? [
+  { title: 'Zapisano zamiar', detail: 'Przed wysłaniem zapisz zamiar opublikowania przykładowej informacji o wydaniu.', status: 'Zapisano zamiar. Informacja o wydaniu jest gotowa do wysłania.', action: 'Wyślij żądanie' },
+  { title: 'Wynik nieznany', detail: 'Upłynął czas oczekiwania na odpowiedź. Zachowaj pierwotny zamiar do wyjaśnienia wyniku.', status: 'Brak jednoznacznej odpowiedzi. Pierwotne żądanie mogło się powieść.', action: 'Sprawdź stan zewnętrzny' },
+  { title: 'Sprawdzanie stanu', detail: 'Odszukaj pierwotną operację w symulowanej usłudze zewnętrznej.', status: 'Sprawdzam stan pierwotnej operacji w usłudze zewnętrznej.', action: 'Odczytaj wynik' },
+  { title: 'Potwierdzono', detail: 'Odczyt odnalazł informację o wydaniu. Potwierdź dostarczenie i pomiń ponowny zapis.', status: 'Potwierdzono dostarczenie. Nie wysłano drugiego żądania zapisu.', action: 'Uruchom ponownie' },
+] : [
   {
     title: 'Intent saved',
     detail: 'Record a request to publish the fictional release note before sending it.',
@@ -29,8 +36,8 @@ const steps = [
 
 <section class="premium-demo" data-recovery aria-labelledby="recovery-title">
   <header>
-    <h4 id="recovery-title">Did the write go through?</h4>
-    <p>Fictional publishing request. Check the recorded operation before retrying.</p>
+    <h4 id="recovery-title">{polish ? "Czy zapis się udał?" : "Did the write go through?"}</h4>
+    <p>{polish ? "Przykładowe żądanie publikacji. Przed ponowieniem sprawdź stan zapisanej operacji." : "Fictional publishing request. Check the recorded operation before retrying."}</p>
   </header>
   <ol role="list">
     {steps.map(step => (
@@ -41,8 +48,8 @@ const steps = [
     ))}
   </ol>
   <div class="premium-demo-controls" hidden>
-    <p role="status">Ready to simulate a publishing request.</p>
-    <button type="button">Save intent</button>
+    <p role="status">{polish ? "Możesz rozpocząć symulację publikacji." : "Ready to simulate a publishing request."}</p>
+    <button type="button">{polish ? "Zapisz zamiar" : "Save intent"}</button>
   </div>
 </section>
 

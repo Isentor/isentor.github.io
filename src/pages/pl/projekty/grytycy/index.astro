@@ -1,0 +1,87 @@
+---
+import FocusedCaseStudy from '../../../../components/case-study/FocusedCaseStudy.astro';
+import { polishPaths, grytycyHubUrl, grytycyHomeCapture, grytycyNotFoundCapture } from '../../../../data/site';
+
+const sections = [
+  {
+    "label": "PRZEBUDOWA",
+    "title": "Zachować działające archiwum",
+    "paragraphs": [
+      "Grytycy.pl mieli za sobą lata publikacji i adresy, z których czytelnicy już korzystali. Poprowadziłem przebudowę etapami: najpierw model treści i przekierowania, potem nowe widoki wdrażane w osobno sprawdzanych wydaniach.",
+      "Jako właściciel techniczny i lider produktu ustalałem wymagania, decydowałem o modelu treści i adresach, kierowałem pracami i odbierałem każde wydanie."
+    ]
+  },
+  {
+    "label": "MIGRACJA",
+    "title": "Sprawdzić, czy treść dotarła na miejsce",
+    "paragraphs": [
+      "Grytycy Core nadaje artykułom spójną tożsamość, temat i format. Sprawdziłem klasyfikację i brak duplikatów we wszystkich 451 artykułach objętych migracją. Niezależny odczyt na działającym serwisie potwierdził wynik.",
+      "Znormalizowałem parametry dawnych centrów gier i wyszukiwarki oraz sprawdziłem, czy przekierowania prowadzą do celu w jednym kroku. Testy regresji objęły istniejące adresy oraz ich wersje kanoniczne."
+    ]
+  },
+  {
+    "label": "ROZWÓJ WORDPRESSA",
+    "title": "Wspólny zestaw narzędzi dla redakcji",
+    "paragraphs": [
+      "Kierowałem rozwojem motywu potomnego i Grytycy Core. Zaplecze PHP i MySQL nadaje treści jednolitą strukturę. Responsywny motyw wyświetla ją na stronie głównej, w wyszukiwarce, archiwach, artykułach i centrach gier.",
+      "Core udostępnia punkty REST do zatwierdzonych operacji na szkicach i centrach gier. Odczytuje szkice po zapisie, generuje miniatury kart i przypina istniejące artykuły do centrów we właściwym formacie. Centrum GTA VI zbiera wiadomości i poradniki pod jednym publicznym adresem."
+    ]
+  },
+  {
+    "label": "ETAPOWE WDROŻENIE",
+    "title": "Odbierać każdy etap osobno",
+    "paragraphs": [
+      "Responsywną podstawę wdrożyłem w październiku. Sprawdziłem siedem tras w sześciu rozmiarach ekranu. Próba dostępności nie wykazała poważnych problemów. Nowa strona główna, wyszukiwarka, centra, strony artykułów, archiwa i szablon 404 wchodziły etapami, z planem wycofania zmian.",
+      "Testy klawiaturą wykazały elementy zasłaniane przez przypięty nagłówek. Odtworzyłem błąd na poprzednich stylach, żeby sprawdzić, czy poprawka rozwiązuje właściwy problem. Testy integracyjne i kontrole produkcyjne objęły zmiany adresów i publikacji."
+    ]
+  },
+  {
+    "label": "WYSZUKIWANIE I ANALITYKA",
+    "title": "Pomóc czytelnikom znaleźć właściwą stronę",
+    "paragraphs": [
+      "Prace SEO objęły zasady indeksowania, adresy kanoniczne, dane strukturalne i podglądy w mediach społecznościowych. Metadane artykułu pozwalają wskazać autora lub redakcję. Wdrożyłem też GA4 uruchamiane po zgodzie i wyłączyłem pomiar na stronach wyników wyszukiwania.",
+      "Razem z szablonami wdrożyłem politykę prywatności i identyfikację serwisu. Każdy etap miał własne kontrole, więc wyniki stagingu i sprawdzonego wdrożenia widoczne są osobno."
+    ]
+  }
+];
+const sectionsWithHub = sections.map((section, index) => index === 2 ? { ...section, links: [{ label: 'Zobacz centrum GTA VI', href: grytycyHubUrl }] } : section);
+---
+
+<FocusedCaseStudy
+  lang="pl"
+  canonical={new URL(polishPaths.grytycy, Astro.site).href}
+  statusAsOf="grudzień 2026"
+  title={"Grytycy.pl"}
+  description={"Jak Maurycy Pytel poprowadził przebudowę Grytycy.pl, zweryfikował migrację 451 artykułów i dostarczył własne narzędzia WordPressa."}
+  category={"ARCHITEKTURA WWW"}
+  headline={"Nowy serwis wokół archiwum, które warto zachować."}
+  lead={"Prowadziłem przebudowę od modelu artykułu i migracji po nową stronę główną, wyszukiwarkę i centra gier."}
+  stack={"WordPress · PHP · MySQL · Responsywny interfejs · Testy integracyjne · SEO techniczne"}
+  role={"Właściciel techniczny i lider produktu"}
+  status={"Działa nowy interfejs, rozwiązania SEO, analityka oparta na zgodzie i centra gier."}
+  live={{ label: "Otwórz Grytycy.pl", href: "https://grytycy.pl/" }}
+  sections={sectionsWithHub}
+>
+  <figure slot="visual" class="media-frame cs-hero-evidence">
+    <picture>
+      <source media="(max-width: 640px)" srcset={grytycyHomeCapture.mobile} width="390" height="844" />
+      <img src={grytycyHomeCapture.desktop} width="1440" height="900" alt={grytycyHomeCapture.pl.alt} decoding="async" />
+    </picture>
+    <figcaption class="media-caption">{grytycyHomeCapture.pl.caption}</figcaption>
+  </figure>
+  <section slot="detail" class="cs-section light-section" aria-labelledby="grytycy-404-heading">
+    <div class="container cs-two-column">
+      <div class="cs-supporting-copy">
+        <h2 id="grytycy-404-heading">Jak wrócić do treści po trafieniu na nieaktualny link</h2>
+        <p>Własny szablon 404 pokazuje wyszukiwarkę i bezpośrednie linki do głównych działów, gdy adres przestaje działać.</p>
+      </div>
+      <figure class="media-frame cs-supporting-evidence">
+        <picture>
+          <source media="(max-width: 640px)" srcset={grytycyNotFoundCapture.mobile} width="390" height="844" />
+          <img src={grytycyNotFoundCapture.desktop} width="1440" height="900" alt={grytycyNotFoundCapture.pl.alt} decoding="async" loading="lazy" />
+        </picture>
+        <figcaption class="media-caption">{grytycyNotFoundCapture.pl.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+</FocusedCaseStudy>

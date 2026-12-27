@@ -125,7 +125,7 @@ main [id] { scroll-margin-top: 1rem; }
 @media (max-width: 640px) {
   .premium-nav { display: block; min-height: auto; padding-block: .25rem; }
   .premium-nav nav { justify-content: space-between; gap: 0 .55rem; }
-  .premium-nav nav a { font-size: .82rem; min-height: 38px; }
+  .premium-nav nav a { font-size: .82rem; min-height: 44px; }
   .premium-footer .premium-wrap { flex-wrap: wrap; }
 }
 
