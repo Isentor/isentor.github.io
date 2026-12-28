@@ -466,6 +466,14 @@ for (const lang of ['en', 'pl']) {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], 'card size ' + lang);
 }
 
+// Search Console ownership: the exact tag, once, only on the root page.
+const verificationTag = '<meta name="google-site-verification" content="lxOkQOr_Ym4zchX4pDDUQQFTjUG2B39b-jN4xDaOU4w">';
+for (const [index, html] of generatedPages.entries()) {
+  const expected = htmlFiles[index] === 'index.html' ? 1 : 0;
+  assert.equal(html.split(verificationTag).length - 1, expected, htmlFiles[index] + ': verification tag count');
+  assert.equal(html.split('google-site-verification').length - 1, expected, htmlFiles[index] + ': no other verification tag');
+}
+
 const assetDirectory = new URL('_astro/', distDirectory);
 const cssFiles = (await readdir(assetDirectory)).filter((file) => file.endsWith('.css'));
 assert.ok(cssFiles.length > 0, 'build must emit a stylesheet');

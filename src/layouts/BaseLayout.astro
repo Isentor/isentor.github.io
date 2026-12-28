@@ -28,6 +28,8 @@ const jsonLd = structuredData({ site: Astro.site!, page, lang, title, descriptio
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    {/* Google Search Console ownership of https://isentor.github.io/. Keep it after verification. */}
+    {Astro.url.pathname === '/' && <meta name="google-site-verification" content="lxOkQOr_Ym4zchX4pDDUQQFTjUG2B39b-jN4xDaOU4w" />}
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
