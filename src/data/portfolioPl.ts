@@ -5,7 +5,7 @@ import { polishPaths, sitePaths, pageIds } from './site';
 export { externalLinks } from './portfolio';
 
 const descriptions = [
-  ['Portal o grach, który założyłem w 2005 roku. Działa na autorskim wdrożeniu WordPressa z dwiema mapami interaktywnymi i przeglądarkowym narzędziem do rozwiązywania zamków.', 'Odpowiadam za produkt i architekturę informacji. Zaprojektowałem też wtyczkę, która wprowadza do portalu gotowe artykuły z kompletem ilustracji.'],
+  ['Portal o grach, który założyłem w 2005 roku. Działa na autorskim wdrożeniu WordPressa z dwiema mapami interaktywnymi i przeglądarkowym narzędziem do rozwiązywania zamków.', 'Odpowiadam za produkt i architekturę informacji. Zaprojektowałem też wtyczkę, która łączy portal z zewnętrznymi narzędziami redakcji i pozwala zdalnie zarządzać treścią.'],
   ['Kierowałem etapową przebudową portalu, zaczynając od modelu artykułu i adresów, z których czytelnicy już korzystali.', 'Motyw potomny i Grytycy Core obsługują nową stronę główną, wyszukiwarkę całego serwisu, centra gier i pracę redakcji.'],
   ['System, który przygotowuje tygodniowy plan wpisów, wyłapuje powtórzenia i planuje tylko to, co zatwierdził właściciel.', 'Po awarii najpierw sprawdza, co przyjęła zewnętrzna usługa, więc wznawia pracę bez podwójnej wysyłki.'],
 ];
@@ -33,8 +33,8 @@ const expertise: Record<string, { title: string; need?: string; summary: string;
     need: 'Masz WordPressa, ale zespół dopasowuje się do wtyczek i ręcznie przekleja treści.',
     summary: 'Rozwijam istniejące strony na WordPressie, prowadzę migracje i buduję to, czego nie dają gotowe rozwiązania: motywy, wtyczki, narzędzia dla redakcji i połączenia z innymi systemami.',
     proof: [
-      ['Grytycy Core', 'Zaplecze portalu Grytycy.pl: porządkuje artykuły, zasila stronę główną i centra gier, obsługuje SEO i publikację.'],
-      ['Tawerna Gothic Bridge', 'Wprowadza do portalu gotowe artykuły, nawet z setkami ilustracji, i sprawdza, czy zapisały się w całości.'],
+      ['Grytycy Core', 'Zaplecze portalu Grytycy.pl: zarządza strukturą artykułów, zasila stronę główną i centra gier, obsługuje SEO oraz zdalną pracę redakcji.'],
+      ['Tawerna Gothic Bridge', 'Integruje WordPress z zewnętrznymi narzędziami redakcyjnymi, umożliwiając zdalne zarządzanie treściami, multimediami, działami i menu oraz kontrolowane migracje.'],
     ],
     skills: ['WordPress, PHP i MySQL', 'Modelowanie treści i walidacja migracji', 'Własne wtyczki i motywy', 'WordPress REST API', 'WooCommerce'],
   },
@@ -43,7 +43,7 @@ const expertise: Record<string, { title: string; need?: string; summary: string;
     need: 'Zespół ręcznie powtarza te same kroki i prędzej czy później któryś umyka.',
     summary: 'Rozpisuję proces i automatyzuję to, co się w nim powtarza: przygotowanie materiałów, przepływ danych, terminy i kontrolę jakości. Agenci AI mają konkretne zadania i granice, a w ustalonych miejscach decyduje człowiek.',
     proof: [
-      ['Dyrygent', 'Rozdziela pracę redakcji między agentów AI, od researchu po materiały do publikacji. Wynik zatwierdza człowiek.'],
+      ['Dyrygent', 'Prowadzi z agentami AI wieloetapową pracę redakcji, od researchu po materiały do publikacji: rozdziela zadania, kontroluje jakość i wznawia przerwaną pracę. Wynik zatwierdza człowiek.'],
       ['Automatyzacja publikacji treści', 'Układa tygodniowy plan wpisów w mediach społecznościowych i po zgodzie właściciela wprowadza go do usługi, która je publikuje.'],
     ],
     skills: ['Aplikacje w Pythonie', 'REST API', 'Transakcje SQLite', 'Harmonogramy i kolejki', 'Przetwarzanie i walidacja danych', 'Procesy zatwierdzania', 'Integralność danych i deduplikacja', 'Testy integracyjne i kontraktowe', 'Odzyskiwanie stanu'],
@@ -51,10 +51,10 @@ const expertise: Record<string, { title: string; need?: string; summary: string;
   'interactive-applications': {
     title: 'Aplikacje internetowe i przetwarzanie danych',
     need: 'Dane leżą w plikach i osobnych systemach, więc trudno coś w nich znaleźć i wykorzystać.',
-    summary: 'Porządkuję je i buduję wyszukiwarkę, katalog, kalkulator, konfigurator albo mapę, w której klient lub pracownik sam znajdzie odpowiedź.',
+    summary: 'Projektuję dedykowane aplikacje internetowe, które porządkują dane z różnych źródeł i pozwalają klientom lub pracownikom korzystać z nich w jednym miejscu.',
     proof: [
       ['Mapa Archolos', 'Pliki gry zamienione w atlas z wyszukiwarką: 16 arkuszy i 2\u00a0371 stron przedmiotów.'],
-      ['Lockpicker', 'Gracz podaje wskazówki i dostaje ruchy, które otwierają zamek. Mój interfejs, algorytm Kamila Cieślika.'],
+      ['Lockpicker', 'Gracz podaje wskazówki i dostaje ruchy, które otwierają zamek. Zaprojektowałem interfejs przeglądarkowy wykorzystujący algorytm Kamila Cieślika (licencja MIT).'],
     ],
     skills: ['Leaflet', 'Ekstrakcja i transformacja danych', 'Kafle i rendering map', 'Wyszukiwanie i filtrowanie', 'Wersjonowane dane i odtwarzalne wydania'],
   },

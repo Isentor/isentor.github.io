@@ -6,7 +6,7 @@ export const homeCopy = {
     title: 'Maurycy Pytel | Web Development, WordPress & AI Automation',
     description: 'Websites, WordPress development, web apps with API integrations, and process automation with AI agents. See the projects and tell me about yours.',
     headline: 'I build websites and web apps, and automate business processes.',
-    lead: 'I can build you a new site or modernize the one you have without losing its content. I also create custom tools for businesses, connect their systems and automate tasks someone still does by hand. You work directly with me. I have been building websites since 2002 and have run my own store.',
+    lead: 'I modernize existing websites with a focus on preserving their content and URLs, integrate systems, and automate repetitive work for teams. You work directly with me, from defining the scope to launch.',
     contact: 'Tell me about your project',
     seeProjects: 'View projects',
     hiring: 'Hiring for a technical role?',
@@ -15,11 +15,11 @@ export const homeCopy = {
     focus: {
       web: { title: 'Websites & WordPress', text: 'Tawerna Gothic, a portal rebuilt with all 1,017 posts moved', alt:'Tawerna Gothic homepage with the masthead, main menu and lead story' },
       automation: { title: 'Process automation & AI', text: 'Dyrygent, AI agents in day-to-day editorial work' },
-      apps: { title: 'Web apps & integrations', text: 'Gothic Remake Map, search and filters for locations', alt: 'Detail of the Gothic Remake map with location markers and zoom controls' },
+      apps: { title: 'Web apps & integrations', text: 'Gothic Remake Map – from game data to a live web app.', alt: 'Detail of the Gothic Remake map with location markers and zoom controls' },
     },
     offer: {
       title: 'What I can do for you',
-      intro: 'Four main areas, each with a problem you may recognize, what I can do about it and projects where it already works.',
+      intro: 'Four main areas, each backed by working projects.',
       proof: 'Examples from my projects',
       skills: 'Technologies and methods',
       extra: 'Complementary skills',
@@ -55,7 +55,6 @@ export const homeCopy = {
         scopeItems: [
           ['Codex', "Research, scripts, articles and ready-to-publish materials for Tawerna Gothic's December films."],
           ['Claude Code', 'A news story taken from the first instruction to publication, and work on a film script.'],
-          ['Release test', "In the Dyrygent v1.0.0 release test, Codex reached the first acceptance gate on all 12 routes. Claude Code is in production use but has not been through that test yet."],
         ],
       },
       grytycy: {
@@ -65,7 +64,7 @@ export const homeCopy = {
         items: [
           ['Content', '451 eligible articles in the new content model, checked for duplicate IDs.'],
           ['Interface', 'Homepage, global search, game hubs and article templates.'],
-          ['Grytycy Core', 'A custom plugin for content structure, SEO and publishing approved texts.'],
+          ['Grytycy Core', 'A custom plugin for article structure, the homepage, game hubs, SEO and remote editorial work.'],
         ],
       },
       publishing: { kicker: 'A weekly social media schedule the owner controls', caseLabel: 'View case study: Content Publishing Automation' },
@@ -88,7 +87,7 @@ export const homeCopy = {
         caption: 'Live application. Map artwork and icons from Gothic Remake.',
       },
       lockpicker: {
-        title: 'Lockpicker', before: 'The player enters the clues and gets the moves that open the lock. I designed the browser interface around', link: "Kamil Cieślik's solver", after: '(MIT).',
+        title: 'Lockpicker', before: 'The player enters the clues and gets the moves that open the lock. I designed the browser-based interface using', link: "Kamil Cieślik's algorithm", after: '(MIT license).',
         use: 'Business applications: a calculator, a configurator or a tool that helps a customer choose.',
         open: 'Open Lockpicker', alt: 'Lockpicker result with four moves and a preview of the pins', caption: 'Local preview of the result screen.',
       },
@@ -98,7 +97,7 @@ export const homeCopy = {
       title: 'About',
       lead: 'I set the scope, make the technical decisions and own the result.',
       paragraphs: [
-        'At Tawerna Gothic I write part of the code and run hosting and releases. On the other projects I am responsible for architecture, requirements, direction and sign-off. I use Codex and Claude Code for analysis, code, tests and documentation, and I review what they produce.',
+        'I hand-coded the first version of Tawerna Gothic in HTML in 2005. Today, I oversee its development, hosting and deployments, and write part of the code myself. In my other projects, I define the architecture, requirements and acceptance criteria, and direct implementation. I use Codex and Claude Code for analysis, coding, testing and documentation. I verify the results and take responsibility for the solutions I approve.',
         'I studied Business Psychology at SWPS. It helps me write for an audience and design tools for the people who will use and maintain them.',
       ],
     },
@@ -115,7 +114,7 @@ export const homeCopy = {
     title: 'Maurycy Pytel | Tworzenie stron, WordPress i automatyzacja AI',
     description: 'Tworzenie stron internetowych, WordPress, aplikacje z integracjami API i automatyzacja procesów z agentami AI. Zobacz projekty i opowiedz o swoim.',
     headline: 'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.',
-    lead: 'Zbuduję nowy serwis lub zmodernizuję obecny, nie tracąc treści. Dla firm tworzę też dedykowane narzędzia, łączę systemy i automatyzuję zadania, które dziś ktoś powtarza ręcznie. Pracujesz bezpośrednio ze mną. Strony tworzę od 2002 roku, prowadziłem też własny sklep.',
+    lead: 'Modernizuję istniejące serwisy z dbałością o zachowanie treści i adresów, integruję systemy i automatyzuję powtarzalną pracę zespołów. Od ustalenia zakresu po wdrożenie pracujesz bezpośrednio ze mną.',
     contact: 'Opowiedz o swoim projekcie',
     seeProjects: 'Zobacz projekty',
     hiring: 'Szukasz kogoś do roli technicznej?',
@@ -124,11 +123,11 @@ export const homeCopy = {
     focus: {
       web: { title: 'Strony internetowe i WordPress', text: 'Tawerna Gothic, portal po przebudowie z kompletem 1\u00a0017 wpisów', alt:'Strona główna Tawerny Gothic z nagłówkiem, menu i głównym artykułem' },
       automation: { title: 'Automatyzacja procesów i AI', text: 'Dyrygent, agenci AI w codziennej pracy redakcji' },
-      apps: { title: 'Aplikacje internetowe i integracje', text: 'Mapa Gothic Remake, wyszukiwanie i filtrowanie miejsc', alt: 'Fragment mapy Gothic Remake ze znacznikami miejsc i przyciskami powiększenia' },
+      apps: { title: 'Aplikacje internetowe i integracje', text: 'Mapa Gothic Remake – od danych gry do działającej aplikacji internetowej.', alt: 'Fragment mapy Gothic Remake ze znacznikami miejsc i przyciskami powiększenia' },
     },
     offer: {
       title: 'W czym mogę pomóc',
-      intro: 'Cztery główne obszary. W każdym jest problem, z którym możesz przyjść, moja propozycja i projekty, w których to już działa.',
+      intro: 'Cztery główne obszary, każdy poparty działającymi projektami.',
       proof: 'Przykłady z moich projektów',
       skills: 'Technologie i metody',
       extra: 'Kompetencje uzupełniające',
@@ -164,7 +163,6 @@ export const homeCopy = {
         scopeItems: [
           ['Codex', 'Research, scenariusze, artykuły i materiały do publikacji grudniowych filmów Tawerny Gothic.'],
           ['Claude Code', 'News poprowadzony od polecenia do publikacji oraz praca nad scenariuszem filmu.'],
-          ['Test wydania', 'W teście wydania Dyrygenta v1.0.0 Codex dotarł do pierwszego punktu odbioru na wszystkich 12 ścieżkach. Claude Code pracuje produkcyjnie, ale takiego testu jeszcze nie przeszedł.'],
         ],
       },
       grytycy: {
@@ -174,7 +172,7 @@ export const homeCopy = {
         items: [
           ['Treści', '451 artykułów w nowym modelu treści, bez zduplikowanych identyfikatorów.'],
           ['Interfejs', 'Strona główna, wyszukiwarka, centra gier i szablony artykułów.'],
-          ['Grytycy Core', 'Własna wtyczka do struktury treści, SEO i publikowania zatwierdzonych tekstów.'],
+          ['Grytycy Core', 'Własna wtyczka do struktury artykułów, strony głównej, centrów gier, SEO i zdalnej pracy redakcji.'],
         ],
       },
       publishing: { kicker: 'Plan wpisów w mediach społecznościowych pod kontrolą właściciela', caseLabel: 'Zobacz studium przypadku: Automatyzacja publikacji treści' },
@@ -207,7 +205,7 @@ export const homeCopy = {
       title: 'O mnie',
       lead: 'Ustalam zakres, podejmuję decyzje techniczne i odpowiadam za wynik.',
       paragraphs: [
-        'W Tawernie Gothic sam piszę część kodu, prowadzę hosting i wdrożenia. W pozostałych projektach odpowiadam za architekturę, wymagania, kierowanie pracami i odbiór. Przy analizie, kodzie, testach i dokumentacji korzystam z Codexa i Claude Code, a ich wyniki sprawdzam.',
+        'Pierwszą wersję Tawerny Gothic napisałem ręcznie w HTML w 2005 roku. Dzisiaj odpowiadam za rozwój serwisu, hosting i wdrożenia oraz samodzielnie piszę część kodu. W pozostałych projektach określam architekturę, wymagania i kryteria odbioru oraz kieruję realizacją. Korzystam z Codexa i Claude Code przy analizie, tworzeniu kodu, testach i dokumentacji. Weryfikuję wyniki i odpowiadam za przyjęte rozwiązania.',
         'Studiowałem psychologię biznesu na SWPS. Pomaga mi to pisać z myślą o odbiorcy i projektować narzędzia dla osób, które będą z nich korzystać i je utrzymywać.',
       ],
     },

@@ -42,7 +42,9 @@ const readAuthoredSource = async (directory) => {
   return contents;
 };
 const authoredSource = (await readAuthoredSource(projectDirectory)).join('\n');
-assert.doesNotMatch(authoredSource, /[\u2013\u2014]/, 'authored source must use only ASCII hyphens');
+// M06.1: the owner fixed the exact wording of the two hero map captions, dash included. Only these two sentences are exempt.
+const approvedDashCaptions = ['Mapa Gothic Remake \u2013 od danych gry do dzia\u0142aj\u0105cej aplikacji internetowej.', 'Gothic Remake Map \u2013 from game data to a live web app.'];
+assert.doesNotMatch(approvedDashCaptions.reduce((source, caption) => source.replaceAll(caption, ''), authoredSource), /[\u2013\u2014]/, 'authored source must use only ASCII hyphens');
 
 const homepageTitle = 'Maurycy Pytel | Web Development, WordPress & AI Automation';
 const homepageDescription = 'Websites, WordPress development, web apps with API integrations, and process automation with AI agents. See the projects and tell me about yours.';
@@ -65,7 +67,6 @@ const homepageText = [
   'Audio &amp; Video Production Automation',
   'E-commerce, SEO &amp; Business Analytics',
   'How it works in practice',
-  "In the Dyrygent v1.0.0 release test, Codex reached the first acceptance gate on all 12 routes. Claude Code is in production use but has not been through that test yet.",
   'The editing engines and voice models come from other authors.',
   'Business applications',
   'Tell me about your project',
@@ -345,7 +346,7 @@ for (const [index, html] of generatedPages.entries()) {
 
 assert.doesNotMatch(generatedHtml, /href="(?:\s*|#)"/, 'generated HTML must not contain empty links');
 assert.doesNotMatch(generatedHtml, /&amp;amp;/, 'visible labels must not contain double-escaped ampersands');
-assert.doesNotMatch(generatedHtml, /[\u2013\u2014]/, 'generated HTML must use only ASCII hyphens');
+assert.doesNotMatch(approvedDashCaptions.reduce((html, caption) => html.replaceAll(caption, ''), generatedHtml), /[\u2013\u2014]/, 'generated HTML must use only ASCII hyphens');
 
 const publishingCaseStudy = generatedPages[htmlFiles.indexOf('projects/content-publishing-automation/index.html')];
 assert.ok(publishingCaseStudy.includes('Technical Owner &amp; Product Lead'), 'the publishing case study must preserve the full role');
@@ -400,7 +401,7 @@ for (const [index, english] of expectedRoutes.entries()) {
 }
 
 const polishHomepage = generatedPages[htmlFiles.indexOf('pl/index.html')];
-for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.', 'Zastosowania biznesowe', 'Jak działa w praktyce', 'W teście wydania Dyrygenta v1.0.0 Codex dotarł do pierwszego punktu odbioru na wszystkich 12 ścieżkach. Claude Code pracuje produkcyjnie, ale takiego testu jeszcze nie przeszedł.', 'Silniki do montażu i modele głosu są dziełem innych autorów.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
+for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.', 'Zastosowania biznesowe', 'Jak działa w praktyce', 'Silniki do montażu i modele głosu są dziełem innych autorów.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
   assert.ok(polishHomepage.includes(text), 'Polish homepage must include: ' + text);
 }
 const serviceIds = ['web-development', 'wordpress-engineering', 'automation-engineering', 'interactive-applications', 'media-production', 'data-and-commerce'];
@@ -420,11 +421,12 @@ for (const source of new Set([...generatedHtml.matchAll(/(?:src|srcset)="([^"]+)
 }
 
 // v1.0.0 is Dyrygent's version. The evidence boundary must stay next to every orchestration page.
-// M06: production use of Claude Code is stated, so the limit of the release test is checked on both homepages as well.
+// M06.1: the release test lives only in the case study, so the homepages must not mention it at all.
+for (const html of [homepage, generatedPages[htmlFiles.indexOf('pl/index.html')]]) assert.doesNotMatch(html, /release test|test wydania|teście wydania|v1\.0\.0/i, 'the homepage must not carry the release qualification');
 assert.doesNotMatch(generatedHtml, /Codexa? v1\.0\.0/, 'v1.0.0 must not be presented as a Codex version');
 for (const [route, markers] of [
-  ['projects/ai-workflow-orchestration/index.html', ['How it works in practice', 'reached the first acceptance gate on all 12 routes', 'Claude Code has not been through the release test yet.', 'refers to Dyrygent, not to Codex']],
-  ['pl/projekty/orkiestracja-ai/index.html', ['Jak działa w praktyce', 'dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach', 'Claude Code nie przeszedł jeszcze testu wydania.', 'to numer Dyrygenta, nie Codexa']],
+  ['projects/ai-workflow-orchestration/index.html', ['How it works in practice', 'The formal qualification of Dyrygent v1.0.0 covered Codex', 'first acceptance checkpoint on all 12 workflows', 'The same test has not yet been conducted for Claude Code.']],
+  ['pl/projekty/orkiestracja-ai/index.html', ['Jak działa w praktyce', 'Formalna kwalifikacja Dyrygenta v1.0.0 obejmowała Codex', 'pierwszego punktu odbioru na wszystkich 12 ścieżkach', 'Dla Claude Code tego testu jeszcze nie przeprowadzono.']],
 ]) {
   const html = generatedPages[htmlFiles.indexOf(route)];
   for (const marker of markers) assert.ok(html.includes(marker), route + ' must state: ' + marker);

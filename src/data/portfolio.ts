@@ -110,8 +110,8 @@ export const expertiseAreas: ExpertiseArea[] = [
     need: 'You have WordPress, but your team works around its plugins and pastes content in by hand.',
     summary: 'I develop existing WordPress sites, run migrations and build what ready-made products do not cover: themes, plugins, editorial tools and connections to other systems.',
     proof: [
-      { label: 'Grytycy Core', href: '#grytycy', image: thumbs + 'grytycy.webp', text: "The engine behind Grytycy.pl: it organizes articles, feeds the homepage and game hubs, and handles SEO and publishing." },
-      { label: 'Tawerna Gothic Bridge', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'Brings finished articles into the portal with their illustrations, even hundreds of them, and checks that everything was saved.' },
+      { label: 'Grytycy Core', href: '#grytycy', image: thumbs + 'grytycy.webp', text: 'The editorial backbone of Grytycy.pl: manages article structure, powers the homepage and game hubs, and handles SEO and remote editorial operations.' },
+      { label: 'Tawerna Gothic Bridge', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'Connects WordPress with external editorial tools, enabling remote management of content, media, sections and menus, as well as controlled migrations.' },
     ],
     skills: ['WordPress, PHP and MySQL', 'Content modeling and migration validation', 'Custom plugins and themes', 'WordPress REST API', 'WooCommerce'],
   },
@@ -121,7 +121,7 @@ export const expertiseAreas: ExpertiseArea[] = [
     need: 'Your team repeats the same steps by hand, and sooner or later one gets missed.',
     summary: 'I map the process and automate the parts that repeat: preparing material, moving data, scheduling and quality checks. AI agents get defined tasks and limits, and a person decides at the points we agree on.',
     proof: [
-      { label: 'Dyrygent', href: '#orchestration', text: 'Assigns editorial work to AI agents, from research to material ready for publication. A person approves the result.' },
+      { label: 'Dyrygent', href: '#orchestration', text: 'Runs multi-stage editorial work with AI agents, from research to material ready for publication: assigns tasks, checks quality and resumes interrupted work. A person approves the result.' },
       { label: 'Content Publishing Automation', href: '#publishing', text: 'Prepares a weekly social media schedule and, once the owner approves it, books the posts in the publishing service.' },
     ],
     skills: ['Python applications', 'REST APIs', 'SQLite transactions', 'Scheduling and queues', 'Data processing and validation', 'Approval workflows', 'Data integrity and deduplication', 'Integration and contract testing', 'Recovery workflows'],
@@ -130,10 +130,10 @@ export const expertiseAreas: ExpertiseArea[] = [
     id: 'interactive-applications',
     title: 'Web Applications & Data Processing',
     need: 'Your data sits in files or separate systems, and people struggle to find or use it.',
-    summary: 'I organize it and build a search tool, catalog, calculator, configurator or map where customers or staff can find the answer themselves.',
+    summary: 'I design custom web applications that organize data from different sources and make it accessible to customers or employees in one place.',
     proof: [
       { label: 'Archolos Map', href: '#archolos-title', image: thumbs + 'archolos.webp', text: 'Game files turned into a searchable atlas: 16 map sheets and 2,371 item pages.' },
-      { label: 'Lockpicker', href: '#lockpicker-title', image: thumbs + 'lockpicker.webp', text: "Players enter clues and get the moves that open an in-game lock. My interface, Kamil Cieślik's solver." },
+      { label: 'Lockpicker', href: '#lockpicker-title', image: thumbs + 'lockpicker.webp', text: "Players enter clues and get the moves that open an in-game lock. I designed the browser-based interface using Kamil Cieślik's algorithm (MIT license)." },
     ],
     skills: ['Leaflet', 'Data extraction and transformation', 'Map tiles and rendering', 'Search and filtering', 'Versioned data and reproducible releases'],
   },
