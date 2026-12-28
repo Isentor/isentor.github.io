@@ -30,7 +30,7 @@ export const homeCopy = {
       media: [
         ['Scope.', 'I build tools for film and short-form editing. My workflows automate source review, media processing, audio and caption alignment, rendering and delivery checks. I also prototype vertical-video tools.'],
         ['Source review and delivery.', 'I developed and released improvements that report skipped or failed source inputs, retain useful transcript text when timing is unreliable and verify the audio in an existing chapter delivery.'],
-        ['Editing and short-form video.', 'I built tools that guide and check the work around an existing video production system. My integration checks caption timing, framing, audio duration and that all files were handed over, and has passed GPU tests on sample data. A person still approves the sound by listening.'],
+        ['Editing and short-form video.', 'I built tools that guide and check the work around an existing video production system. My integration checks caption timing, framing, audio duration and that all files were handed over. It has passed GPU tests on sample data. A person still approves the sound by listening.'],
       ],
     },
     projects: {
