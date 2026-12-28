@@ -23,9 +23,9 @@ export const offerPage = {
     otherLink: 'Tell me about it',
     proofTitle: 'Projects already up and running',
     proof: {
-      web: { area: 'Websites', text: 'I rebuilt a large video game website, kept all 1,017 posts and checked 9,299 links so visitors don\'t land on broken pages. I\'d take the same care with your site.', link: 'Visit the site (in Polish)', alt: 'Tawerna Gothic homepage with the main menu and lead story' },
+      web: { area: 'Websites', text: 'I rebuilt a large video game website, kept all 1,017 posts and checked 9,299 web addresses so visitors don\'t land on broken pages. I\'d take the same care with your site.', link: 'Visit the site (in Polish)', alt: 'Tawerna Gothic homepage with the main menu and lead story' },
       automation: { area: 'Automation', text: 'I designed a system that plans social media posts each week. The owner approves every plan. Invoices could work the same way: the system prepares them, you approve.', link: 'See project details', flow: ['Plan', 'Owner approval', 'Schedule', 'Final check'] },
-      data: { area: 'Apps and data', text: 'I led the build of a searchable map and a catalog of 2,371 video game items. A similar search could help customers find your products.', link: 'Open the map (in Polish)', alt: 'Archolos map with a search box, categories and markers' },
+      data: { area: 'Apps and data', text: 'I led the build of a searchable map and a catalog with 2,371 pages about video game items. A similar search could help customers find your products.', link: 'Open the map (in Polish)', alt: 'Archolos map with a search box, categories and markers' },
     },
     similar: 'Need something similar?',
     similarLink: 'Get in touch',
@@ -65,9 +65,9 @@ export const offerPage = {
     otherLink: 'Opisz go własnymi słowami',
     proofTitle: 'Te projekty już działają',
     proof: {
-      web: { area: 'Strony internetowe', text: 'Przebudowałem duży portal o grach. Zachowałem wszystkie 1\u00a0017 wpisów i sprawdziłem 9\u00a0299 linków, żeby nikt nie trafił na pustą stronę. Tak samo zadbam o Twoje treści.', link: 'Zobacz portal', alt: 'Strona główna Tawerny Gothic z menu i głównym artykułem' },
+      web: { area: 'Strony internetowe', text: 'Przebudowałem duży portal o grach. Zachowałem wszystkie 1\u00a0017 wpisów i sprawdziłem 9\u00a0299 adresów, żeby nikt nie trafił na pustą stronę. Tak samo zadbam o Twoje treści.', link: 'Zobacz portal', alt: 'Strona główna Tawerny Gothic z menu i głównym artykułem' },
       automation: { area: 'Automatyzacja', text: 'Zaprojektowałem system, który co tydzień układa plan wpisów w mediach społecznościowych. Właściciel zatwierdza plan. Podobnie mogę usprawnić np. wystawianie faktur lub obsługę zamówień.', link: 'Zobacz opis projektu', flow: ['Plan', 'Zgoda właściciela', 'Harmonogram', 'Końcowa kontrola'] },
-      data: { area: 'Aplikacje i dane', text: 'Kierowałem budową mapy z wyszukiwarką i katalogu 2\u00a0371 przedmiotów z gry. Podobna wyszukiwarka może pomóc klientom znaleźć Twoje produkty.', link: 'Otwórz mapę', alt: 'Mapa Archolos z wyszukiwarką, kategoriami i znacznikami' },
+      data: { area: 'Aplikacje i dane', text: 'Kierowałem budową mapy z wyszukiwarką i katalogu z 2\u00a0371 stronami przedmiotów z gry. Podobna wyszukiwarka może pomóc klientom znaleźć Twoje produkty.', link: 'Otwórz mapę', alt: 'Mapa Archolos z wyszukiwarką, kategoriami i znacznikami' },
     },
     similar: 'Masz podobną potrzebę?',
     similarLink: 'Napisz do mnie',
