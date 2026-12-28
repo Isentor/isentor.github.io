@@ -96,7 +96,7 @@ export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'web-development',
     title: 'Websites & Digital Products',
-    need: 'You need a company website or portal, or the one you have is hard to update and find things in.',
+    need: 'You need a business website or portal, or your current site is difficult to manage and navigate.',
     summary: 'I design and launch company websites, portals and news sites. For a modernization I sort out the structure, move the content and take care of old addresses, mobile layouts and technical SEO.',
     proof: [
       { label: 'Tawerna Gothic', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'Rebuilt on WordPress without losing the archive: 1,017 posts moved, 9,299 URLs checked.' },
