@@ -2,7 +2,7 @@
 import { complementaryAreas, expertiseAreas as englishAreas, type ExpertiseArea } from '../../data/portfolio';
 import { expertiseAreas as polishAreas } from '../../data/portfolioPl';
 import { homeCopy } from '../../data/homeCopy';
-import type { Language } from '../../data/site';
+import { pagePath, type Language } from '../../data/site';
 
 interface Props {
   lang: Language;
@@ -24,6 +24,7 @@ const altFor = (image: string) => thumbnailAlt[image.replace(/^.*thumb-|\.webp$/
     <div class="home-intro">
       <h2 id="expertise-title">{text.title}</h2>
       <p>{text.intro}</p>
+      <a class="premium-link" href={pagePath('offer', lang)}>{text.short}</a>
     </div>
     <div class="offer-grid">
       {main.map(area => (

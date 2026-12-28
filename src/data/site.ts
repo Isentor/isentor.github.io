@@ -4,6 +4,7 @@ export const sitePaths = {
   grytycy: '/projects/grytycy/',
   publishing: '/projects/content-publishing-automation/',
   orchestration: '/projects/ai-workflow-orchestration/',
+  offer: '/services/',
 } as const;
 
 export const applicationLinks = {
@@ -60,6 +61,7 @@ export const polishPaths: Record<PageId, string> = {
   grytycy: '/pl/projekty/grytycy/',
   publishing: '/pl/projekty/automatyzacja-publikacji/',
   orchestration: '/pl/projekty/orkiestracja-ai/',
+  offer: '/pl/oferta/',
 };
 
 export const pageIds = Object.keys(sitePaths) as PageId[];

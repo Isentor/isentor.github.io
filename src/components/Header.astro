@@ -25,7 +25,22 @@ const sections = [
   <div class="premium-wrap premium-nav">
     <a class="premium-brand" href={isHomepage ? '#top' : home}>Maurycy Pytel</a>
     <nav aria-label={polish ? 'Nawigacja główna' : 'Primary navigation'}>
-      {sections.map(({ id, label }) => <a href={(isHomepage ? '' : home) + '#' + id} class:list={{ 'premium-nav-contact': id === 'contact' }}>{label}</a>)}
+      {sections.map(({ id, label }) => {
+        const link = <a href={(isHomepage ? '' : home) + '#' + id} class:list={{ 'premium-nav-contact': id === 'contact' }}>{label}</a>;
+        if (id !== 'expertise') return link;
+        return (
+          <span class="offer-menu">
+            {link}
+            <details>
+              <summary aria-label={polish ? 'Warianty oferty' : 'Service pages'}><span aria-hidden="true"></span></summary>
+              <ul role="list">
+                <li><a href={(isHomepage ? '' : home) + '#expertise'}>{polish ? 'Pełna oferta' : 'Full services'}</a></li>
+                <li><a href={pagePath('offer', lang)} aria-current={page === 'offer' ? 'page' : undefined}>{polish ? 'Oferta w skrócie' : 'Services at a glance'}</a></li>
+              </ul>
+            </details>
+          </span>
+        );
+      })}
     </nav>
     <nav class="language-switch" aria-label={polish ? 'Wybór języka' : 'Language selection'}>
       <a href={pagePath(page, 'en')} hreflang="en" lang="en" aria-label="EN English" aria-current={lang === 'en' ? 'page' : undefined}>
@@ -38,12 +53,31 @@ const sections = [
   </div>
 </header>
 
+<script>
+  // The menu works without this; it only adds the usual closing on Escape, outside click and leaving with Tab.
+  const menu = document.querySelector<HTMLDetailsElement>('.offer-menu details');
+  if (menu) {
+    const close = () => { menu.open = false; };
+    document.addEventListener('click', event => { if (!menu.contains(event.target as Node) || (event.target as Element).closest('a')) close(); });
+    menu.addEventListener('keydown', event => { if (event.key === 'Escape' && menu.open) { close(); menu.querySelector('summary')!.focus(); } });
+    menu.addEventListener('focusout', event => { if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) close(); });
+  }
+</script>
+
 <style>
   .premium-nav .language-switch { flex: 0 0 auto; gap: .3rem; }
   .language-switch a { gap: .4rem; padding-inline: .4rem; border-bottom: 2px solid transparent; font-weight: 720; }
   .language-switch a[aria-current="page"] { color: var(--paper); border-bottom-color: var(--amber); }
   .language-switch img { width: 34px; height: 22px; object-fit: fill; border: 1px solid var(--line-dark); }
   .premium-nav nav .premium-nav-contact { color: var(--amber); font-weight: 720; }
+  .offer-menu { position: relative; display: inline-flex; }
+  .offer-menu summary { display: flex; align-items: center; justify-content: center; width: 24px; min-height: 44px; cursor: pointer; list-style: none; }
+  .offer-menu summary::-webkit-details-marker { display: none; }
+  .offer-menu summary span { width: 6px; height: 6px; margin-top: -3px; border: solid var(--soft-light); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .offer-menu details[open] summary span { margin-top: 3px; transform: rotate(225deg); }
+  .offer-menu ul { position: absolute; top: 100%; left: 0; z-index: 20; min-width: 13rem; padding: .35rem 0; list-style: none; background: var(--dark-soft); border: 1px solid var(--line-dark); border-radius: var(--panel-radius); }
+  .offer-menu details:not([open]) > ul { display: none; }
+  .premium-nav .offer-menu ul a { display: flex; padding-inline: .9rem; white-space: nowrap; }
   @media (max-width: 900px) {
     .premium-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .45rem; }
     .premium-nav > nav:first-of-type { grid-area: 2 / 1 / 3 / -1; justify-content: flex-start; gap: 0 .9rem; }
@@ -51,10 +85,11 @@ const sections = [
   }
   @media (max-width: 480px) {
     .premium-nav > nav:first-of-type { justify-content: space-between; gap: 0 .3rem; }
-    .premium-nav > nav:first-of-type a { font-size: .8rem; }
+    .premium-nav > nav:first-of-type { column-gap: .25rem; }
+    .premium-nav > nav:first-of-type a { font-size: .775rem; }
   }
   /* Where six links cannot fit one row, show two even rows instead of five plus one. Polish labels are wider. */
-  @media (max-width: 374px) {
+  @media (max-width: 389px) {
     :global(html[lang="pl"]) .premium-nav > nav:first-of-type { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 0 .6rem; }
   }
   @media (max-width: 340px) {

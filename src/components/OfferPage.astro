@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { externalLinks } from '../data/portfolio';
+import { offerPage } from '../data/offerPage';
+import { applicationLinks, pagePath, type Language } from '../data/site';
+import '../styles/premium-home.css';
+import '../styles/offer-page.css';
+
+interface Props { lang: Language }
+
+const { lang } = Astro.props;
+const text = offerPage[lang];
+const canonical = new URL(pagePath('offer', lang), Astro.site).href;
+const proof = [
+  { ...{ item: text.proof.tawerna }, href: 'https://tawerna-gothic.pl', image: '/projects/portfolio-v3/thumb-tawerna.webp' },
+  { ...{ item: text.proof.grytycy }, href: 'https://grytycy.pl', image: '/projects/portfolio-v3/thumb-grytycy.webp' },
+  { ...{ item: text.proof.archolos }, href: applicationLinks.archolos, image: '/projects/portfolio-v3/thumb-archolos.webp' },
+];
+---
+
+<BaseLayout title={text.title} description={text.description} {canonical} {lang}>
+  <div class="premium-home offer-page">
+    <main id="main-content" tabindex="-1">
+      <section class="premium-wrap brief-hero" aria-labelledby="opening">
+        <p class="home-signature">Maurycy Pytel</p>
+        <h1 id="opening">{text.headline}</h1>
+        <p class="home-lead">{text.lead}</p>
+        <div class="premium-actions">
+          <a class="premium-button" href="#contact">{text.cta}</a>
+          <a class="premium-link" href="#situations">{text.seeSituations}</a>
+        </div>
+        <p class="brief-person">{text.person}</p>
+      </section>
+
+      <section id="situations" class="brief-situations" aria-labelledby="situations-title">
+        <div class="premium-wrap">
+          <h2 id="situations-title">{text.situationsTitle}</h2>
+          <ul role="list">
+            {text.situations.map(item => (
+              <li>
+                <h3>{item.said}</h3>
+                <p><strong>{text.does}</strong> {item.does}</p>
+                <p class="brief-gain"><strong>{text.gives}</strong> {item.gives}</p>
+              </li>
+            ))}
+          </ul>
+          <div class="brief-other">
+            <p>{text.other}</p>
+            <a class="premium-button" href="#contact">{text.cta}</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="premium-wrap brief-proof" aria-labelledby="proof-title">
+        <h2 id="proof-title">{text.proofTitle}</h2>
+        <p class="brief-intro">{text.proofIntro}</p>
+        <ul role="list">
+          {proof.map(({ item: [name, body, alt], href, image }) => (
+            <li>
+              <img src={image} width="560" height="280" alt={alt} loading="lazy" decoding="async" />
+              <a href={href}>{name}</a>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="premium-link" href={pagePath('home', lang)}>{text.portfolio}</a>
+      </section>
+
+      <section class="brief-steps" aria-labelledby="steps-title">
+        <div class="premium-wrap">
+          <h2 id="steps-title">{text.stepsTitle}</h2>
+          <ol>
+            {text.steps.map(step => (
+              <li>
+                <h3>{step.name}</h3>
+                <dl>
+                  <div><dt>{text.you}</dt><dd>{step.you}</dd></div>
+                  <div><dt>{text.me}</dt><dd>{step.me}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ol>
+          <p class="brief-after">{text.after}</p>
+        </div>
+      </section>
+
+      <section id="contact" class="premium-contact" aria-labelledby="contact-title">
+        <div class="premium-wrap premium-contact-layout">
+          <div class="premium-contact-copy">
+            <p class="premium-contact-label">{text.contactLabel}</p>
+            <h2 id="contact-title">{text.contactTitle}</h2>
+            <p class="premium-contact-invitation">{text.contactText}</p>
+            <ul class="brief-points">{text.contactPoints.map(point => <li>{point}</li>)}</ul>
+            <p class="premium-contact-invitation">{text.privacy}</p>
+          </div>
+          <div class="premium-contact-actions">
+            <a class="premium-contact-email" href={externalLinks.emailHref}>{externalLinks.email}</a>
+            <ul role="list">
+              <li><a href={externalLinks.github}>GitHub</a></li>
+              <li><a href={externalLinks.linkedin}>LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</BaseLayout>

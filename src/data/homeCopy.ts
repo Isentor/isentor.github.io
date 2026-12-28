@@ -20,6 +20,7 @@ export const homeCopy = {
     offer: {
       title: 'What I can do for you',
       intro: 'Four main areas, each backed by working projects.',
+      short: 'Prefer it short and without technical words? See services at a glance',
       proof: 'Examples from my projects',
       skills: 'Technologies and methods',
       extra: 'Complementary skills',
@@ -128,6 +129,7 @@ export const homeCopy = {
     offer: {
       title: 'W czym mogę pomóc',
       intro: 'Cztery główne obszary, każdy poparty działającymi projektami.',
+      short: 'Wolisz krócej i bez technicznych słów? Zobacz ofertę w skrócie',
       proof: 'Przykłady z moich projektów',
       skills: 'Technologie i metody',
       extra: 'Kompetencje uzupełniające',

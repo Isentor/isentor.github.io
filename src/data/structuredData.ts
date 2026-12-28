@@ -28,5 +28,9 @@ export function structuredData(input: { site: URL; page: PageId; lang: Language;
     isPartOf: { '@id': websiteId },
     ...(home ? { mainEntity: { '@id': personId } } : { author: { '@id': personId } }),
   };
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [website, person, webPage] }).replaceAll('<', '\\u003c');
+  // The short offer page also names the service it describes. Provider is the person; no prices or areas are claimed.
+  const service = page === 'offer'
+    ? [{ '@type': 'Service', '@id': url + '#service', name: title, description, url, provider: { '@id': personId }, serviceType: [focus.web.title, focus.automation.title, focus.apps.title], availableLanguage: ['en', 'pl'] }]
+    : [];
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [website, person, webPage, ...service] }).replaceAll('<', '\\u003c');
 }

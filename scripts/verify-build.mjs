@@ -4,15 +4,15 @@ import { readFile, readdir } from 'node:fs/promises';
 
 const distDirectory = new URL('../dist/', import.meta.url);
 const projectDirectory = new URL('../', import.meta.url);
-const expectedRoutes = ['index.html', 'projects/ai-workflow-orchestration/index.html', 'projects/content-publishing-automation/index.html', 'projects/grytycy/index.html', 'projects/tawerna-gothic/index.html'];
-const polishRoutes = ["pl/index.html","pl/projekty/orkiestracja-ai/index.html","pl/projekty/automatyzacja-publikacji/index.html","pl/projekty/grytycy/index.html","pl/projekty/tawerna-gothic/index.html"];
+const expectedRoutes = ['index.html', 'projects/ai-workflow-orchestration/index.html', 'projects/content-publishing-automation/index.html', 'projects/grytycy/index.html', 'projects/tawerna-gothic/index.html', 'services/index.html'];
+const polishRoutes = ["pl/index.html","pl/projekty/orkiestracja-ai/index.html","pl/projekty/automatyzacja-publikacji/index.html","pl/projekty/grytycy/index.html","pl/projekty/tawerna-gothic/index.html", "pl/oferta/index.html"];
 const allRoutes = [...expectedRoutes, ...polishRoutes].sort();
 const htmlFiles = (await readdir(distDirectory, { recursive: true }))
   .filter((file) => file.endsWith('.html'))
   .map((file) => file.replaceAll('\\', '/'))
   .sort();
 
-assert.deepEqual(htmlFiles, allRoutes, 'build must generate both homepages and all eight case studies');
+assert.deepEqual(htmlFiles, allRoutes, 'build must generate both homepages, all eight case studies and both short offers');
 
 const homepage = await readFile(new URL('index.html', distDirectory), 'utf8');
 const caseStudy = await readFile(new URL('projects/tawerna-gothic/index.html', distDirectory), 'utf8');
@@ -404,13 +404,14 @@ const polishHomepage = generatedPages[htmlFiles.indexOf('pl/index.html')];
 for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.', 'Zastosowania biznesowe', 'Jak działa w praktyce', 'Silniki do montażu i modele głosu są dziełem innych autorów.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
   assert.ok(polishHomepage.includes(text), 'Polish homepage must include: ' + text);
 }
+const offerRoutes = ['services/index.html', 'pl/oferta/index.html'];
 const serviceIds = ['web-development', 'wordpress-engineering', 'automation-engineering', 'interactive-applications', 'media-production', 'data-and-commerce'];
 for (const [language, html, home] of [['en', homepage, '/'], ['pl', polishHomepage, '/pl/']]) {
   for (const id of serviceIds) assert.ok(html.includes('<h3 id="' + id + '"'), language + ': service #' + id);
   assert.ok(html.indexOf('id="expertise"') < html.indexOf('id="projects"'), language + ': the offer must come before the projects');
   assert.match(html, /<a class="premium-button" href="#contact"/, language + ': the primary hero action must lead to contact');
   assert.equal((html.match(/<dl class="premium-story"/g) ?? []).length, 4, language + ': every main project must tell its story');
-  for (const route of allRoutes.filter(file => file !== 'index.html' && file !== 'pl/index.html' && file.startsWith('pl/') === (language === 'pl'))) {
+  for (const route of allRoutes.filter(file => file !== 'index.html' && file !== 'pl/index.html' && !offerRoutes.includes(file) && file.startsWith('pl/') === (language === 'pl'))) {
     assert.ok(generatedPages[htmlFiles.indexOf(route)].includes('class="premium-button" href="' + home + '#contact"'), route + ' must lead to contact');
   }
 }
@@ -462,7 +463,7 @@ for (const [index, html] of generatedPages.entries()) {
   assert.equal(blocks.length, 1, route + ': one JSON-LD block');
   const graph = JSON.parse(blocks[0][1])['@graph'];
   const home = route === 'index.html' || route === 'pl/index.html';
-  assert.deepEqual(graph.map((node) => node['@type']), ['WebSite', 'Person', home ? 'ProfilePage' : 'WebPage'], route + ': entity types');
+  assert.deepEqual(graph.map((node) => node['@type']), ['WebSite', 'Person', home ? 'ProfilePage' : 'WebPage', ...(offerRoutes.includes(route) ? ['Service'] : [])], route + ': entity types');
   assert.equal(graph[2].url, 'https://isentor.github.io/' + route.replace(/index\.html$/, ''), route + ': entity url equals canonical');
   assert.equal(graph[2].inLanguage, lang, route + ': entity language');
   for (const key of ['aggregateRating', 'review', 'address', 'telephone']) assert.ok(!blocks[0][1].includes('"' + key + '"'), route + ': no ' + key);
@@ -478,6 +479,26 @@ for (const [index, html] of generatedPages.entries()) {
   const expected = htmlFiles[index] === 'index.html' ? 1 : 0;
   assert.equal(html.split(verificationTag).length - 1, expected, htmlFiles[index] + ': verification tag count');
   assert.equal(html.split('google-site-verification').length - 1, expected, htmlFiles[index] + ': no other verification tag');
+}
+
+// Short offer (M07): seven situations, own protected contact, no prices, and a way in from every header and both homepages.
+for (const [file, path, home, homeFile] of [['services/index.html', '/services/', '/', 'index.html'], ['pl/oferta/index.html', '/pl/oferta/', '/pl/', 'pl/index.html']]) {
+  const html = generatedPages[htmlFiles.indexOf(file)];
+  const situations = html.match(/<section id="situations"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.equal((situations.match(/<h3/g) ?? []).length, 7, file + ': seven situations');
+  const own = html.match(/<section\b[^>]*id="contact"[\s\S]*?<\/section>/)?.[0] ?? '';
+  for (const href of contactLinks) assert.ok(own.includes(`href="${href}"`), file + ': contact must retain ' + href);
+  assert.match(html, /<a class="premium-button" href="#contact"/, file + ': the primary action leads to contact');
+  assert.ok(html.includes(`href="${home}"`), file + ': link to the full portfolio');
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+  assert.doesNotMatch(main.replace(/<[^>]+>/g, ' '), /\d\s?(?:zł|PLN|EUR|USD|€)|[$€]\s?\d|gwarant|guarantee/i, file + ': no prices or guarantees');
+  const offer = generatedPages[htmlFiles.indexOf(homeFile)].match(/<section id="expertise"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.ok(offer.includes(`href="${path}"`), homeFile + ': the offer section links to the short offer');
+  for (const [index, page] of generatedPages.entries()) {
+    if (htmlFiles[index].startsWith('pl/') !== file.startsWith('pl/')) continue;
+    const header = page.match(/<header[\s\S]*?<\/header>/)?.[0] ?? '';
+    assert.ok(header.includes('class="offer-menu"') && header.includes(`href="${path}"`), htmlFiles[index] + ': header offers both offer paths');
+  }
 }
 
 const assetDirectory = new URL('_astro/', distDirectory);

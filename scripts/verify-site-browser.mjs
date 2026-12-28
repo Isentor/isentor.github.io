@@ -29,11 +29,13 @@ const expected = {
   '/projects/grytycy/':'Grytycy.pl',
   '/projects/content-publishing-automation/':'Content Publishing Automation',
   '/projects/ai-workflow-orchestration/':'Dyrygent: AI agent orchestration',
+  '/services/':'I build websites for businesses and make everyday work easier.',
   '/pl/':'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.',
   '/pl/projekty/tawerna-gothic/':'Tawerna Gothic',
   '/pl/projekty/grytycy/':'Grytycy.pl',
   '/pl/projekty/automatyzacja-publikacji/':'Automatyzacja publikacji treści',
   '/pl/projekty/orkiestracja-ai/':'Dyrygent: orkiestracja agentów AI',
+  '/pl/oferta/':'Tworzę strony internetowe dla firm i usprawniam ich codzienną pracę.',
 };
 const result = {origin,baseline,browser:'',routes:{},links:[],external:{},journeys:{},checks:[],failures:[]};
 const validate = (ok,label) => { if (!ok) result.failures.push(label); };
@@ -203,6 +205,8 @@ try {
         if(baseline&&edge.region==='nav'&&await toggle.count())await toggle.click();
         try {
           if(edge.region==='skip')await page.keyboard.press('Tab');
+          // Links inside the header offer menu are reachable only after opening it, as for a visitor.
+          if(await page.locator('a[href]').nth(edge.index).evaluate(a=>Boolean(a.closest('.offer-menu details'))))await page.locator('.offer-menu summary').click();
           const clicked=await clickEdge(page,edge);
           (edge.clicks??={})[width]=clicked;
           validate(clicked.pass,'click '+width+' '+edge.source+' '+edge.href);
@@ -214,7 +218,7 @@ try {
 
       await readPage(page,'/');
       const journey=[];
-      for(const [route,h1] of Object.entries(expected).slice(1).filter(([route]) => expectedRoutes.includes(route) && !route.startsWith('/pl/'))) {
+      for(const [route,h1] of Object.entries(expected).slice(1).filter(([route]) => expectedRoutes.includes(route) && !route.startsWith('/pl/') && route !== '/services/')) {
         await page.locator('main a[href="'+route+'"]').click();
         assert.equal(await page.locator('h1').textContent(),h1);
         await page.locator('main section').last().scrollIntoViewIfNeeded();
@@ -223,6 +227,11 @@ try {
         assert.equal(new URL(page.url()).hash,'#projects');
         journey.push({caseStudy:route,h1,returnTo:'/#projects'});
       }
+      await page.locator('#expertise a[href="/services/"]').click();
+      assert.equal(await page.locator('h1').textContent(),expected['/services/']);
+      await page.locator('main a[href="/"]').click();
+      assert.equal(pathOf(page.url()),'/');
+      journey.push({shortOffer:'/services/',returnTo:'/'});
       const sections = {Tools:'applications',Services:'expertise',Experience:'experience',About:'about',Contact:'contact'};
       if (baseline && !await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:'Tools',exact:true}).count()) delete sections.Tools;
       for(const [section,id] of Object.entries(sections)){
@@ -258,6 +267,16 @@ try {
         assert.equal(new URL(page.url()).hash,'#main-content');
         assert.equal(await page.evaluate(()=>document.activeElement.id),'main-content');
         const polish=route.startsWith('/pl/');
+        // Offer menu: opens from the keyboard with and without JavaScript; with it, Escape closes and returns focus.
+        const toggle=page.locator('.offer-menu summary');
+        await toggle.press('Enter');
+        const short=page.locator('.offer-menu a[href="'+(polish?'/pl/oferta/':'/services/')+'"]');
+        assert.ok(await short.isVisible());
+        if(options.javaScriptEnabled!==false){
+          await page.keyboard.press('Escape');
+          assert.ok(!(await short.isVisible()));
+          assert.ok(await toggle.evaluate(el=>el===document.activeElement));
+        }
         const alternate=page.locator('.language-switch a[hreflang='+ (polish ? 'en' : 'pl') +']');
         const alternatePath=await alternate.getAttribute('href');
         const alternateUrl=await page.locator('link[hreflang='+ (polish ? 'en' : 'pl') +']').getAttribute('href');
