@@ -29,13 +29,13 @@ const expected = {
   '/projects/grytycy/':'Grytycy.pl',
   '/projects/content-publishing-automation/':'Content Publishing Automation',
   '/projects/ai-workflow-orchestration/':'Dyrygent: AI agent orchestration',
-  '/services/':'I build websites for businesses and make everyday work easier.',
+  '/services/':'I build websites and help businesses save time.',
   '/pl/':'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.',
   '/pl/projekty/tawerna-gothic/':'Tawerna Gothic',
   '/pl/projekty/grytycy/':'Grytycy.pl',
   '/pl/projekty/automatyzacja-publikacji/':'Automatyzacja publikacji treści',
   '/pl/projekty/orkiestracja-ai/':'Dyrygent: orkiestracja agentów AI',
-  '/pl/oferta/':'Tworzę strony internetowe dla firm i usprawniam ich codzienną pracę.',
+  '/pl/oferta/':'Tworzę strony internetowe i\u00a0pomagam firmom oszczędzać czas.',
 };
 const result = {origin,baseline,browser:'',routes:{},links:[],external:{},journeys:{},checks:[],failures:[]};
 const validate = (ok,label) => { if (!ok) result.failures.push(label); };

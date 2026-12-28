@@ -492,6 +492,7 @@ for (const [file, path, home, homeFile] of [['services/index.html', '/services/'
   assert.ok(html.includes(`href="${home}"`), file + ': link to the full portfolio');
   const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
   assert.doesNotMatch(main.replace(/<[^>]+>/g, ' '), /\d\s?(?:zł|PLN|EUR|USD|€)|[$€]\s?\d|gwarant|guarantee/i, file + ': no prices or guarantees');
+  assert.doesNotMatch(main, /Grytycy|own add-on|napisałem/i, file + ': no unconfirmed claim of sole authorship');
   const offer = generatedPages[htmlFiles.indexOf(homeFile)].match(/<section id="expertise"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.ok(offer.includes(`href="${path}"`), homeFile + ': the offer section links to the short offer');
   for (const [index, page] of generatedPages.entries()) {

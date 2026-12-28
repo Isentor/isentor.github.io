@@ -10,77 +10,82 @@ interface Props { lang: Language }
 
 const { lang } = Astro.props;
 const text = offerPage[lang];
+const { web, automation, data } = text.proof;
 const canonical = new URL(pagePath('offer', lang), Astro.site).href;
-const proof = [
-  { ...{ item: text.proof.tawerna }, href: 'https://tawerna-gothic.pl', image: '/projects/portfolio-v3/thumb-tawerna.webp' },
-  { ...{ item: text.proof.grytycy }, href: 'https://grytycy.pl', image: '/projects/portfolio-v3/thumb-grytycy.webp' },
-  { ...{ item: text.proof.archolos }, href: applicationLinks.archolos, image: '/projects/portfolio-v3/thumb-archolos.webp' },
-];
+// Short words stay with the next word, so they never end a line.
+const keep = (value: string) => value.replace(/(?<=^|\s)([aiouwz]|np\.|do|co|Po|Tell) /g, '$1\u00a0');
 ---
 
 <BaseLayout title={text.title} description={text.description} {canonical} {lang}>
   <div class="premium-home offer-page">
     <main id="main-content" tabindex="-1">
-      <section class="premium-wrap brief-hero" aria-labelledby="opening">
-        <p class="home-signature">Maurycy Pytel</p>
-        <h1 id="opening">{text.headline}</h1>
-        <p class="home-lead">{text.lead}</p>
-        <div class="premium-actions">
-          <a class="premium-button" href="#contact">{text.cta}</a>
-          <a class="premium-link" href="#situations">{text.seeSituations}</a>
-        </div>
-        <p class="brief-person">{text.person}</p>
-      </section>
+      <div class="premium-wrap brief-opening">
+        <section class="brief-promise" aria-labelledby="opening">
+          <p class="home-signature">Maurycy Pytel</p>
+          <h1 id="opening">{text.headline}</h1>
+          <p class="home-lead">{keep(text.lead)}</p>
+          <div class="premium-actions">
+            <a class="premium-button" href="#contact">{text.cta}</a>
+          </div>
+          <p class="brief-direct">{keep(text.direct)}</p>
+        </section>
 
-      <section id="situations" class="brief-situations" aria-labelledby="situations-title">
-        <div class="premium-wrap">
+        <section id="situations" class="brief-situations" aria-labelledby="situations-title">
           <h2 id="situations-title">{text.situationsTitle}</h2>
           <ul role="list">
             {text.situations.map(item => (
               <li>
-                <h3>{item.said}</h3>
-                <p><strong>{text.does}</strong> {item.does}</p>
-                <p class="brief-gain"><strong>{text.gives}</strong> {item.gives}</p>
+                <h3>{keep(item.said)}</h3>
+                <p>{keep(item.does)}</p>
               </li>
             ))}
+            <li class="brief-other">
+              <p>{text.other}</p>
+              <a href="#contact">{text.otherLink}</a>
+            </li>
           </ul>
-          <div class="brief-other">
-            <p>{text.other}</p>
-            <a class="premium-button" href="#contact">{text.cta}</a>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="premium-wrap brief-proof" aria-labelledby="proof-title">
         <h2 id="proof-title">{text.proofTitle}</h2>
-        <p class="brief-intro">{text.proofIntro}</p>
         <ul role="list">
-          {proof.map(({ item: [name, body, alt], href, image }) => (
-            <li>
-              <img src={image} width="560" height="280" alt={alt} loading="lazy" decoding="async" />
-              <a href={href}>{name}</a>
-              <p>{body}</p>
-            </li>
-          ))}
+          <li>
+            <div class="brief-visual media-frame">
+              <img src="/projects/portfolio-v3/tawerna-home-960.webp" srcset="/projects/portfolio-v3/tawerna-home-560.webp 560w, /projects/portfolio-v3/tawerna-home-960.webp 960w" sizes="(max-width: 760px) 92vw, 400px" width="960" height="600" alt={web.alt} loading="lazy" decoding="async" />
+            </div>
+            <h3>{web.area}</h3>
+            <p>{keep(web.text)}</p>
+            <a class="premium-link" href="https://tawerna-gothic.pl">{web.link}</a>
+          </li>
+          <li>
+            <div class="brief-visual media-frame brief-flow" aria-hidden="true">
+              <ol>{automation.flow.map(step => <li>{step}</li>)}</ol>
+            </div>
+            <h3>{automation.area}</h3>
+            <p>{keep(automation.text)}</p>
+            <a class="premium-link" href={pagePath('publishing', lang)}>{automation.link}</a>
+          </li>
+          <li>
+            <div class="brief-visual media-frame">
+              <img src="/projects/portfolio-v3/archolos-search.webp" width="640" height="400" alt={data.alt} loading="lazy" decoding="async" />
+            </div>
+            <h3>{data.area}</h3>
+            <p>{keep(data.text)}</p>
+            <a class="premium-link" href={applicationLinks.archolos}>{data.link}</a>
+          </li>
         </ul>
-        <a class="premium-link" href={pagePath('home', lang)}>{text.portfolio}</a>
+        <div class="brief-next">
+          <p>{text.similar} <a class="premium-link" href="#contact">{text.similarLink}</a></p>
+          <a class="premium-link" href={pagePath('home', lang)}>{text.portfolio}</a>
+        </div>
       </section>
 
       <section class="brief-steps" aria-labelledby="steps-title">
         <div class="premium-wrap">
           <h2 id="steps-title">{text.stepsTitle}</h2>
-          <ol>
-            {text.steps.map(step => (
-              <li>
-                <h3>{step.name}</h3>
-                <dl>
-                  <div><dt>{text.you}</dt><dd>{step.you}</dd></div>
-                  <div><dt>{text.me}</dt><dd>{step.me}</dd></div>
-                </dl>
-              </li>
-            ))}
-          </ol>
-          <p class="brief-after">{text.after}</p>
+          <ol>{text.steps.map(([name, detail]) => <li><h3>{keep(name)}</h3><p>{keep(detail)}</p></li>)}</ol>
+          <p class="brief-after">{keep(text.after)}</p>
         </div>
       </section>
 
@@ -89,12 +94,12 @@ const proof = [
           <div class="premium-contact-copy">
             <p class="premium-contact-label">{text.contactLabel}</p>
             <h2 id="contact-title">{text.contactTitle}</h2>
-            <p class="premium-contact-invitation">{text.contactText}</p>
-            <ul class="brief-points">{text.contactPoints.map(point => <li>{point}</li>)}</ul>
-            <p class="premium-contact-invitation">{text.privacy}</p>
           </div>
           <div class="premium-contact-actions">
+            <p class="premium-contact-invitation">{keep(text.contactText)}</p>
+            <p class="brief-email">{text.emailLabel}</p>
             <a class="premium-contact-email" href={externalLinks.emailHref}>{externalLinks.email}</a>
+            <p class="brief-privacy">{keep(text.privacy)}</p>
             <ul role="list">
               <li><a href={externalLinks.github}>GitHub</a></li>
               <li><a href={externalLinks.linkedin}>LinkedIn</a></li>
