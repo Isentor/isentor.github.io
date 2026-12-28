@@ -1,7 +1,7 @@
 import * as en from './tawernaGothicCaseStudy';
 
 export const caseStudySeo = {
-  title: 'Tawerna Gothic | Studium przypadku | Maurycy Pytel',
+  title: 'Tawerna Gothic: migracja na WordPress | Maurycy Pytel',
   description: 'Przebudowa wieloletniego portalu Tawerna Gothic na WordPressie: architektura informacji, weryfikacja migracji i rozwój wspierany przez AI.',
 };
 

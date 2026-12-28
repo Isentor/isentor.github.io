@@ -26,9 +26,9 @@ export interface GalleryItem {
 }
 
 export const caseStudySeo = {
-  title: 'Tawerna Gothic Case Study | Maurycy Pytel',
+  title: 'Tawerna Gothic: WordPress Migration Case Study | Maurycy Pytel',
   description:
-    'Case study of Tawerna Gothic, a long-running gaming platform rebuilt on WordPress with custom information architecture, migration validation and an AI-assisted development workflow.',
+    'Case study: a long-running gaming platform rebuilt on WordPress, with new information architecture, migration checks and AI-assisted work.',
   canonical: 'https://isentor.github.io/projects/tawerna-gothic/',
 } as const;
 

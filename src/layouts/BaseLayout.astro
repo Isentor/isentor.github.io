@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { structuredData } from '../data/structuredData';
 import { pageId, pagePath, type Language } from '../data/site';
 
 interface Props {
@@ -15,6 +16,11 @@ const { title, description, canonical, lang = 'en' } = Astro.props;
 const page = pageId(Astro.url.pathname);
 const en = new URL(pagePath(page, 'en'), Astro.site).href;
 const pl = new URL(pagePath(page, 'pl'), Astro.site).href;
+const card = new URL('/og/card-' + lang + '.png', Astro.site).href;
+const cardAlt = lang === 'pl'
+  ? 'Maurycy Pytel: strony internetowe i aplikacje oraz automatyzacja procesów biznesowych'
+  : 'Maurycy Pytel: websites, web apps and business process automation';
+const jsonLd = structuredData({ site: Astro.site!, page, lang, title, description, url: canonical });
 ---
 
 <!doctype html>
@@ -34,6 +40,13 @@ const pl = new URL(pagePath(page, 'pl'), Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Maurycy Pytel" />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={cardAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
     <title>{title}</title>
   </head>
   <body id="top">

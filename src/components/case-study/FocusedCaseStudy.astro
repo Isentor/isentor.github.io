@@ -25,6 +25,8 @@ type Labelled = readonly [label: string, text: string];
 interface Props {
   lang?: Language;
   title: string;
+  /** Document title; the visible heading stays `title`. */
+  seoTitle?: string;
   description: string;
   canonical: string;
   category: string;
@@ -45,12 +47,12 @@ interface Props {
   scope?: { title: string; items: Labelled[] };
 }
 
-const { lang = 'en', title, description, canonical, category, headline, lead, stack, role, live, status, statusAsOf, sections, transfer, facts, process, scope } = Astro.props;
+const { lang = 'en', title, seoTitle, description, canonical, category, headline, lead, stack, role, live, status, statusAsOf, sections, transfer, facts, process, scope } = Astro.props;
 const polish = lang === 'pl';
 const projectsUrl = pagePath('home', lang) + '#projects';
 ---
 
-<BaseLayout title={polish ? title + ' | Studium przypadku | Maurycy Pytel' : title + ' Case Study | Maurycy Pytel'} {description} {canonical} {lang}>
+<BaseLayout title={(seoTitle ?? (polish ? title + ' | Studium przypadku' : title + ' Case Study')) + ' | Maurycy Pytel'} {description} {canonical} {lang}>
   <main id="main-content" tabindex="-1" class="case-study-page cs-focused-page">
     <section class:list={['cs-hero', 'light-section', { 'cs-text-hero': !Astro.slots.has('visual') }]} aria-labelledby="project-title">
       <div class="container cs-hero-grid">

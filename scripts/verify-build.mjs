@@ -164,8 +164,8 @@ for (const anchor of [...homepage.matchAll(/href="#([^"]+)"/g)].map((match) => m
   assert.match(homepage, new RegExp(`id="${anchor}"`), `homepage local link #${anchor} must have a target`);
 }
 
-const caseStudyTitle = 'Tawerna Gothic Case Study | Maurycy Pytel';
-const caseStudyDescription = 'Case study of Tawerna Gothic, a long-running gaming platform rebuilt on WordPress with custom information architecture, migration validation and an AI-assisted development workflow.';
+const caseStudyTitle = 'Tawerna Gothic: WordPress Migration Case Study | Maurycy Pytel';
+const caseStudyDescription = 'Case study: a long-running gaming platform rebuilt on WordPress, with new information architecture, migration checks and AI-assisted work.';
 const caseStudyText = [
   'WEB PLATFORM / CASE STUDY',
   'Tawerna Gothic',
@@ -438,6 +438,32 @@ for (const [index, html] of generatedPages.entries()) {
     const ids = svg.match(/aria-labelledby="([^"]+)"/)?.[1].split(' ') ?? [];
     assert.ok(ids.length === 2 && ids.every((id) => html.includes('id="' + id + '"')), htmlFiles[index] + ': diagram needs a title and a description');
   }
+}
+
+// Sharing metadata and structured data: unique, parseable and consistent with the page.
+const seenTitles = new Set();
+for (const [index, html] of generatedPages.entries()) {
+  const route = htmlFiles[index];
+  const lang = route.startsWith('pl/') ? 'pl' : 'en';
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+  const description = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
+  assert.ok(title && title.length <= 65 && !seenTitles.has(title), route + ': unique title of at most 65 characters');
+  seenTitles.add(title);
+  assert.ok(description.length >= 70 && description.length <= 160, route + ': description of 70 to 160 characters');
+  assert.ok(html.includes('property="og:image" content="https://isentor.github.io/og/card-' + lang + '.png"'), route + ': sharing image');
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), route + ': card type');
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1, route + ': one JSON-LD block');
+  const graph = JSON.parse(blocks[0][1])['@graph'];
+  const home = route === 'index.html' || route === 'pl/index.html';
+  assert.deepEqual(graph.map((node) => node['@type']), ['WebSite', 'Person', home ? 'ProfilePage' : 'WebPage'], route + ': entity types');
+  assert.equal(graph[2].url, 'https://isentor.github.io/' + route.replace(/index\.html$/, ''), route + ': entity url equals canonical');
+  assert.equal(graph[2].inLanguage, lang, route + ': entity language');
+  for (const key of ['aggregateRating', 'review', 'address', 'telephone']) assert.ok(!blocks[0][1].includes('"' + key + '"'), route + ': no ' + key);
+}
+for (const lang of ['en', 'pl']) {
+  const png = await readFile(new URL('og/card-' + lang + '.png', distDirectory));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], 'card size ' + lang);
 }
 
 const assetDirectory = new URL('_astro/', distDirectory);
