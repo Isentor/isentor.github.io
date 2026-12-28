@@ -53,8 +53,8 @@ export const homeCopy = {
         diagram: 'How a task moves through Dyrygent. Rejected work goes back for correction.',
         scope: 'How it works in practice',
         scopeItems: [
-          ['Codex', "Research, scripts, articles and ready-to-publish materials for Tawerna Gothic's December films."],
-          ['Claude Code', 'A news story taken from the first instruction to publication, and work on a film script.'],
+          ['Codex', 'Research and source analysis, development of scripts, articles and visual assets, coordination of multi-stage workflows, and orchestration of automated processes.'],
+          ['Claude Code', 'Software development, integrations, testing, automation of technical tasks, animation creation and visual asset generation.'],
         ],
       },
       grytycy: {
@@ -161,8 +161,8 @@ export const homeCopy = {
         diagram: 'Tak zadanie przechodzi przez Dyrygenta. Odrzucona praca wraca do poprawy.',
         scope: 'Jak działa w praktyce',
         scopeItems: [
-          ['Codex', 'Research, scenariusze, artykuły i materiały do publikacji grudniowych filmów Tawerny Gothic.'],
-          ['Claude Code', 'News poprowadzony od polecenia do publikacji oraz praca nad scenariuszem filmu.'],
+          ['Codex', 'Research i analiza źródeł, opracowywanie scenariuszy, artykułów i materiałów graficznych, koordynacja wieloetapowych procesów oraz sterowanie automatyzacją.'],
+          ['Claude Code', 'Tworzenie i rozwój oprogramowania, integracje, testowanie, automatyzacja zadań technicznych oraz tworzenie animacji i generowanie materiałów wizualnych.'],
         ],
       },
       grytycy: {
