@@ -7,24 +7,24 @@ const sections = [
     label: 'THE REBUILD',
     title: 'An archive preserved through the rebuild',
     paragraphs: [
-      'Grytycy.pl had years of published articles and URLs readers already used. I led the rebuild in stages: settle the content model and redirects, then replace the public layouts in releases we could verify independently.',
-      'As technical owner and product lead, I set the requirements, made decisions about the content model and routes, directed the work and accepted each release.',
+      'Grytycy.pl had years of published articles and URLs readers already used. I led the rebuild in stages: settle the content model and redirects, then replace the public layouts in releases checked one by one.',
+      'As technical owner and product lead, I set the requirements, made decisions about the content model and routes, directed the work and signed off on each release.',
     ],
   },
   {
     label: 'MIGRATION',
-    title: '451 articles checked after the move',
+    title: '451 articles in a new content model',
     paragraphs: [
-      'Grytycy Core gives each article a consistent identity, topic and format. The migration checked all 451 articles in scope for the right classification and duplicate records. A separate readback verified the result on the live site.',
-      'I kept earlier entry points working by normalizing legacy hub and search parameters and checking that redirects landed in one step. The regression checks covered existing routes and their canonical URLs.',
+      'Each article now has one topic and one format, so it reaches the right sections on its own and related texts sit together. All 451 articles in scope were checked for the right classification, and no duplicate IDs were found. A separate readback verified the result on the live site.',
+      'Old hub and search addresses still work, and redirects reach their target in one step. The regression checks covered existing routes and their canonical URLs.',
     ],
   },
   {
     label: 'WORDPRESS ENGINEERING',
-    title: 'One set of tools for editors',
+    title: 'Grytycy Core, the engine behind the site',
     paragraphs: [
-      'I directed development of the child theme and Grytycy Core. The PHP and MySQL backend gives editorial content a shared structure. The responsive theme presents it consistently across the homepage, global search, archives, articles and game hubs.',
-      'Core exposes REST endpoints for approved draft and hub operations. It reads drafts back to verify what was saved, generates card thumbnails and attaches existing coverage to hubs with the right format. The GTA VI hub collects news and guides under one public address.',
+      'The site needed one place that keeps content in order and supports the editors. I directed development of the Grytycy Core plugin. It organizes articles by topic and format, selects material for the homepage, runs the game hubs and handles redirects and SEO. The responsive theme presents that content in every view of the site.',
+      'Editors and AI agents can use it to prepare, publish and update an approved article together with its illustrations. Each publication needs approval first, and the plugin confirms the result after saving. The GTA VI hub collects news and guides under one public address.',
     ],
     links: [{ label: 'See the GTA VI hub', href: grytycyHubUrl }],
   },
@@ -40,7 +40,7 @@ const sections = [
     label: 'SEARCH AND ANALYTICS',
     title: 'One clear address for each page',
     paragraphs: [
-      'The SEO work covered indexing rules, canonical links, structured data and social previews. Article metadata can credit an individual or the publication. I also introduced consent-based GA4 analytics and kept search results out of measurement.',
+      'The SEO work covered indexing rules, canonical links, structured data and social previews. Article metadata can credit an individual or the publication. The site also gained consent-based GA4 analytics, with search results pages excluded from tracking.',
       'A privacy-policy page and the site identity shipped alongside the new templates. Each rollout had its own checks, and results from the test site were kept apart from checks on the live site.',
     ],
   },
@@ -51,20 +51,20 @@ const sections = [
   transfer="If your site has articles, products or addresses that people already rely on, it can be modernized in stages. We decide what has to stay, I plan the redirects and each release gets its own checks."
   title="Grytycy.pl"
   seoTitle="Grytycy.pl: WordPress Rebuild Case Study"
-  description="How Maurycy Pytel led the Grytycy.pl rebuild, verified the migration of 451 articles and delivered custom WordPress tooling."
+  description="How Maurycy Pytel led the staged Grytycy.pl rebuild: a new model for 451 articles, search, game hubs and a custom WordPress plugin for the editors."
   canonical={new URL(sitePaths.grytycy, Astro.site).href}
   category="WEB ARCHITECTURE"
-  headline="A new publication built around an archive worth keeping."
-  lead="I led the rebuild from the article model and migration through to the new homepage, search and game hubs."
+  headline="A new site that kept its archive."
+  lead="I led the staged rebuild of a gaming site and kept its archive. It gained a new homepage, search and game hubs, plus Grytycy Core, the plugin behind its content and editorial work."
   stack="WordPress, PHP, MySQL, responsive UI, integration testing, technical SEO"
   role={'Technical Owner & Product Lead'}
   live={{ label: "Visit Grytycy.pl", href: "https://grytycy.pl/" }}
   statusAsOf="December 2026"
-  status="Frontend, search visibility, consent-based analytics and game hubs live."
+  status="New interface, game hubs, editorial plugin, technical SEO and consent-based analytics are live."
   facts={[
-    { value: '451', label: 'Articles migrated and checked' },
-    { value: '7', label: 'Pages checked for accessibility' },
-    { value: '6', label: 'Screen sizes checked on each page' },
+    { value: '451', label: 'Articles in the new content model' },
+    { value: '0', label: 'Duplicate IDs found' },
+    { value: '42', label: 'Views: 7 pages at 6 screen sizes' },
   ]}
   {sections}
 >

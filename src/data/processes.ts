@@ -1,6 +1,6 @@
 import type { Language } from './site';
 
-/** Diagrams describe the designed process. What has been verified is stated separately on each page. */
+/** Diagrams show how the process runs. What has been verified is stated separately on each page. */
 export const orchestrationProcess = {
   en: {
     title: 'How Dyrygent runs a task',
@@ -18,43 +18,43 @@ export const orchestrationProcess = {
   },
   pl: {
     title: 'Jak Dyrygent prowadzi zadanie',
-    description: 'Zadanie trafia do agenta specjalisty, jest realizowane, weryfikowane i odbierane przez człowieka. Praca odrzucona wraca do poprawy. Zapisane przekazanie pozwala wznowić pracę w innej sesji.',
+    description: 'Zadanie trafia do agenta specjalisty, jest realizowane, weryfikowane i odbierane przez człowieka. Praca odrzucona wraca do poprawy. Zapisany stan pozwala wznowić pracę w innej sesji.',
     steps: [
       { name: 'Zadanie', note: 'cel, źródła i oczekiwany wynik' },
-      { name: 'Przydział', note: 'właściwy specjalista, sprawdzone wejścia' },
+      { name: 'Przydział', note: 'właściwy specjalista, sprawdzone materiały' },
       { name: 'Realizacja', note: 'agent pracuje w ustalonym zakresie' },
       { name: 'Weryfikacja', note: 'wynik porównany z wymaganiami' },
       { name: 'Odbiór', note: 'człowiek zatwierdza lub zwraca pracę' },
     ],
     focal: 4,
     back: { from: 4, to: 2, label: 'Do poprawy' },
-    record: { name: 'Zapisane przekazanie', note: 'źródła, decyzje, wynik; stąd można wznowić pracę', from: 4, to: 1 },
+    record: { name: 'Zapisany stan pracy', note: 'źródła, decyzje, wynik; stąd można wznowić pracę', from: 4, to: 1 },
   },
 } satisfies Record<Language, unknown>;
 
 export const publishingProcess = {
   en: {
-    title: 'How the publishing system avoids sending twice',
-    description: 'An approved package is recorded as an intent, sent to the external service and read back. Another attempt happens only after the service state has been checked.',
+    title: 'How the publishing system runs a weekly schedule',
+    description: 'The system prepares content and checks for repeats, the owner approves the plan, the posts are scheduled in the external service and then read back. Another attempt happens only after the service state has been checked.',
     steps: [
-      { name: 'Approval', note: 'one checked package for each time slot' },
-      { name: 'Intent', note: 'saved before anything is sent' },
-      { name: 'Request', note: 'one operation within the approved scope' },
-      { name: 'Readback', note: 'what did the service actually store?' },
-      { name: 'Record', note: 'the confirmed result is kept in the history' },
+      { name: 'Preparation', note: 'content, images and a check for repeats' },
+      { name: 'Approval', note: 'the owner accepts a specific plan' },
+      { name: 'Scheduling', note: 'approved posts go to the service' },
+      { name: 'Check', note: 'the service state is compared with the plan' },
+      { name: 'History', note: 'confirmed items are kept on record' },
     ],
     focal: 3,
     back: { from: 3, to: 2, label: 'Only if safe' },
   },
   pl: {
-    title: 'Jak system unika podwójnej wysyłki',
-    description: 'Zatwierdzona paczka zostaje zapisana jako zamiar, wysłana do usługi zewnętrznej i odczytana z niej. Kolejna próba następuje dopiero po sprawdzeniu stanu usługi.',
+    title: 'Jak system prowadzi tygodniowy plan wpisów',
+    description: 'System przygotowuje treści i sprawdza powtórzenia, właściciel zatwierdza plan, a wpisy trafiają do harmonogramu usługi i są z niej odczytywane. Kolejna próba następuje dopiero po sprawdzeniu stanu usługi.',
     steps: [
-      { name: 'Zgoda', note: 'jedna sprawdzona paczka na każdy termin' },
-      { name: 'Zamiar', note: 'zapisany, zanim cokolwiek wyjdzie' },
-      { name: 'Wysłanie', note: 'jedna operacja w zatwierdzonym zakresie' },
-      { name: 'Odczyt', note: 'co usługa faktycznie zapisała?' },
-      { name: 'Zapis', note: 'potwierdzony wynik trafia do historii' },
+      { name: 'Przygotowanie', note: 'treści, grafiki i kontrola powtórzeń' },
+      { name: 'Zgoda', note: 'właściciel zatwierdza konkretny plan' },
+      { name: 'Planowanie', note: 'zatwierdzone wpisy trafiają do usługi' },
+      { name: 'Kontrola', note: 'stan usługi porównany z planem' },
+      { name: 'Historia', note: 'potwierdzone pozycje zostają w rejestrze' },
     ],
     focal: 3,
     back: { from: 3, to: 2, label: 'Gdy to bezpieczne' },

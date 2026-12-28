@@ -6,57 +6,57 @@ import { sitePaths } from '../../../data/site';
 const sections = [
   {
     label: 'THE PRODUCT',
-    title: 'An approved plan that can be checked',
+    title: 'A week of posts prepared in one run',
     paragraphs: [
-      'Content Publishing Automation prepares, selects and schedules social media posts. As technical owner and product lead, I designed the architecture, set the approval and acceptance rules, guided implementation in Python and took responsibility for verifying the result.',
-      'The workflow had to answer two questions: what exactly was approved, and what did the external service actually schedule? I designed it to keep a record of both.',
+      'Publishing regularly is a chain of small jobs: choose the content, match an image, check whether the subject has already run, set the times and enter everything in the service. The system works through that chain and gives the owner a finished plan to decide on.',
+      'As technical owner and product lead, I designed the architecture, set the approval and acceptance rules, guided implementation in Python and took responsibility for verifying the result.',
     ],
   },
   {
-    label: 'PACKAGES AND SCHEDULING',
-    title: 'Only the approved package goes out',
+    label: 'PREPARATION AND APPROVAL',
+    title: 'The owner approves a specific plan',
     paragraphs: [
-      'A modular Python CLI selects content, checks for duplicates and validates the package. Transactional SQLite state records the schedule and reserves each slot for its approved content.',
-      'The REST API integration checks that each operation is within the approved scope before sending it. Credential, identity and permission errors are reported separately without exposing sensitive values.',
+      'The program assesses the content, suggests images and compares them with what has already been scheduled or published. A repeat stops the run before anything goes out.',
+      'An approved plan is frozen. Changing a text, an image or a time slot needs a new approval, so the service receives exactly what the owner saw.',
     ],
   },
   {
-    label: 'RECOVERY',
-    title: 'The result is checked before another attempt',
+    label: 'INTEGRATION',
+    title: 'After a failure, it first checks what was accepted',
     paragraphs: [
-      'If a request times out, the external service may already have accepted it. The tool records the intended change first, checks the external state separately and works out what happened to the original operation before deciding whether further action is safe.',
-      'Contract tests and simulated failures cover interruptions after a request may have succeeded. On restart the workflow can recover the verified result without scheduling the same item again.',
+      'When a connection fails, the service may already have accepted the request. The system records its intent before sending, then reads the state of the service and works out what happened to the original operation. Only then does it continue.',
+      'The schedule and the history of operations are kept in SQLite. Contract tests and simulations cover interruptions at different points, and permission or sign-in errors are reported separately without exposing sensitive data.',
     ],
   },
   {
     label: 'VERIFIED USE',
-    title: 'Scheduling confirmed on the live service',
+    title: 'Successive weeks scheduled on the live service',
     paragraphs: [
-      'An approved run scheduled a full week of posts. Reading them back from the service confirmed each item, and a separate live check confirmed that a scheduled item was delivered.',
-      'I kept schedule verification and delivery verification as separate outcomes. That gives the operator a clear record of what was intended, attempted and confirmed.',
+      'The system schedules successive weeks of posts this way, and reading them back from the service confirms each item. During one run the connection returned an unclear result. Work stopped, the state was read and the rest of the plan went in without duplicates.',
+      'I treat scheduling and delivery as separate outcomes. Delivery was confirmed in its own check, on one scheduled post.',
     ],
   },
 ];
 ---
 
 <FocusedCaseStudy
-  transfer="The same approach fits orders, invoices, notifications and other operations that must not go out twice. The software records what was approved and checks the other system before it repeats anything."
+  transfer="Newsletters, quotes, invoices, orders or notifications could work the same way. The software prepares the material, waits for approval, carries out the operation and checks the other system before it repeats anything."
   title="Content Publishing Automation"
   seoTitle="Python Publishing Automation Case Study"
-  description="A Python publishing case study on checking scheduled work and recovering from an uncertain API response without sending a duplicate."
+  description="A Python case study: a system that prepares a weekly posting schedule, catches repeats, waits for the owner's approval and verifies the result."
   canonical={new URL(sitePaths.publishing, Astro.site).href}
   category="SOFTWARE & AUTOMATION"
-  headline="Before it sends anything again, it checks what the service already accepted."
-  lead="I designed a publishing system for selecting, approving and scheduling content. When an external service gives no clear answer, it can still recover the state of the work."
+  headline="From choosing content to a verified schedule, with the owner in control."
+  lead="I designed a system that prepares a weekly social media schedule, catches repeats and schedules only what the owner has approved. After a failure it checks what the service already accepted before it resumes."
   stack="Python, SQLite, REST APIs, scheduling, contract testing, recovery"
   role={'Technical Owner & Product Lead'}
   statusAsOf="December 2026"
-  status="Scheduling verified in controlled live runs. Delivery verified separately."
+  status="Schedules posts on a live service. Every run needs the owner's approval."
   process={{
     slug: 'publishing',
     data: publishingProcess.en,
-    title: 'One approved operation, one confirmed result',
-    note: 'Simplified diagram of a scheduling operation.',
+    title: 'From content to a confirmed time slot',
+    note: 'Simplified diagram of a single run.',
   }}
   {sections}
 />

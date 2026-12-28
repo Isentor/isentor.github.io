@@ -36,8 +36,8 @@ const steps = polish ? [
 
 <section class="premium-demo" data-recovery aria-labelledby="recovery-title">
   <header>
-    <h4 id="recovery-title">{polish ? "Czy zapis się udał?" : "Did the write go through?"}</h4>
-    <p>{polish ? "Przykładowe żądanie publikacji. Przed ponowieniem sprawdź stan zapisanej operacji." : "Fictional publishing request. Check the recorded operation before retrying."}</p>
+    <h4 id="recovery-title">{polish ? "Co się dzieje, gdy usługa nie odpowie" : "What happens when the service does not answer"}</h4>
+    <p>{polish ? "Symulacja jednego kroku na przykładowym wpisie. Zobacz, jak system unika podwójnej wysyłki." : "A simulation of one step with a fictional post. See how the system avoids sending a post twice."}</p>
   </header>
   <ol role="list">
     {steps.map(step => (

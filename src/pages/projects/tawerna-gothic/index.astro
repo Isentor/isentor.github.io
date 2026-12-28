@@ -188,16 +188,16 @@ import '../../../styles/case-study.css';
       <div class="container">
         <div class="cs-section-heading cs-section-heading-dark">
           <span class="micro-label">EDITORIAL WORK / DECEMBER 2026</span>
-          <h2 id="orchestration-heading">Human-Led Workflow Orchestration</h2>
-          <p>Around the platform sits a coordinated editorial workflow: research, scripting, thumbnails, short-form content, localization and portal writing.</p>
-          <p>I designed the routing and handoff rules so research, writing and production can move between specialists with their sources and review decisions attached. I approve the result before work moves into production.</p>
+          <h2 id="orchestration-heading">AI Agents Prepare the Material, I Approve It</h2>
+          <p>The portal, the video channel and short-form content draw on the same sources. Dyrygent, my system for coordinating AI agents, runs that work from research through scripts, thumbnails and articles to captions and translations.</p>
+          <p>Material moves between specialists with its sources and decisions attached, so the next stage does not start by reconstructing what was agreed. I approve the result before publication.</p>
         </div>
         <ol class="cs-workflow-stages" aria-label="Editorial handoff sequence">
           {['Task and prerequisites', 'Specialist workflow', 'Validated handoff', 'Content and source QA', 'Approval by a person'].map((stage, index) => (
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">I packaged the workflow so it can be set up on another computer. In a test with Codex on a fresh copy of the project, tasks reached the intended specialists and met their first acceptance requirements.</p>
+        <p class="cs-workflow-closing">In December 2026 Codex used this process to prepare film scripts, articles and ready-to-publish materials. Claude Code handled a news story published on the portal, which I checked and accepted myself.</p>
       </div>
     </section>
 
@@ -205,17 +205,17 @@ import '../../../styles/case-study.css';
       <div class="container cs-two-column">
         <article>
           <span class="micro-label">WORDPRESS PUBLISHING</span>
-          <h2 id="publishing-progress-heading">Verify Each Change After Writing</h2>
-          <p>I designed Tawerna Gothic Bridge, a custom WordPress plugin connected to a Python package builder through the WordPress REST API. It validates approved drafts, media and article updates, then reads the saved result back from WordPress.</p>
-          <p>Preparing, publishing and verifying are separate steps, with safeguards against conflicting retries and duplicate uploads.</p>
-          <p>I redesigned the retry flow so the integration can look up the original change before another write. A pending operation keeps its identity so it can be investigated or resumed.</p>
+          <h2 id="publishing-progress-heading">Articles with Hundreds of Illustrations, Without Manual Pasting</h2>
+          <p>Articles are written outside WordPress and can have hundreds of illustrations. I designed Tawerna Gothic Bridge, a plugin that connects the portal to the editorial workflow. It brings in the finished text with its images and their descriptions, sets up sections and menus, and later updates the text of published articles.</p>
+          <p>The plugin also has migration tools: a trial run that saves nothing and an import that can be resumed after a break.</p>
+          <p>By default Bridge only reads data. Changes need my approval, and after each save the plugin compares the result with the approved version.</p>
         </article>
         <article>
-          <span class="micro-label">PRODUCTION AND STAGING</span>
-          <h3>Draft creation and live edits verified</h3>
-          <p>A November production run created and verified two drafts with eight illustrations. A separate run added illustrations to three published articles and confirmed that featured images and embeds were left untouched.</p>
-          <p>December staging work checked compatibility with a WordPress update and validated substantially larger media packages.</p>
-          <p>I sign off on the scope of each live change. The staging checks support a later release decision.</p>
+          <span class="micro-label">ON THE LIVE PORTAL</span>
+          <h3>A new section with 30 articles</h3>
+          <p>In December the portal gained a section about Archolos with 30 articles. Bridge brought in some of the drafts together with their illustrations.</p>
+          <p>The largest saved draft has 437 illustrations in its layout, prepared from 253 files. Reading it back returned content identical to the approved version.</p>
+          <p>Saving a draft and publishing it are two separate approvals. I decide what goes live and when.</p>
         </article>
       </div>
     </section>
@@ -229,8 +229,8 @@ import '../../../styles/case-study.css';
         <div class="cs-two-column">
           <article>
             <h3>Interactive Map</h3>
-            <p>A Leaflet map of Gothic Remake with search, filters and shareable links to individual markers. I led the work from extracted game records to the interface and release checks.</p>
-            <p>The versioned pipeline extracts and transforms game records into positioned features. It checks its inputs, publishes approved fields and flags changed game files for review. Approximate locations are marked in the app.</p>
+            <p>Players search for a place or an item, filter the results and send a friend a link to a specific marker. I led the work from extracted game data to the interface and release checks. The map uses the Leaflet library.</p>
+            <p>The game receives updates, so a daily check compares its data and shows which files need review. I publish a new release once the changes have been checked. Approximate locations are marked in the app.</p>
             <p><a href={applicationLinks.remake}>Open the interactive map</a></p>
           </article>
           <article>
@@ -243,14 +243,14 @@ import '../../../styles/case-study.css';
         <div class="cs-two-column" style="margin-top: 2.5rem;">
           <article>
             <h3>Archolos Map</h3>
-            <p>I launched a second map for The Chronicles of Myrtana: Archolos. Release {archolosRelease.version} covers {archolosRelease.mapSheets} sheets, including underground areas and world variants, rendered as HD WebP tiles.</p>
-            <p>When several markers share a spot, players can pick the one they need. I built a separate <a href={applicationLinks.archolosCatalogue}>item catalog</a> with {archolosRelease.itemPages.toLocaleString("en")} item pages, links by category and a sitemap. The catalog counts items separately from map markers.</p>
+            <p>The second map covers The Chronicles of Myrtana: Archolos on {archolosRelease.mapSheets} high-resolution sheets, including underground areas and world variants.</p>
+            <p>When several markers share a spot, players can pick the one they need. Alongside the map runs a separate <a href={applicationLinks.archolosCatalogue}>item catalog</a> with {archolosRelease.itemPages.toLocaleString("en")} item pages, links by category and a sitemap. The catalog counts items separately from map markers.</p>
             <p><a href={applicationLinks.archolos}>Open the Archolos map</a></p>
           </article>
           <article>
             <h3>From Game Files to a Published Map</h3>
             <p>The pipeline extracts coordinates and item records, transforms them into versioned records and aligns them with map art from the mod. I designed the searchable interface and the release checks for map tiles, marker positions and catalog routes.</p>
-            <p>I verify the release manifest and check the published routes after an update. The previous package is kept so the atlas can be restored if a release fails.</p>
+            <p>After an update I check the release contents and the published pages. If a release fails, the previous version of the atlas can be restored.</p>
           </article>
         </div>
       </div>

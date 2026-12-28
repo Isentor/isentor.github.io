@@ -6,64 +6,65 @@ import { sitePaths } from '../../../data/site';
 const sections = [
   {
     label: 'PRODUCT DESIGN',
-    title: 'Work a person can review',
+    title: 'One process for the whole editorial team',
     paragraphs: [
-      'Projects that involve research, writing, software and media need a way to carry decisions and evidence from one specialist to the next. I designed Dyrygent so that every result can be reviewed before anyone acts on it.',
-      'I own the workflow design, integration requirements and acceptance criteria.',
+      'A film, an article and a Short on the same subject share sources and decisions. When several agents prepare them over many sessions, versions drift apart and work gets done twice. Dyrygent gives each task to one responsible specialist and keeps the stages in order.',
+      'I designed the routes, the rules for how agents work together, the integrations and the acceptance criteria. I am also responsible for what gets published.',
     ],
+    items: ['Research and source checks', 'Scripts, titles and thumbnails', 'Articles, news and WordPress drafts', 'Captions, translations and material for editing'],
   },
   {
     label: 'ORCHESTRATION',
-    title: 'What every handoff contains',
+    title: 'The next specialist gets the full picture',
     paragraphs: [
-      'Each route has a contract for the material that comes back. An editor or developer who resumes the work in another session starts with the sources, the decisions and the list of open issues.',
-      'I added checks for pinned dependencies, input and output contracts, and the adapters that connect tools to the workflow. A versioned setup and a rollback rehearsal make the workflow portable across checkouts.',
+      'A specialist receives the scope, the current version of the material, the sources and the quality criteria. The result comes back with a list of checks, limitations and open issues. An error returns to whoever is responsible for that stage.',
+      'The handoff is saved with the project. Work can stop and continue in another session, and nobody has to reconstruct earlier decisions from memory.',
     ],
-    items: ['Routing by task and prerequisites', 'Reviewable evidence and acceptance gates', 'Versioned dependencies and integration contracts'],
   },
   {
     label: 'INTEGRATION',
-    title: 'You can see what each result is based on',
+    title: 'Connected to tools the team already uses',
     paragraphs: [
-      'I designed the integration checks so a change can be reviewed against the dependency versions and the actual handoff that a publishing or media tool received.',
-      'A reviewer can use a validated result, return it for correction or resume at the last accepted step. I check what was verified before I accept a new workflow or release.',
+      'The process connects agents to WordPress and captioning tools, and prepares material for a separate editing workflow. Each connection has an agreed input and output format and a check on dependency versions, so a change in one tool shows up before it breaks the rest.',
+      'Approving a text does not approve its publication. These are two separate decisions, and a person makes both.',
     ],
   },
 ];
 ---
 
 <FocusedCaseStudy
-  transfer="If you want AI to help with documents, content or incoming requests, the first step is deciding what it may do alone and what a person has to approve. I design that flow and the checks around it."
+  transfer="If you want AI to help with documents, content or incoming requests, the first step is deciding what it may do alone and what a person has to approve. I design that flow, connect it to your company's tools and build the checks around it."
   title="Dyrygent: AI agent orchestration"
-  description="Dyrygent by Maurycy Pytel coordinates AI agents in multi-stage work: task routing, handoffs with sources, quality checks and human approval."
+  description="Dyrygent by Maurycy Pytel leads AI agents through editorial work: it assigns tasks, passes on sources, checks results and waits for human approval."
   canonical={new URL(sitePaths.orchestration, Astro.site).href}
   category="AUTOMATION & SOFTWARE"
   headline="Specialized agents do the work. A person decides what to accept."
-  lead="I designed Dyrygent to coordinate AI agents in multi-stage projects. It assigns tasks, passes on sources and decisions, checks results and lets you resume work from a verified stage."
-  stack="Codex, Claude Code adapters, Python validation, contract testing"
+  lead="I designed Dyrygent to run projects with many stages using AI agents. It assigns tasks, passes on sources and decisions, checks results and lets you resume interrupted work. Tawerna Gothic uses it for day-to-day editorial work."
+  stack="Codex, Claude Code, Python validation, contract testing, WordPress"
   role="Workflow Architect & Technical Owner"
   statusAsOf="December 2026"
-  status="Dyrygent v1.0.0, verified within the scope described below."
+  status="Used in editorial work with Codex and Claude Code. Developed further since release v1.0.0."
   process={{
     slug: 'dyrygent',
     data: orchestrationProcess.en,
     title: 'From a task to an accepted result',
-    note: 'Diagram of the designed process.',
+    note: 'How a task moves through Dyrygent.',
     items: [
-      ['Specialized agents', 'Each route has a responsible specialist and a check of what that specialist needs before starting.'],
-      ['Multi-stage processes', 'Research, writing, software and media work move through defined stages.'],
-      ['Sources, decisions and results', 'Each handoff carries source evidence, decisions and open issues to the next specialist.'],
+      ['Task assignment', 'Each route has one responsible specialist. Before work starts, the system checks that the required material is there.'],
+      ['Agents working together', 'Research, writing, software and media work move through defined stages, in the order their dependencies require.'],
+      ['Shared context', 'Sources, decisions and open issues go to the next specialist.'],
       ['Quality control', 'The result is compared with the requirements before the next operation begins.'],
-      ['Human approval', 'A person approves decisions that change the project or lead to publication.'],
+      ['Human decision', 'A person approves changes to the project and publication.'],
       ['Resuming work', 'Work can continue in another session from the last accepted step.'],
     ],
   }}
   scope={{
-    title: 'Verified scope',
+    title: 'How it works in practice',
     items: [
-      ['Codex', 'In a test of Dyrygent v1.0.0, a real Codex session on a fresh copy of the project selected the expected specialist and reached the first acceptance gate on all 12 routes.'],
-      ['Claude Code', 'I verified skill discovery, command adapter generation and a simulated handoff. Full Claude Code execution qualification remains deferred.'],
-      ['What the number covers', 'Version v1.0.0 refers to Dyrygent, not to Codex. Checks of individual tools and later execution stages have their own results.'],
+      ['Codex', "In December 2026 it handled research, scripts, articles and ready-to-publish materials for Tawerna Gothic's films. I approved the results before publication."],
+      ['Claude Code', 'It took a news story from the first instruction to a text published on the portal and, earlier, worked on a film script.'],
+      ['The v1.0.0 release test', 'A real Codex session on a fresh copy of the project selected the expected specialist and reached the first acceptance gate on all 12 routes. The number v1.0.0 refers to Dyrygent, not to Codex.'],
+      ['What I have not tested yet', 'Claude Code has not been through the release test yet. Its editorial work only shows that it handled those tasks. I accepted the December news story myself, without a separate fact review by a second reviewer.'],
     ],
   }}
   {sections}

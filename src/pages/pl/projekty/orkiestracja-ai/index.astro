@@ -6,66 +6,67 @@ import { polishPaths } from '../../../../data/site';
 const sections = [
   {
     label: 'PROJEKT PRODUKTU',
-    title: 'Praca, którą człowiek może sprawdzić',
+    title: 'Jeden proces dla całej redakcji',
     paragraphs: [
-      'Gdy projekt łączy research, pisanie, programowanie i media, decyzje i dowody muszą przechodzić między specjalistami. Zaprojektowałem Dyrygenta tak, żeby każdy wynik można było sprawdzić, zanim ktoś go wykorzysta.',
-      'Odpowiadam za projekt procesu, wymagania integracyjne i kryteria odbioru.',
+      'Film, artykuł i krótka forma na ten sam temat korzystają ze wspólnych źródeł i ustaleń. Gdy przygotowuje je kilku agentów w wielu sesjach, łatwo o rozbieżne wersje i pracę wykonaną dwa razy. Dyrygent wybiera do zadania jednego odpowiedzialnego specjalistę i pilnuje kolejności etapów.',
+      'Zaprojektowałem ścieżki, zasady współpracy agentów, integracje i kryteria odbioru. Odpowiadam też za to, co z tego procesu trafia do publikacji.',
     ],
+    items: ['Research i sprawdzanie źródeł', 'Scenariusze, tytuły i miniatury', 'Artykuły, newsy i szkice w WordPressie', 'Napisy, tłumaczenia i materiały dla montażu'],
   },
   {
     label: 'ORKIESTRACJA',
-    title: 'Co zawiera każde przekazanie',
+    title: 'Następny specjalista dostaje komplet ustaleń',
     paragraphs: [
-      'Każda ścieżka ma kontrakt, który określa zwracane materiały. Redaktor lub programista, który wznawia pracę w innej sesji, dostaje źródła, decyzje i listę otwartych spraw.',
-      'Dodałem kontrole wersji zależności, kontraktów wejścia i wyjścia oraz adapterów łączących narzędzia z procesem. Dzięki wersjonowanej konfiguracji i przećwiczonemu wycofaniu zmian proces można odtworzyć z innej kopii repozytorium.',
+      'Specjalista dostaje zakres, aktualną wersję materiału, źródła i kryteria jakości. Oddaje wynik z listą wykonanych kontroli, ograniczeń i otwartych spraw. Błąd wraca do osoby lub agenta, który odpowiada za dany etap.',
+      'Stan pracy zostaje zapisany w projekcie. Dzięki temu można ją przerwać i podjąć w innej sesji, bez odtwarzania ustaleń z pamięci.',
     ],
-    items: ['Przydział według zadania i warunków wejściowych', 'Dowody do przeglądu i punkty odbioru', 'Wersjonowane zależności i kontrakty integracji'],
   },
   {
     label: 'INTEGRACJA',
-    title: 'Widać, na czym opiera się wynik',
+    title: 'Połączenie z narzędziami, których redakcja już używa',
     paragraphs: [
-      'Kontrole integracyjne pozwalają ocenić zmianę na podstawie wersji zależności i materiałów, które faktycznie dostało narzędzie publikacyjne lub montażowe.',
-      'Osoba odbierająca pracę może wykorzystać sprawdzony wynik, zwrócić go do poprawy albo wznowić zadanie od ostatniego zatwierdzonego kroku. Zanim odbiorę nowy proces lub wydanie, sprawdzam zakres dowodów.',
+      'Proces łączy agentów z WordPressem i narzędziami do napisów oraz przygotowuje materiały dla osobnego procesu montażu. Każde połączenie ma ustalony format wejścia i wyjścia oraz kontrolę wersji zależności, więc zmianę w jednym narzędziu widać, zanim zaszkodzi reszcie.',
+      'Zgoda na tekst nie oznacza zgody na publikację. To dwie osobne decyzje i obie należą do człowieka.',
     ],
   },
 ];
 ---
 
 <FocusedCaseStudy
-  transfer="Jeśli AI ma pomagać przy dokumentach, treściach lub zgłoszeniach, najpierw trzeba ustalić, co może zrobić samo, a co musi zatwierdzić człowiek. Projektuję taki obieg i kontrole, które go pilnują."
+  transfer="Jeśli AI ma pomagać przy dokumentach, treściach lub zgłoszeniach, najpierw trzeba ustalić, co może zrobić samo, a co musi zatwierdzić człowiek. Projektuję taki obieg, łączę go z narzędziami firmy i buduję kontrole, które go pilnują."
   lang="pl"
   canonical={new URL(polishPaths.orchestration, Astro.site).href}
   statusAsOf="grudzień 2026"
   title="Dyrygent: orkiestracja agentów AI"
   seoTitle="Dyrygent: orkiestracja agentów AI"
-  description="Dyrygent Maurycego Pytla koordynuje agentów AI w pracy wieloetapowej: przydział zadań, przekazywanie źródeł, kontrola jakości i odbiór."
+  description="Dyrygent Maurycego Pytla prowadzi agentów AI w pracy redakcji: przydziela zadania, przekazuje źródła, sprawdza wyniki i czeka na decyzję człowieka."
   category="AUTOMATYZACJA I OPROGRAMOWANIE"
   headline="Wyspecjalizowani agenci wykonują pracę. O odbiorze decyduje człowiek."
-  lead="Zaprojektowałem Dyrygenta do koordynowania agentów AI w projektach wieloetapowych. System przydziela zadania, przekazuje źródła i decyzje, sprawdza wyniki i pozwala wznowić pracę od zweryfikowanego etapu."
-  stack="Codex, adaptery Claude Code, walidacja w Pythonie, testy kontraktowe"
+  lead="Zaprojektowałem Dyrygenta, żeby prowadzić z agentami AI projekty złożone z wielu etapów. System przydziela zadania, przekazuje źródła i decyzje, sprawdza wyniki i pozwala wznowić przerwaną pracę. Na co dzień korzysta z niego redakcja Tawerny Gothic."
+  stack="Codex, Claude Code, walidacja w Pythonie, testy kontraktowe, WordPress"
   role="Architekt procesów i właściciel techniczny"
-  status="Dyrygent v1.0.0, zweryfikowany w zakresie opisanym poniżej."
+  status="Używany w pracy redakcji w Codexie i Claude Code. Po wydaniu v1.0.0 nadal rozwijany."
   process={{
     slug: 'dyrygent',
     data: orchestrationProcess.pl,
     title: 'Od zadania do odebranego wyniku',
-    note: 'Schemat zaprojektowanego procesu.',
+    note: 'Tak zadanie przechodzi przez Dyrygenta.',
     items: [
-      ['Wyspecjalizowani agenci', 'Każda ścieżka ma odpowiedzialnego specjalistę. Zanim zacznie, system sprawdza, czy ma potrzebne materiały.'],
-      ['Procesy wieloetapowe', 'Research, pisanie, programowanie i media przechodzą przez ustalone etapy.'],
-      ['Źródła, decyzje i wyniki', 'Przekazanie zawiera dowody źródłowe, decyzje i otwarte sprawy dla następnego specjalisty.'],
+      ['Przydział zadań', 'Każda ścieżka ma jednego odpowiedzialnego specjalistę. Zanim specjalista zacznie, system sprawdza, czy ma on potrzebne materiały.'],
+      ['Współpraca agentów', 'Research, pisanie, programowanie i media przechodzą przez ustalone etapy, w kolejności wynikającej z zależności.'],
+      ['Wspólny kontekst', 'Źródła, decyzje i otwarte sprawy przechodzą do następnego specjalisty.'],
       ['Kontrola jakości', 'Wynik jest porównywany z wymaganiami, zanim zacznie się kolejna operacja.'],
-      ['Zatwierdzanie przez człowieka', 'Decyzje, które zmieniają projekt lub prowadzą do publikacji, zatwierdza człowiek.'],
+      ['Decyzja człowieka', 'Zmiany w projekcie i publikację zatwierdza człowiek.'],
       ['Wznawianie pracy', 'Zadanie można kontynuować w innej sesji od ostatniego zatwierdzonego kroku.'],
     ],
   }}
   scope={{
-    title: 'Zweryfikowany zakres działania',
+    title: 'Jak działa w praktyce',
     items: [
-      ['Codex', 'W próbie Dyrygenta v1.0.0 rzeczywista sesja Codexa na świeżej kopii repozytorium wybrała oczekiwanego specjalistę i dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach.'],
-      ['Claude Code', 'Sprawdziłem wykrywanie skilli, generowanie adapterów poleceń i symulowane przekazanie pracy. Pełną kwalifikację wykonawczą Claude Code odłożono.'],
-      ['Czego dotyczy numer', 'Wersja v1.0.0 to numer Dyrygenta, nie Codexa. Próby poszczególnych narzędzi i dalszych etapów mają odrębne wyniki.'],
+      ['Codex', 'W grudniu 2026 prowadził research, scenariusze, artykuły i materiały do publikacji filmów Tawerny Gothic. Wyniki zatwierdziłem przed publikacją.'],
+      ['Claude Code', 'Poprowadził news od polecenia do tekstu opublikowanego w portalu, a wcześniej pracę nad scenariuszem filmu.'],
+      ['Test wydania v1.0.0', 'Rzeczywista sesja Codexa na świeżej kopii repozytorium wybrała oczekiwanego specjalistę i dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach. Numer v1.0.0 to numer Dyrygenta, nie Codexa.'],
+      ['Czego jeszcze nie sprawdziłem', 'Claude Code nie przeszedł jeszcze testu wydania. Praca w redakcji pokazuje tylko, że poradził sobie z tymi zadaniami. News z grudnia zaakceptowałem sam, bez osobnego przeglądu faktów przez drugiego recenzenta.'],
     ],
   }}
   {sections}

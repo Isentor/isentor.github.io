@@ -188,16 +188,16 @@ import '../../../../styles/case-study.css';
       <div class="container">
         <div class="cs-section-heading cs-section-heading-dark">
           <span class="micro-label">PRACA REDAKCJI / GRUDZIEŃ 2026</span>
-          <h2 id="orchestration-heading">Koordynacja pracy redakcji, w której ostatnie słowo ma człowiek</h2>
-          <p>Proces redakcyjny obejmuje zbieranie źródeł, scenariusze, miniatury, krótkie formaty, lokalizację i pisanie na portal.</p>
-          <p>Zaprojektowałem reguły przydziału i przekazywania pracy tak, by materiały przechodziły między specjalistami wraz ze źródłami i decyzjami z przeglądu. Zatwierdzam wynik przed przejściem do produkcji.</p>
+          <h2 id="orchestration-heading">Agenci AI przygotowują materiały, ja je zatwierdzam</h2>
+          <p>Portal, kanał wideo i krótkie formaty korzystają z tych samych źródeł. Pracę nad nimi prowadzi Dyrygent, mój system koordynujący agentów AI: od researchu, przez scenariusze, miniatury i artykuły, po napisy i tłumaczenia.</p>
+          <p>Materiały przechodzą między specjalistami razem ze źródłami i decyzjami, więc kolejny etap nie zaczyna się od odtwarzania ustaleń. Wynik zatwierdzam przed publikacją.</p>
         </div>
         <ol class="cs-workflow-stages" aria-label="Kolejność etapów przekazania redakcyjnego">
           {['Zadanie i warunki wejściowe', 'Praca specjalisty', 'Sprawdzone przekazanie', 'Kontrola treści i źródeł', 'Zatwierdzenie przez człowieka'].map((stage, index) => (
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">Przygotowałem proces tak, by można go było uruchomić na innym komputerze. W próbie z Codexem na świeżej kopii repozytorium zadania trafiły do właściwych specjalistów i spełniły pierwsze kryteria odbioru.</p>
+        <p class="cs-workflow-closing">Tak w grudniu 2026 powstały z Codexem scenariusze, artykuły i materiały do publikacji filmów. Claude Code poprowadził news opublikowany w portalu, który sprawdziłem i zaakceptowałem sam.</p>
       </div>
     </section>
 
@@ -205,17 +205,17 @@ import '../../../../styles/case-study.css';
       <div class="container cs-two-column">
         <article>
           <span class="micro-label">PUBLIKACJA W WORDPRESSIE</span>
-          <h2 id="publishing-progress-heading">Weryfikacja każdej zmiany po zapisie</h2>
-          <p>Zaprojektowałem Tawerna Gothic Bridge, własną wtyczkę połączoną przez WordPress REST API z narzędziem do budowy paczek w Pythonie. Sprawdza zatwierdzone szkice, multimedia i aktualizacje artykułów, a po zapisie odczytuje wynik z WordPressa.</p>
-          <p>Przygotowanie, publikacja i weryfikacja mają osobne kroki. Proces zabezpieczyłem przed sprzecznymi ponowieniami i przesyłaniem duplikatów.</p>
-          <p>Przeprojektowałem ponawianie tak, by integracja mogła znaleźć pierwotną zmianę przed kolejnym zapisem. Oczekująca operacja zachowuje identyfikator potrzebny do diagnozy lub wznowienia.</p>
+          <h2 id="publishing-progress-heading">Artykuł z setkami ilustracji bez ręcznego przeklejania</h2>
+          <p>Artykuły powstają poza WordPressem, a bywa, że mają setki ilustracji. Zaprojektowałem Tawerna Gothic Bridge, wtyczkę, która łączy portal z warsztatem redakcji. Wprowadza gotowy tekst razem z grafikami i ich opisami, układa działy i menu, a później aktualizuje treść opublikowanego artykułu.</p>
+          <p>Wtyczka ma też narzędzia do migracji: próbę bez zapisywania zmian i import, który po przerwie można wznowić.</p>
+          <p>Domyślnie Bridge tylko odczytuje dane. Zmiany wymagają mojej zgody, a po każdym zapisie wtyczka porównuje wynik z zatwierdzoną wersją.</p>
         </article>
         <article>
-          <span class="micro-label">PRODUKCJA I ŚRODOWISKO TESTOWE</span>
-          <h3>Potwierdzone szkice i zmiany produkcyjne</h3>
-          <p>Listopadowy przebieg produkcyjny utworzył i zweryfikował dwa szkice z ośmioma ilustracjami. W osobnym przebiegu dodałem ilustracje do trzech opublikowanych artykułów i potwierdziłem zachowanie obrazów wyróżniających oraz osadzeń.</p>
-          <p>W grudniu na środowisku testowym sprawdziłem zgodność z aktualizacją WordPressa i zweryfikowałem znacznie większe paczki multimediów.</p>
-          <p>Zatwierdzam zakres każdej zmiany produkcyjnej. Wyniki testów służą do późniejszej decyzji o wdrożeniu.</p>
+          <span class="micro-label">W DZIAŁAJĄCYM PORTALU</span>
+          <h3>Nowy dział z 30 artykułami</h3>
+          <p>W grudniu portal zyskał dział poświęcony Archolos z 30 artykułami. Część szkiców razem z ilustracjami wprowadził Bridge.</p>
+          <p>Największy zapisany szkic ma 437 ilustracji w układzie, przygotowanych z 253 plików. Odczyt po zapisie był identyczny z zatwierdzoną wersją.</p>
+          <p>Zapis szkicu i publikacja to dwie osobne zgody. O tym, co i kiedy się ukaże, decyduję sam.</p>
         </article>
       </div>
     </section>
@@ -229,8 +229,8 @@ import '../../../../styles/case-study.css';
         <div class="cs-two-column">
           <article>
             <h3>Mapa interaktywna</h3>
-            <p>Mapa Gothic Remake oparta na Leaflet, z wyszukiwarką, filtrami i linkami do poszczególnych znaczników. Prowadziłem prace od ekstrakcji danych gry po interfejs i kontrole wydania.</p>
-            <p>Wersjonowany proces przekształca rekordy z gry w obiekty ze współrzędnymi. Sprawdza wejście, publikuje zatwierdzone pola i sygnalizuje pliki gry, które zmieniły się i wymagają przeglądu. Przybliżone lokalizacje są oznaczone w aplikacji.</p>
+            <p>Gracz szuka miejsca lub przedmiotu, filtruje wyniki i wysyła znajomemu link do konkretnego znacznika. Prowadziłem prace od danych wyodrębnionych z gry po interfejs i kontrole wydania. Mapa korzysta z biblioteki Leaflet.</p>
+            <p>Gra dostaje aktualizacje, dlatego codzienna kontrola porównuje jej dane i wskazuje pliki do przeglądu. Nowe wydanie publikuję po sprawdzeniu zmian. Przybliżone lokalizacje są oznaczone w aplikacji.</p>
             <p><a href={applicationLinks.remake}>Otwórz mapę interaktywną</a></p>
           </article>
           <article>
@@ -243,14 +243,14 @@ import '../../../../styles/case-study.css';
         <div class="cs-two-column" style="margin-top: 2.5rem;">
           <article>
             <h3>Mapa Archolos</h3>
-            <p>Udostępniłem drugą mapę, dla Kronik Myrtany: Archolos. Wydanie {archolosRelease.version} obejmuje {archolosRelease.mapSheets} arkuszy, w tym podziemia i warianty świata, renderowane jako kafle WebP w wysokiej rozdzielczości.</p>
-            <p>Gdy znaczniki się nakładają, gracz może wybrać właściwy. Stworzyłem osobny <a href={applicationLinks.archolosCatalogue}>katalog przedmiotów</a> z {archolosRelease.itemPages.toLocaleString("pl-PL", { useGrouping: true })} stronami przedmiotów, podziałem na kategorie i mapą witryny. Katalog liczy przedmioty osobno od znaczników mapy.</p>
+            <p>Druga mapa pokazuje świat Kronik Myrtany: Archolos na {archolosRelease.mapSheets} arkuszach w wysokiej rozdzielczości, razem z podziemiami i wariantami świata.</p>
+            <p>Gdy znaczniki się nakładają, gracz może wybrać właściwy. Obok mapy działa osobny <a href={applicationLinks.archolosCatalogue}>katalog przedmiotów</a> z {archolosRelease.itemPages.toLocaleString("pl-PL", { useGrouping: true })} stronami przedmiotów, podziałem na kategorie i mapą witryny. Katalog liczy przedmioty osobno od znaczników mapy.</p>
             <p><a href={applicationLinks.archolos}>Otwórz mapę Archolos</a></p>
           </article>
           <article>
             <h3>Od plików gry do publicznej mapy</h3>
             <p>Proces pobiera współrzędne i dane przedmiotów, zapisuje je w wersjonowanej postaci i dopasowuje do podkładów mapy z moda. Zaprojektowałem wyszukiwarkę i kontrole kafli, położenia znaczników oraz adresów katalogu przed wydaniem.</p>
-            <p>Sprawdzam manifest wydania i opublikowane adresy po aktualizacji. Poprzednia paczka umożliwia przywrócenie atlasu przy nieudanym wdrożeniu.</p>
+            <p>Po aktualizacji sprawdzam zawartość wydania i opublikowane adresy. Gdyby wdrożenie się nie udało, można przywrócić poprzednią wersję atlasu.</p>
           </article>
         </div>
       </div>

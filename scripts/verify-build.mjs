@@ -24,7 +24,7 @@ for (const route of ['projects/grytycy/index.html', 'projects/content-publishing
   assert.match(html, /<dt>Status \/ December 2026<\/dt>/, `${route} must show the reviewed status date`);
 }
 const grytycyCaseStudy = generatedPages[htmlFiles.indexOf('projects/grytycy/index.html')];
-assert.ok(grytycyCaseStudy.includes('A new publication built around an archive worth keeping.'), 'Grytycy must describe the deployed editorial homepage');
+assert.ok(grytycyCaseStudy.includes('A new site that kept its archive.'), 'Grytycy must describe the deployed editorial homepage');
 
 
 const ignoredSourceDirectories = new Set(['.git', '.superpowers', '.astro', 'dist', 'node_modules', 'qa']);
@@ -64,8 +64,9 @@ const homepageText = [
   'Web Applications &amp; Data Processing',
   'Audio &amp; Video Production Automation',
   'E-commerce, SEO &amp; Business Analytics',
-  'Full execution remains deferred.',
-  'Dyrygent v1.0.0: 12 routes verified up to the first acceptance gate.',
+  'How it works in practice',
+  "In the Dyrygent v1.0.0 release test, Codex reached the first acceptance gate on all 12 routes. Claude Code is in production use but has not been through that test yet.",
+  'The editing engines and voice models come from other authors.',
   'Business applications',
   'Tell me about your project',
   '451 eligible articles',
@@ -399,7 +400,7 @@ for (const [index, english] of expectedRoutes.entries()) {
 }
 
 const polishHomepage = generatedPages[htmlFiles.indexOf('pl/index.html')];
-for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.', 'Zastosowania biznesowe', 'Dyrygent v1.0.0: 12 ścieżek zweryfikowanych do pierwszego punktu odbioru.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'Pełną kwalifikację wykonawczą odłożono.', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
+for (const text of ['W czym mogę pomóc', 'Wybrane projekty', 'Tworzę strony internetowe i aplikacje oraz automatyzuję procesy biznesowe.', 'Zastosowania biznesowe', 'Jak działa w praktyce', 'W teście wydania Dyrygenta v1.0.0 Codex dotarł do pierwszego punktu odbioru na wszystkich 12 ścieżkach. Claude Code pracuje produkcyjnie, ale takiego testu jeszcze nie przeszedł.', 'Silniki do montażu i modele głosu są dziełem innych autorów.', 'Tawerna Gothic Bridge', 'Grytycy Core', '451 artykułów', 'algorytm Kamila Cieślika', 'Własny sklep Shopify', 'Zbudujmy coś użytecznego.']) {
   assert.ok(polishHomepage.includes(text), 'Polish homepage must include: ' + text);
 }
 const serviceIds = ['web-development', 'wordpress-engineering', 'automation-engineering', 'interactive-applications', 'media-production', 'data-and-commerce'];
@@ -419,14 +420,17 @@ for (const source of new Set([...generatedHtml.matchAll(/(?:src|srcset)="([^"]+)
 }
 
 // v1.0.0 is Dyrygent's version. The evidence boundary must stay next to every orchestration page.
+// M06: production use of Claude Code is stated, so the limit of the release test is checked on both homepages as well.
 assert.doesNotMatch(generatedHtml, /Codexa? v1\.0\.0/, 'v1.0.0 must not be presented as a Codex version');
 for (const [route, markers] of [
-  ['projects/ai-workflow-orchestration/index.html', ['Verified scope', 'reached the first acceptance gate on all 12 routes', 'Full Claude Code execution qualification remains deferred.', 'refers to Dyrygent, not to Codex']],
-  ['pl/projekty/orkiestracja-ai/index.html', ['Zweryfikowany zakres działania', 'dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach', 'Pełną kwalifikację wykonawczą Claude Code odłożono.', 'to numer Dyrygenta, nie Codexa']],
+  ['projects/ai-workflow-orchestration/index.html', ['How it works in practice', 'reached the first acceptance gate on all 12 routes', 'Claude Code has not been through the release test yet.', 'refers to Dyrygent, not to Codex']],
+  ['pl/projekty/orkiestracja-ai/index.html', ['Jak działa w praktyce', 'dotarła do pierwszego punktu odbioru na wszystkich 12 ścieżkach', 'Claude Code nie przeszedł jeszcze testu wydania.', 'to numer Dyrygenta, nie Codexa']],
 ]) {
   const html = generatedPages[htmlFiles.indexOf(route)];
   for (const marker of markers) assert.ok(html.includes(marker), route + ' must state: ' + marker);
 }
+// Claims the evidence does not support: qualification in both tools, autonomy, guaranteed or measured business results.
+assert.doesNotMatch(generatedHtml, /fully autonomous|qualified in (?:both|Codex and Claude)|w pełni autonomiczn|zakwalifikowan\w* w obu|exactly[- ]once|(?:zwiększa|increases?) (?:sprzedaż|ruch|sales|traffic)/i, 'pages must not claim more than the evidence supports');
 // Lockpicker is built around another author's MIT solver. The credit and its link must stay on every page that shows it.
 for (const route of ['index.html', 'pl/index.html', 'projects/tawerna-gothic/index.html', 'pl/projekty/tawerna-gothic/index.html']) {
   const html = generatedPages[htmlFiles.indexOf(route)];

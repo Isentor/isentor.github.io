@@ -5,59 +5,59 @@ import { polishPaths } from '../../../../data/site';
 
 const sections = [
   {
-    "label": "PRODUKT",
-    "title": "Plan, który można sprawdzić",
-    "paragraphs": [
-      "System przygotowuje, wybiera i planuje posty w mediach społecznościowych. Jako właściciel techniczny i lider produktu zaprojektowałem architekturę, ustaliłem zasady zatwierdzania i odbioru, kierowałem implementacją w Pythonie i odpowiadałem za weryfikację wyniku.",
-      "Proces miał odpowiadać na dwa pytania: co dokładnie zatwierdzono i co usługa zewnętrzna faktycznie zaplanowała? Obie odpowiedzi zostają w historii operacji."
-    ]
+    label: 'PRODUKT',
+    title: 'Tydzień wpisów przygotowany w jednym przebiegu',
+    paragraphs: [
+      'Regularne publikowanie to ciąg drobnych zadań: wybrać treść, dobrać grafikę, sprawdzić, czy temat już nie wracał, ustalić terminy i wprowadzić wszystko do usługi. System przeprowadza przez ten ciąg i oddaje właścicielowi gotowy plan do decyzji.',
+      'Jako właściciel techniczny i lider produktu zaprojektowałem architekturę, ustaliłem zasady zatwierdzania i odbioru, kierowałem implementacją w Pythonie i odpowiadałem za weryfikację wyniku.',
+    ],
   },
   {
-    "label": "PACZKI I HARMONOGRAM",
-    "title": "Wychodzi tylko zatwierdzona paczka",
-    "paragraphs": [
-      "Modułowe narzędzie wiersza poleceń w Pythonie wybiera treść, wykrywa duplikaty i waliduje paczkę. Transakcje w SQLite utrwalają harmonogram i rezerwują każdy termin dla zatwierdzonej treści.",
-      "Integracja REST API przed wysłaniem sprawdza, czy operacja mieści się w zatwierdzonym zakresie. Błędy poświadczeń, tożsamości i uprawnień mają osobne komunikaty, które nie ujawniają danych wrażliwych."
-    ]
+    label: 'PRZYGOTOWANIE I ZGODA',
+    title: 'Właściciel zatwierdza konkretny plan',
+    paragraphs: [
+      'Program ocenia treści, proponuje grafiki i porównuje je z tym, co już zaplanowano lub opublikowano. Powtórzenia zatrzymują przebieg, zanim cokolwiek wyjdzie na zewnątrz.',
+      'Zatwierdzony plan zostaje zamrożony. Zmiana tekstu, grafiki lub terminu wymaga nowej zgody, więc do usługi trafia dokładnie to, co właściciel zobaczył.',
+    ],
   },
   {
-    "label": "ODZYSKIWANIE STANU",
-    "title": "Najpierw stan usługi, potem kolejna próba",
-    "paragraphs": [
-      "Gdy upłynie czas oczekiwania, usługa mogła już przyjąć żądanie. Narzędzie zapisuje zamiar, osobno sprawdza stan usługi i wyjaśnia, co stało się z pierwotną operacją, zanim zdecyduje, czy można bezpiecznie działać dalej.",
-      "Testy kontraktowe i symulacje awarii obejmują przerwy po możliwym przyjęciu żądania. Po wznowieniu system potrafi odzyskać potwierdzony wynik bez ponownego planowania tej samej publikacji."
-    ]
+    label: 'INTEGRACJA',
+    title: 'Po awarii najpierw sprawdza, co już przyjęto',
+    paragraphs: [
+      'Gdy połączenie zawiedzie, usługa mogła już przyjąć żądanie. System zapisuje zamiar przed wysłaniem, a potem odczytuje stan usługi i ustala, co stało się z pierwotną operacją. Dopiero wtedy wznawia pracę.',
+      'Harmonogram i historia operacji są w bazie SQLite. Testy kontraktowe i symulacje obejmują przerwy w różnych momentach, a błędy uprawnień i logowania mają osobne komunikaty bez danych wrażliwych.',
+    ],
   },
   {
-    "label": "SPRAWDZONE UŻYCIE",
-    "title": "Planowanie potwierdzone w działającej usłudze",
-    "paragraphs": [
-      "Po zatwierdzeniu system zaplanował pełny tydzień postów. Odczyt w usłudze potwierdził każdą pozycję, a osobna próba potwierdziła dostarczenie jednego zaplanowanego wpisu.",
-      "Rozdzieliłem weryfikację harmonogramu od weryfikacji dostarczenia. Operator widzi, co zamierzano wykonać, czego spróbowano i co udało się potwierdzić."
-    ]
-  }
+    label: 'SPRAWDZONE UŻYCIE',
+    title: 'Kolejne tygodnie planowane w działającej usłudze',
+    paragraphs: [
+      'System planuje w ten sposób kolejne tygodnie wpisów, a odczyt z usługi potwierdza każdą pozycję. Podczas jednego z przebiegów połączenie dało niejasny wynik. Praca zatrzymała się, stan został odczytany i reszta planu weszła bez duplikatów.',
+      'Zaplanowanie i ukazanie się wpisu traktuję osobno. Dostarczenie potwierdziłem w odrębnej próbie na jednym zaplanowanym wpisie.',
+    ],
+  },
 ];
 ---
 
 <FocusedCaseStudy
-  transfer="To samo podejście pasuje do zamówień, faktur, powiadomień i innych operacji, których nie wolno wysłać dwa razy. Program zapisuje, co zatwierdzono, i sprawdza drugi system, zanim cokolwiek powtórzy."
+  transfer="Podobnie można poprowadzić newsletter, oferty, faktury, zamówienia lub powiadomienia. Program przygotowuje materiał, czeka na zgodę, wykonuje operację i sprawdza drugi system, zanim cokolwiek powtórzy."
   lang="pl"
   canonical={new URL(polishPaths.publishing, Astro.site).href}
   statusAsOf="grudzień 2026"
   title={"Automatyzacja publikacji treści"}
   seoTitle="Automatyzacja publikacji treści w Pythonie"
-  description={"Studium systemu w Pythonie, który sprawdza zaplanowane publikacje i odzyskuje stan po niejednoznacznej odpowiedzi API bez wysyłania duplikatu."}
+  description={"Studium systemu w Pythonie, który przygotowuje tygodniowy plan wpisów, wyłapuje powtórzenia, czeka na zgodę właściciela i sprawdza harmonogram."}
   category={"OPROGRAMOWANIE I AUTOMATYZACJA"}
-  headline={"Zanim system wyśle coś ponownie, sprawdza, co usługa już przyjęła."}
-  lead={"Zaprojektowałem system do wyboru, zatwierdzania i planowania publikacji. Potrafi odtworzyć stan pracy także wtedy, gdy zewnętrzna usługa nie da jasnej odpowiedzi."}
+  headline={"Od wyboru treści po sprawdzony harmonogram, pod kontrolą właściciela."}
+  lead={"Zaprojektowałem system, który przygotowuje tygodniowy plan wpisów w mediach społecznościowych, wyłapuje powtórzenia i planuje tylko to, co zatwierdził właściciel. Po awarii najpierw sprawdza, co usługa już przyjęła, i dopiero wtedy wznawia pracę."}
   stack={"Python, SQLite, REST API, harmonogramowanie, testy kontraktowe, odzyskiwanie stanu"}
   role={"Właściciel techniczny i lider produktu"}
-  status={"Planowanie potwierdzone w kontrolowanych próbach na działającej usłudze. Dostarczenie sprawdzono osobno."}
+  status={"Planuje wpisy w działającej usłudze. Każdy przebieg wymaga zgody właściciela."}
   process={{
     slug: 'publishing',
     data: publishingProcess.pl,
-    title: 'Jedna zatwierdzona operacja, jeden potwierdzony wynik',
-    note: 'Uproszczony schemat planowania publikacji.',
+    title: 'Od treści do potwierdzonego terminu',
+    note: 'Uproszczony schemat jednego przebiegu.',
   }}
   {sections}
 />

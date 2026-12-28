@@ -8,30 +8,30 @@ const sections = [
     "title": "Archiwum zachowane w przebudowie",
     "paragraphs": [
       "Portal Grytycy.pl miał za sobą lata publikacji i adresy, z których czytelnicy już korzystali. Przebudowę podzieliłem na etapy: najpierw model treści i przekierowania, potem nowe widoki, wdrażane w osobno sprawdzanych wydaniach.",
-      "Jako właściciel techniczny i lider produktu ustalałem wymagania, decydowałem o modelu treści i adresach, kierowałem pracami i odbierałem każde wydanie."
+      "Jako właściciel techniczny i lider produktu ustalałem wymagania, decydowałem o modelu treści i adresach, kierowałem pracami i zatwierdzałem każde wydanie."
     ]
   },
   {
     "label": "MIGRACJA",
-    "title": "451 artykułów sprawdzonych po przeniesieniu",
+    "title": "451 artykułów w nowym modelu treści",
     "paragraphs": [
-      "Grytycy Core nadaje artykułom spójną tożsamość, temat i format. Sprawdziłem klasyfikację i brak duplikatów we wszystkich 451 artykułach objętych migracją. Niezależny odczyt na działającym serwisie potwierdził wynik.",
-      "Uporządkowałem stare adresy centrów gier i wyszukiwarki oraz sprawdziłem, czy przekierowania prowadzą do celu w jednym kroku. Testy regresji objęły istniejące adresy oraz ich wersje kanoniczne."
+      "Każdy artykuł ma teraz jeden temat i jeden format, więc sam trafia do właściwych działów, a powiązane teksty są zebrane w jednym miejscu. Kontrola objęła klasyfikację wszystkich 451 artykułów i nie wykazała zduplikowanych identyfikatorów. Niezależny odczyt na działającym serwisie potwierdził wynik.",
+      "Stare adresy centrów gier i wyszukiwarki działają dalej, a przekierowania prowadzą do celu w jednym kroku. Testy regresji objęły istniejące adresy oraz ich wersje kanoniczne."
     ]
   },
   {
     "label": "ROZWÓJ WORDPRESSA",
-    "title": "Wspólny zestaw narzędzi dla redakcji",
+    "title": "Grytycy Core, czyli zaplecze całego portalu",
     "paragraphs": [
-      "Kierowałem rozwojem motywu potomnego i Grytycy Core. Zaplecze PHP i MySQL nadaje treści jednolitą strukturę. Responsywny motyw wyświetla ją na stronie głównej, w wyszukiwarce, archiwach, artykułach i centrach gier.",
-      "Core udostępnia punkty REST do zatwierdzonych operacji na szkicach i centrach gier. Odczytuje szkice po zapisie, generuje miniatury kart i przypina istniejące artykuły do centrów we właściwym formacie. Centrum GTA VI zbiera wiadomości i poradniki pod jednym publicznym adresem."
+      "Portal potrzebował jednego miejsca, które pilnuje struktury treści i wspiera redakcję. Kierowałem budową wtyczki Grytycy Core. Porządkuje ona artykuły według tematu i formatu, dobiera materiały na stronę główną, prowadzi centra gier, obsługuje przekierowania i SEO. Responsywny motyw wyświetla te treści we wszystkich widokach serwisu.",
+      "Redakcja i agenci AI mogą przez nią przygotować, opublikować i zaktualizować zatwierdzony artykuł razem z ilustracjami. Każdą publikację poprzedza zgoda, a po zapisie wtyczka potwierdza wynik. Centrum GTA VI zbiera wiadomości i poradniki pod jednym publicznym adresem."
     ]
   },
   {
     "label": "ETAPOWE WDROŻENIE",
     "title": "Każde wydanie sprawdzone osobno",
     "paragraphs": [
-      "Responsywną podstawę wdrożyłem w październiku. Sprawdziłem siedem podstron w sześciu rozmiarach ekranu. Kontrola dostępności nie wykazała poważnych problemów. Nowa strona główna, wyszukiwarka, centra, strony artykułów, archiwa i szablon 404 wchodziły etapami, z planem wycofania zmian.",
+      "Responsywna podstawa ruszyła w październiku, sprawdzona na siedmiu podstronach w sześciu rozmiarach ekranu. Kontrola dostępności nie wykazała poważnych problemów. Nowa strona główna, wyszukiwarka, centra, strony artykułów, archiwa i szablon 404 wchodziły etapami, z planem wycofania zmian.",
       "Testy klawiaturą wykazały elementy zasłaniane przez przypięty nagłówek. Odtworzyłem błąd na poprzednich stylach, żeby sprawdzić, czy poprawka rozwiązuje właściwy problem. Testy integracyjne i kontrole produkcyjne objęły zmiany adresów i publikacji."
     ]
   },
@@ -39,8 +39,8 @@ const sections = [
     "label": "WYSZUKIWANIE I ANALITYKA",
     "title": "Jeden właściwy adres dla każdej treści",
     "paragraphs": [
-      "Prace SEO objęły zasady indeksowania, adresy kanoniczne, dane strukturalne i podglądy w mediach społecznościowych. Metadane artykułu pozwalają wskazać autora lub redakcję. Wdrożyłem też GA4 uruchamiane po zgodzie i wyłączyłem pomiar na stronach wyników wyszukiwania.",
-      "Razem z szablonami wdrożyłem politykę prywatności i identyfikację serwisu. Każdy etap miał własne kontrole, a wyniki z serwera testowego oceniałem osobno od sprawdzenia działającej strony."
+      "Prace SEO objęły zasady indeksowania, adresy kanoniczne, dane strukturalne i podglądy w mediach społecznościowych. Metadane artykułu pozwalają wskazać autora lub redakcję. Serwis dostał też GA4 uruchamiane po zgodzie, bez pomiaru na stronach wyników wyszukiwania.",
+      "Razem z szablonami weszły polityka prywatności i identyfikacja serwisu. Każdy etap miał własne kontrole, a wyniki z serwera testowego oceniałem osobno od sprawdzenia działającej strony."
     ]
   }
 ];
@@ -54,18 +54,18 @@ const sectionsWithHub = sections.map((section, index) => index === 2 ? { ...sect
   statusAsOf="grudzień 2026"
   title={"Grytycy.pl"}
   seoTitle="Grytycy.pl: przebudowa portalu WordPress"
-  description={"Jak Maurycy Pytel poprowadził przebudowę Grytycy.pl, zweryfikował migrację 451 artykułów i dostarczył własne narzędzia WordPressa."}
+  description={"Jak Maurycy Pytel pokierował etapową przebudową Grytycy.pl: nowy model 451 artykułów, wyszukiwarka, centra gier i własna wtyczka dla redakcji."}
   category={"ARCHITEKTURA WWW"}
-  headline={"Nowy serwis wokół archiwum, które warto zachować."}
-  lead={"Prowadziłem przebudowę od modelu artykułu i migracji po nową stronę główną, wyszukiwarkę i centra gier."}
+  headline={"Nowy serwis z zachowanym archiwum."}
+  lead={"Pokierowałem etapową przebudową portalu o grach z zachowaniem archiwum. Powstały nowa strona główna, wyszukiwarka i centra gier oraz wtyczka Grytycy Core, na której opiera się treść serwisu i praca redakcji."}
   stack={"WordPress, PHP, MySQL, responsywny interfejs, testy integracyjne, SEO techniczne"}
   role={"Właściciel techniczny i lider produktu"}
-  status={"Działa nowy interfejs, rozwiązania SEO, analityka oparta na zgodzie i centra gier."}
+  status={"Działają nowy interfejs, centra gier, wtyczka redakcyjna, rozwiązania SEO i analityka oparta na zgodzie."}
   live={{ label: "Otwórz Grytycy.pl", href: "https://grytycy.pl/" }}
   facts={[
-    { value: '451', label: 'Przeniesione i sprawdzone artykuły' },
-    { value: '7', label: 'Podstrony sprawdzone pod kątem dostępności' },
-    { value: '6', label: 'Rozmiary ekranu dla każdej podstrony' },
+    { value: '451', label: 'Artykuły w nowym modelu treści' },
+    { value: '0', label: 'Zduplikowane identyfikatory' },
+    { value: '42', label: 'Widoki: 7 podstron w 6 rozmiarach ekranu' },
   ]}
   sections={sectionsWithHub}
 >
