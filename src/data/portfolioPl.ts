@@ -17,19 +17,21 @@ export const projects = englishProjects.map((project, index) => {
     caseStudyUrl: page ? polishPaths[page] : undefined, caseStudyLabel: 'Zobacz studium przypadku', liveLabel: 'Otwórz serwis' };
 });
 
-const expertise: Record<string, { title: string; summary: string; proof: [label: string, text: string][]; skills: string[] }> = {
+const expertise: Record<string, { title: string; need?: string; summary: string; proof: [label: string, text: string][]; skills: string[] }> = {
   'web-development': {
     title: 'Strony internetowe i produkty cyfrowe',
-    summary: 'Projektuję i wdrażam strony firmowe, portale i serwisy informacyjne. Przy modernizacji porządkuję strukturę, przenoszę treści, dbam o stare adresy, wersję na telefon i SEO techniczne.',
+    need: 'Potrzebujesz strony firmowej lub portalu albo obecny serwis trudno rozwijać i przeszukiwać.',
+    summary: 'Projektuję i wdrażam strony firmowe, portale i serwisy informacyjne. Przy modernizacji porządkuję strukturę, przenoszę treści oraz dbam o stare adresy, wersję na telefon i SEO techniczne.',
     proof: [
-      ['Tawerna Gothic', 'Portal przebudowany razem z archiwum: 1\u00a0017 wpisów i 9\u00a0299 sprawdzonych adresów.'],
+      ['Tawerna Gothic', 'Przebudowa na WordPressie bez utraty archiwum: 1\u00a0017 przeniesionych wpisów i 9\u00a0299 sprawdzonych adresów.'],
       ['Grytycy.pl', 'Portal z 451 przeniesionymi artykułami, modernizowany etapami.'],
     ],
     skills: ['Architektura serwisu i informacji', 'HTML, CSS i JavaScript', 'Responsywny interfejs', 'SEO techniczne', 'Testy dostępności', 'Weryfikacja i wycofywanie wdrożeń', 'Git i GitHub'],
   },
   'wordpress-engineering': {
     title: 'WordPress, motywy, wtyczki i integracje',
-    summary: 'Gdy gotowa wtyczka nie wystarcza, tworzę motywy, wtyczki i integracje REST API dopasowane do pracy Twojego zespołu.',
+    need: 'Gotowa wtyczka nie pasuje do tego, jak pracuje Twój zespół.',
+    summary: 'Tworzę motywy i wtyczki WordPressa oraz integracje REST API dopasowane do Twojego procesu.',
     proof: [
       ['Grytycy Core', 'Jedna wtyczka do szkiców, miniatur kart i centrów gier.'],
       ['Tawerna Gothic Bridge', 'Potwierdza, że WordPress zapisał zatwierdzoną zmianę.'],
@@ -38,16 +40,18 @@ const expertise: Record<string, { title: string; summary: string; proof: [label:
   },
   'automation-engineering': {
     title: 'Automatyzacja procesów i orkiestracja AI',
+    need: 'Zespół ręcznie powtarza te same kroki i prędzej czy później któryś umyka.',
     summary: 'Rozpisuję proces i automatyzuję powtarzalne kroki: przepływ danych, integracje, harmonogramy i kontrolę jakości. Agenci AI dostają konkretne zadania i granice, a w ustalonych miejscach decyduje człowiek.',
     proof: [
-      ['Dyrygent', 'Przydziela zadania agentom AI i zatrzymuje się do odbioru przez człowieka.'],
+      ['Dyrygent', 'Przydziela zadania agentom AI i czeka, aż człowiek zatwierdzi wynik.'],
       ['Automatyzacja publikacji treści', 'Sprawdza stan usługi, zanim ponowi próbę.'],
     ],
     skills: ['Aplikacje w Pythonie', 'REST API', 'Transakcje SQLite', 'Harmonogramy i kolejki', 'Przetwarzanie i walidacja danych', 'Procesy zatwierdzania', 'Integralność danych i deduplikacja', 'Testy integracyjne i kontraktowe', 'Odzyskiwanie stanu'],
   },
   'interactive-applications': {
     title: 'Aplikacje internetowe i przetwarzanie danych',
-    summary: 'Z danych w plikach i innych systemach buduję aplikacje działające w przeglądarce: katalogi, wyszukiwarki, kalkulatory, mapy i konfiguratory.',
+    need: 'Dane leżą w plikach i osobnych systemach, więc trudno coś w nich znaleźć i wykorzystać.',
+    summary: 'Buduję z nich aplikacje działające w przeglądarce: katalogi, wyszukiwarki, kalkulatory, mapy i konfiguratory.',
     proof: [
       ['Mapa Archolos', '16 arkuszy mapy i katalog z 2\u00a0371 stronami przedmiotów.'],
       ['Lockpicker', 'Kalkulator w przeglądarce, który wyznacza kolejność ruchów.'],

@@ -15,7 +15,7 @@ export const hero = {
     { label: 'Technologie', value: en.hero.metadata[1].value },
     { label: 'Status', value: 'Aktywny projekt' },
   ],
-  image: { ...en.hero.image, alt: 'Strona redakcyjna Tawerny Gothic w ramce przeglądarki' },
+  image: { ...en.hero.image, alt: 'Strona główna Tawerny Gothic w ramce przeglądarki' },
 };
 
 export const overviewCopy = [
@@ -43,7 +43,7 @@ function metrics(items: en.CaseStudyMetric[], labels: string[]) {
 }
 export const migrationMetrics = metrics(en.migrationMetrics, ['Przeniesione i zweryfikowane wpisy', 'Pliki multimedialne objęte migracją', 'Sprawdzone adresy URL', 'Brakujące wpisy lub wykryte różnice treści']);
 export const performanceMetrics = metrics(en.performanceMetrics, ['LCP na komputerze', 'LCP na telefonie', 'CLS na komputerze', 'CLS na telefonie']);
-export const validationMetrics = metrics(en.validationMetrics, ['Sprawdzone widoki desktopowe i mobilne', 'Przypadki przewijania w poziomie w sprawdzonym zestawie', 'Asercje zachowania funkcji prywatności i zgód']);
+export const validationMetrics = metrics(en.validationMetrics, ['Sprawdzone widoki desktopowe i mobilne', 'Przypadki przewijania w poziomie w sprawdzonym zestawie', 'Automatyczne testy działania prywatności i zgód']);
 export const informationArchitecture = {
   dimensions: [
     { label: 'TEMAT', title: 'Czego dotyczy treść', examples: ['Gra', 'Seria', 'Zagadnienie'] },
@@ -57,7 +57,7 @@ export const platformArchitecture = {
   platform: en.platformArchitecture.platform,
   branches: [
     { title: 'Rdzeń WordPressa' },
-    { title: 'Motyw nadrzędny ColorMag', child: { title: 'Motyw potomny Tawerny Gothic', items: ['Strona redakcyjna', 'Widoki artykułów', 'Wyszukiwarka', 'Centra treści', 'Warstwa SEO'] } },
+    { title: 'Motyw nadrzędny ColorMag', child: { title: 'Motyw potomny Tawerny Gothic', items: ['Strona główna', 'Widoki artykułów', 'Wyszukiwarka', 'Centra treści', 'Warstwa SEO'] } },
     { title: 'Warstwa integracji operacyjnej', items: ['Taksonomia treści', 'Wsparcie migracji', 'Kontrolowane operacje administracyjne'] },
     { title: 'Treści i dane', items: ['Wpisy', 'Multimedia', 'Kategorie', 'Działy treści'] },
     { title: 'Integracje zewnętrzne', items: ['YouTube', 'Analityka', 'Reklamy', 'Zgody'] },
@@ -70,7 +70,7 @@ export const challenges = [
 ];
 export const performanceFeatures = ['ograniczone zapytania WordPressa', 'pomijanie zbędnych obliczeń paginacji', 'buforowanie danych YouTube', 'limity czasu oczekiwania i tryby awaryjne', 'kontrolowane ładowanie zasobów', 'asynchroniczne dekodowanie obrazów', 'dedykowane lekkie szablony'];
 export const seoFeatures = ['tytuły i opisy', 'adresy kanoniczne', 'Open Graph', 'Twitter Cards', 'JSON-LD', 'dyrektywy dla robotów', 'integracja mapy witryny', 'centra tematyczne'];
-export const workflowStages = ['Wymagania', 'Specyfikacja', 'Plan wdrożenia', 'RED', 'Implementacja z Codexem', 'GREEN', 'Walidacja', 'Kontrola przed wdrożeniem', 'Weryfikacja na produkcji'];
+export const workflowStages = ['Wymagania', 'Specyfikacja', 'Plan wdrożenia', 'Test nie przechodzi (RED)', 'Implementacja z Codexem', 'Testy przechodzą (GREEN)', 'Walidacja', 'Kontrola przed wdrożeniem', 'Weryfikacja na produkcji'];
 export const workflowRoles = {
   human: ['kierunek produktu', 'wymagania', 'architektura', 'priorytety', 'kryteria odbioru', 'przegląd', 'decyzje końcowe'],
   ai: ['wsparcie analizy', 'implementacja', 'tworzenie i uruchamianie testów', 'dokumentacja', 'powtarzalne prace techniczne'],

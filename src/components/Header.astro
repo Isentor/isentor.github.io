@@ -53,4 +53,11 @@ const sections = [
     .premium-nav > nav:first-of-type { justify-content: space-between; gap: 0 .3rem; }
     .premium-nav > nav:first-of-type a { font-size: .8rem; }
   }
+  /* Where six links cannot fit one row, show two even rows instead of five plus one. Polish labels are wider. */
+  @media (max-width: 374px) {
+    :global(html[lang="pl"]) .premium-nav > nav:first-of-type { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 0 .6rem; }
+  }
+  @media (max-width: 340px) {
+    .premium-nav > nav:first-of-type { display: grid; grid-template-columns: repeat(3, max-content); justify-content: space-between; gap: 0 .6rem; }
+  }
 </style>

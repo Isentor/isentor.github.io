@@ -24,7 +24,7 @@ const sections = [
     "label": "ODZYSKIWANIE STANU",
     "title": "Najpierw stan usługi, potem kolejna próba",
     "paragraphs": [
-      "Gdy upłynie czas oczekiwania, usługa mogła już przyjąć żądanie. Narzędzie zapisuje zamiar, osobno sprawdza stan usługi i rozlicza pierwotną operację przed decyzją, czy można bezpiecznie działać dalej.",
+      "Gdy upłynie czas oczekiwania, usługa mogła już przyjąć żądanie. Narzędzie zapisuje zamiar, osobno sprawdza stan usługi i wyjaśnia, co stało się z pierwotną operacją, zanim zdecyduje, czy można bezpiecznie działać dalej.",
       "Testy kontraktowe i symulacje awarii obejmują przerwy po możliwym przyjęciu żądania. Po wznowieniu system potrafi odzyskać potwierdzony wynik bez ponownego planowania tej samej publikacji."
     ]
   },
@@ -32,7 +32,7 @@ const sections = [
     "label": "SPRAWDZONE UŻYCIE",
     "title": "Planowanie potwierdzone w działającej usłudze",
     "paragraphs": [
-      "Zatwierdzony przebieg zaplanował pełny tydzień postów. Odczyt w usłudze potwierdził każdą pozycję, a osobna próba potwierdziła dostarczenie jednego zaplanowanego wpisu.",
+      "Po zatwierdzeniu system zaplanował pełny tydzień postów. Odczyt w usłudze potwierdził każdą pozycję, a osobna próba potwierdziła dostarczenie jednego zaplanowanego wpisu.",
       "Rozdzieliłem weryfikację harmonogramu od weryfikacji dostarczenia. Operator widzi, co zamierzano wykonać, czego spróbowano i co udało się potwierdzić."
     ]
   }

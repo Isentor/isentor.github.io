@@ -32,7 +32,7 @@ const sections = [
     label: 'DELIVERY IN STAGES',
     title: 'Each release checked on its own',
     paragraphs: [
-      'The responsive foundation shipped in October. It was checked on seven routes at six screen sizes, with no serious findings in that accessibility run. The new homepage, search, hubs, article pages, archives and 404 template followed in stages with a rollback plan.',
+      'The responsive foundation shipped in October. It was checked on seven pages at six screen sizes, and the accessibility check found no serious problems. The new homepage, search, hubs, article pages, archives and 404 template followed in stages with a rollback plan.',
       'Keyboard testing found controls hidden behind the fixed header. I reproduced the failure with the previous styles to check that the correction addressed it. Integration tests and live checks covered the route and publishing changes.',
     ],
   },
@@ -41,7 +41,7 @@ const sections = [
     title: 'One clear address for each page',
     paragraphs: [
       'The SEO work covered indexing rules, canonical links, structured data and social previews. Article metadata can credit an individual or the publication. I also introduced consent-based GA4 analytics and kept search results out of measurement.',
-      'A privacy-policy page and the site identity shipped alongside the new templates. Each rollout had its own checks, so a staging result and a verified live release could be reviewed on their own evidence.',
+      'A privacy-policy page and the site identity shipped alongside the new templates. Each rollout had its own checks, and results from the test site were kept apart from checks on the live site.',
     ],
   },
 ];
@@ -62,7 +62,7 @@ const sections = [
   status="Frontend, search visibility, consent-based analytics and game hubs live."
   facts={[
     { value: '451', label: 'Articles migrated and checked' },
-    { value: '7', label: 'Pages in the accessibility run' },
+    { value: '7', label: 'Pages checked for accessibility' },
     { value: '6', label: 'Screen sizes checked on each page' },
   ]}
   {sections}

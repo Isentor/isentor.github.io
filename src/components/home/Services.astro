@@ -29,6 +29,7 @@ const altFor = (image: string) => thumbnailAlt[image.replace(/^.*thumb-|\.webp$/
       {main.map(area => (
         <article class:list={['offer', { 'offer-dark': area.id === 'automation-engineering' }]} aria-labelledby={area.id}>
           <h3 id={area.id}>{area.title}</h3>
+          {area.need && <p class="offer-need">{area.need}</p>}
           <p class="offer-summary">{area.summary}</p>
           <div class="offer-proof">
             <h4>{text.proof}</h4>

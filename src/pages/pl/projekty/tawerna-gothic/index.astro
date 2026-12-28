@@ -188,16 +188,16 @@ import '../../../../styles/case-study.css';
       <div class="container">
         <div class="cs-section-heading cs-section-heading-dark">
           <span class="micro-label">PRACA REDAKCJI / GRUDZIEŃ 2026</span>
-          <h2 id="orchestration-heading">Koordynacja pracy redakcyjnej z odbiorem człowieka</h2>
+          <h2 id="orchestration-heading">Koordynacja pracy redakcji, w której ostatnie słowo ma człowiek</h2>
           <p>Proces redakcyjny obejmuje zbieranie źródeł, scenariusze, miniatury, krótkie formaty, lokalizację i pisanie na portal.</p>
           <p>Zaprojektowałem reguły przydziału i przekazywania pracy tak, by materiały przechodziły między specjalistami wraz ze źródłami i decyzjami z przeglądu. Zatwierdzam wynik przed przejściem do produkcji.</p>
         </div>
         <ol class="cs-workflow-stages" aria-label="Kolejność etapów przekazania redakcyjnego">
-          {['Zadanie i warunki wejściowe', 'Praca specjalisty', 'Sprawdzone przekazanie', 'Kontrola treści i źródeł', 'Odbiór przez człowieka'].map((stage, index) => (
+          {['Zadanie i warunki wejściowe', 'Praca specjalisty', 'Sprawdzone przekazanie', 'Kontrola treści i źródeł', 'Zatwierdzenie przez człowieka'].map((stage, index) => (
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">Przygotowałem proces do uruchomienia na osobnej maszynie. Próba w świeżej kopii repozytorium z Codexem potwierdziła właściwy przydział zadań i spełnienie pierwszych kryteriów odbioru.</p>
+        <p class="cs-workflow-closing">Przygotowałem proces tak, by można go było uruchomić na innym komputerze. W próbie z Codexem na świeżej kopii repozytorium zadania trafiły do właściwych specjalistów i spełniły pierwsze kryteria odbioru.</p>
       </div>
     </section>
 

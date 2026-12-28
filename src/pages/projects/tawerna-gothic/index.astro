@@ -187,17 +187,17 @@ import '../../../styles/case-study.css';
     <section class="cs-section cs-section-dark dark-section" data-progress-update aria-labelledby="orchestration-heading">
       <div class="container">
         <div class="cs-section-heading cs-section-heading-dark">
-          <span class="micro-label">EDITORIAL ECOSYSTEM / DECEMBER 2026</span>
+          <span class="micro-label">EDITORIAL WORK / DECEMBER 2026</span>
           <h2 id="orchestration-heading">Human-Led Workflow Orchestration</h2>
           <p>Around the platform sits a coordinated editorial workflow: research, scripting, thumbnails, short-form content, localization and portal writing.</p>
           <p>I designed the routing and handoff rules so research, writing and production can move between specialists with their sources and review decisions attached. I approve the result before work moves into production.</p>
         </div>
         <ol class="cs-workflow-stages" aria-label="Editorial handoff sequence">
-          {['Task and prerequisites', 'Specialist workflow', 'Validated handoff', 'Content and source QA', 'Human acceptance'].map((stage, index) => (
+          {['Task and prerequisites', 'Specialist workflow', 'Validated handoff', 'Content and source QA', 'Approval by a person'].map((stage, index) => (
             <li><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong></li>
           ))}
         </ol>
-        <p class="cs-workflow-closing">I packaged the workflow so it can be set up on a separate machine. Qualification on a fresh Codex checkout checked that tasks reached the intended specialists and met their first acceptance requirements.</p>
+        <p class="cs-workflow-closing">I packaged the workflow so it can be set up on another computer. In a test with Codex on a fresh copy of the project, tasks reached the intended specialists and met their first acceptance requirements.</p>
       </div>
     </section>
 

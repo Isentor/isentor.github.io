@@ -20,7 +20,7 @@ export const grytycyHomeCapture = {
   mobile: '/projects/portfolio-v2/grytycy-home-current-mobile.webp',
   alt: 'Current Grytycy.pl homepage showing its navigation, lead story and earlier articles',
   caption: 'Current Grytycy.pl homepage. Article artwork was replaced with Grytycy branding for this capture.',
-  pl: { alt: 'Aktualna strona główna Grytycy.pl z nawigacją, głównym materiałem i wcześniejszymi artykułami', caption: 'Aktualna strona główna Grytycy.pl. Na potrzeby zrzutu ilustracje artykułów zastąpiono identyfikacją Grytyków.' },
+  pl: { alt: 'Aktualna strona główna Grytycy.pl z nawigacją, głównym materiałem i wcześniejszymi artykułami', caption: 'Aktualna strona główna Grytycy.pl. Na potrzeby zrzutu ilustracje artykułów zastąpiono grafiką Grytycy.pl.' },
 } as const;
 
 export const grytycyNotFoundCapture = {

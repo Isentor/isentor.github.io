@@ -20,7 +20,8 @@ function wrap(text: string, limit: number) {
     if (last && (last + ' ' + word).length <= limit) lines[lines.length - 1] = last + ' ' + word;
     else lines.push(word);
   }
-  return lines;
+  // The trailing space keeps words apart when the drawing is read or copied as text.
+  return lines.map((line, i) => (i < lines.length - 1 ? line + ' ' : line));
 }
 
 const wide = { w: 184, h: 124, gap: 52, x: 4, y: 76 };

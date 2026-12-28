@@ -83,6 +83,8 @@ export interface Proof {
 export interface ExpertiseArea {
   id: string;
   title: string;
+  /** The client problem, stated before what I prepare. Main services only. */
+  need?: string;
   summary: string;
   proof: Proof[];
   skills: string[];
@@ -94,9 +96,10 @@ export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'web-development',
     title: 'Websites & Digital Products',
-    summary: 'I design and launch company websites, portals and news sites. When a site needs modernizing, I sort out its structure, move the content and take care of old addresses, mobile layouts and technical SEO.',
+    need: 'You need a company website or portal, or the one you have is hard to update and find things in.',
+    summary: 'I design and launch company websites, portals and news sites. For a modernization I sort out the structure, move the content and take care of old addresses, mobile layouts and technical SEO.',
     proof: [
-      { label: 'Tawerna Gothic', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'A portal rebuilt with its archive: 1,017 posts moved, 9,299 URLs audited.' },
+      { label: 'Tawerna Gothic', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'Rebuilt on WordPress without losing the archive: 1,017 posts moved, 9,299 URLs checked.' },
       { label: 'Grytycy.pl', href: '#grytycy', image: thumbs + 'grytycy.webp', text: 'A publication with 451 migrated articles, modernized in stages.' },
     ],
     skills: ['Website and information architecture', 'HTML, CSS and JavaScript', 'Responsive UI', 'Technical SEO', 'Accessibility testing', 'Release verification and rollback', 'Git and GitHub'],
@@ -104,7 +107,8 @@ export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'wordpress-engineering',
     title: 'WordPress, Themes, Plugins & Integrations',
-    summary: 'When an off-the-shelf plugin is not enough, I build themes, plugins and REST API integrations that fit the way your team works.',
+    need: 'A ready-made plugin does not fit the way your team works.',
+    summary: 'I build WordPress themes, plugins and REST API integrations around your process.',
     proof: [
       { label: 'Grytycy Core', href: '#grytycy', image: thumbs + 'grytycy.webp', text: 'One plugin for drafts, card thumbnails and game hubs.' },
       { label: 'Tawerna Gothic Bridge', href: '#tawerna', image: thumbs + 'tawerna.webp', text: 'Confirms that WordPress saved the approved change.' },
@@ -114,9 +118,10 @@ export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'automation-engineering',
     title: 'Process Automation & AI Orchestration',
+    need: 'Your team repeats the same steps by hand, and sooner or later one gets missed.',
     summary: 'I map a process and automate its repetitive steps: data flow, integrations, schedules and quality checks. AI agents get defined tasks and limits, and a person decides at the points we agree on.',
     proof: [
-      { label: 'Dyrygent', href: '#orchestration', text: 'Assigns tasks to AI agents and stops for human acceptance.' },
+      { label: 'Dyrygent', href: '#orchestration', text: 'Gives tasks to AI agents and waits for a person to approve the result.' },
       { label: 'Content Publishing Automation', href: '#publishing', text: 'Checks the state of the service before it tries again.' },
     ],
     skills: ['Python applications', 'REST APIs', 'SQLite transactions', 'Scheduling and queues', 'Data processing and validation', 'Approval workflows', 'Data integrity and deduplication', 'Integration and contract testing', 'Recovery workflows'],
@@ -124,7 +129,8 @@ export const expertiseAreas: ExpertiseArea[] = [
   {
     id: 'interactive-applications',
     title: 'Web Applications & Data Processing',
-    summary: 'I turn data from files and other systems into applications people can use in a browser: catalogs, search tools, calculators, maps and configurators.',
+    need: 'Your data sits in files or separate systems, and people struggle to find or use it.',
+    summary: 'I turn it into applications people use in a browser: catalogs, search tools, calculators, maps and configurators.',
     proof: [
       { label: 'Archolos Map', href: '#archolos-title', image: thumbs + 'archolos.webp', text: '16 map sheets and a catalog with 2,371 item pages.' },
       { label: 'Lockpicker', href: '#lockpicker-title', image: thumbs + 'lockpicker.webp', text: 'A browser calculator that works out a sequence of moves.' },

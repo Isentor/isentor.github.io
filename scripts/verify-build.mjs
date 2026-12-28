@@ -348,11 +348,10 @@ assert.doesNotMatch(generatedHtml, /[\u2013\u2014]/, 'generated HTML must use on
 
 const publishingCaseStudy = generatedPages[htmlFiles.indexOf('projects/content-publishing-automation/index.html')];
 assert.ok(publishingCaseStudy.includes('Technical Owner &amp; Product Lead'), 'the publishing case study must preserve the full role');
-assert.doesNotMatch(publishingCaseStudy, /Tawerna Gothic Bridge|Grytycy Core|Cyniczny|Romantyzm|Instagram Reels/i, 'the publishing case study must remain anonymous');
 
+// Generic rules only. Name-specific privacy rules are not kept in this public repository;
+// they run locally before every commit and push.
 const publicPrivacyPatterns = [
-  /OpenMontage|Reja Short Maker|\bRAEA\b/i,
-  /cyniczny|romantyzm|\/Isentor\/(?:grytycy|tawerna-gothic|openmontage|raea-short-maker-tg|dyrygent-tawerna-gothic)\b/i,
   /\bwp-admin\b/i,
   /\bAUTHORSHIP\b/,
   /\bSENSITIVE INFORMATION\b/,

@@ -16,7 +16,7 @@ const sections = [
     "title": "451 artykułów sprawdzonych po przeniesieniu",
     "paragraphs": [
       "Grytycy Core nadaje artykułom spójną tożsamość, temat i format. Sprawdziłem klasyfikację i brak duplikatów we wszystkich 451 artykułach objętych migracją. Niezależny odczyt na działającym serwisie potwierdził wynik.",
-      "Znormalizowałem parametry dawnych centrów gier i wyszukiwarki oraz sprawdziłem, czy przekierowania prowadzą do celu w jednym kroku. Testy regresji objęły istniejące adresy oraz ich wersje kanoniczne."
+      "Uporządkowałem stare adresy centrów gier i wyszukiwarki oraz sprawdziłem, czy przekierowania prowadzą do celu w jednym kroku. Testy regresji objęły istniejące adresy oraz ich wersje kanoniczne."
     ]
   },
   {
@@ -31,7 +31,7 @@ const sections = [
     "label": "ETAPOWE WDROŻENIE",
     "title": "Każde wydanie sprawdzone osobno",
     "paragraphs": [
-      "Responsywną podstawę wdrożyłem w październiku. Sprawdziłem siedem tras w sześciu rozmiarach ekranu. Próba dostępności nie wykazała poważnych problemów. Nowa strona główna, wyszukiwarka, centra, strony artykułów, archiwa i szablon 404 wchodziły etapami, z planem wycofania zmian.",
+      "Responsywną podstawę wdrożyłem w październiku. Sprawdziłem siedem podstron w sześciu rozmiarach ekranu. Kontrola dostępności nie wykazała poważnych problemów. Nowa strona główna, wyszukiwarka, centra, strony artykułów, archiwa i szablon 404 wchodziły etapami, z planem wycofania zmian.",
       "Testy klawiaturą wykazały elementy zasłaniane przez przypięty nagłówek. Odtworzyłem błąd na poprzednich stylach, żeby sprawdzić, czy poprawka rozwiązuje właściwy problem. Testy integracyjne i kontrole produkcyjne objęły zmiany adresów i publikacji."
     ]
   },
@@ -40,7 +40,7 @@ const sections = [
     "title": "Jeden właściwy adres dla każdej treści",
     "paragraphs": [
       "Prace SEO objęły zasady indeksowania, adresy kanoniczne, dane strukturalne i podglądy w mediach społecznościowych. Metadane artykułu pozwalają wskazać autora lub redakcję. Wdrożyłem też GA4 uruchamiane po zgodzie i wyłączyłem pomiar na stronach wyników wyszukiwania.",
-      "Razem z szablonami wdrożyłem politykę prywatności i identyfikację serwisu. Każdy etap miał własne kontrole, więc wynik ze środowiska testowego i wynik sprawdzonego wdrożenia można ocenić osobno."
+      "Razem z szablonami wdrożyłem politykę prywatności i identyfikację serwisu. Każdy etap miał własne kontrole, a wyniki z serwera testowego oceniałem osobno od sprawdzenia działającej strony."
     ]
   }
 ];
@@ -63,7 +63,7 @@ const sectionsWithHub = sections.map((section, index) => index === 2 ? { ...sect
   live={{ label: "Otwórz Grytycy.pl", href: "https://grytycy.pl/" }}
   facts={[
     { value: '451', label: 'Przeniesione i sprawdzone artykuły' },
-    { value: '7', label: 'Podstrony w próbie dostępności' },
+    { value: '7', label: 'Podstrony sprawdzone pod kątem dostępności' },
     { value: '6', label: 'Rozmiary ekranu dla każdej podstrony' },
   ]}
   sections={sectionsWithHub}
